@@ -56,7 +56,7 @@ export default function Section3() {
                             </h4>
                         </div>
                     </div>
-                    <div className="col-lg-11 col-12 ms-auto at-brand-area border-0">
+                    {/* <div className="col-lg-11 col-12 ms-auto at-brand-area border-0">
                         <div className="carouselTicker carouselTicker-left position-relative z-1">
                             <Marquee
                                 speed={40}
@@ -123,7 +123,7 @@ export default function Section3() {
                                 presence with focus <br className="d-block" /> and precision.
                             </p>
                         </div>
-                    </div>
+                    </div> */}
                 </div>
             </div>
         </section>

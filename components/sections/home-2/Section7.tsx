@@ -32,142 +32,154 @@ const DIAMOND_SVG = (
 );
 
 const AWARDS = [
-    {
-        href: "https://csswinner.com",
-        date: "[ 19 Oct 2024 ]",
-        img: "/assets/imgs/pages/img-40.webp",
-        imgLg: "/assets/imgs/pages/img-40-lg.webp",
-        title: "Best Web Design Agency",
-        excellence: "Web Excellence Awards",
-        url: "csswinner.com",
-    },
-    {
-        href: "https://globaldigitalawards.com",
-        date: "[ 12 Feb 2026 ]",
-        img: "/assets/imgs/pages/img-41.webp",
-        imgLg: "/assets/imgs/pages/img-41-lg.webp",
-        title: "Digital Agency of the Year",
-        excellence: "Global Digital Excellence Awards",
-        url: "globaldigitalawards.com",
-    },
-    {
-        href: "https://digital-awards.org",
-        date: "[ 08 Aug 2025 ]",
-        img: "/assets/imgs/pages/img-42.webp",
-        imgLg: "/assets/imgs/pages/img-42-lg.webp",
-        title: "Innovation in Digital Experience",
-        excellence: "International Digital Awards",
-        url: "digital-awards.org",
-    },
-    {
-        href: "https://thedrum.com",
-        date: "[ 19 Oct 2024 ]",
-        img: "/assets/imgs/pages/img-43.webp",
-        imgLg: "/assets/imgs/pages/img-43-lg.webp",
-        title: "Best Integrated Digital Campaign",
-        excellence: "Drum Awards",
-        url: "thedrum.com",
-    },
-    {
-        href: "https://clutch.co",
-        date: "[ 03 Apr 2026 ]",
-        img: "/assets/imgs/pages/img-44.webp",
-        imgLg: "/assets/imgs/pages/img-44-lg.webp",
-        title: "Growth-Driven Digital Agency",
-        excellence: "Clutch Leaders Awards",
-        url: "clutch.co",
-    },
+  {
+    href: "/portfolio/flowpay",
+    date: "FinTech",
+    img: "/assets/imgs/pages/img-40.webp",
+    imgLg: "/assets/imgs/pages/img-40-lg.webp",
+    title: "FlowPay — Payment Platform",
+    excellence: "Custom payment gateway reducing checkout friction by 40%.",
+    url: "View Case Study",
+  },
+  {
+    href: "/portfolio/zara-organics",
+    date: "Health & Wellness",
+    img: "/assets/imgs/pages/img-41.webp",
+    imgLg: "/assets/imgs/pages/img-41-lg.webp",
+    title: "Zara Organics — Brand & SEO",
+    excellence:
+      "310% organic traffic growth in 6 months through semantic SEO restructuring.",
+    url: "View Case Study",
+  },
+  {
+    href: "/portfolio/brandwave",
+    date: "Branding",
+    img: "/assets/imgs/pages/img-42.webp",
+    imgLg: "/assets/imgs/pages/img-42-lg.webp",
+    title: "BrandWave — Identity System",
+    excellence:
+      "Complete brand identity system built for multi-channel consistency and recognition.",
+    url: "View Case Study",
+  },
+  {
+    href: "/portfolio/shopnova",
+    date: "E-Commerce",
+    img: "/assets/imgs/pages/img-43.webp",
+    imgLg: "/assets/imgs/pages/img-43-lg.webp",
+    title: "ShopNova — E-Commerce Platform",
+    excellence:
+      "Improved conversion rate by 55% through UX optimization and performance tuning.",
+    url: "View Case Study",
+  },
 ];
 
 export default function Section7() {
-    return (
-        <section className="home-2-section-7 pt-120 pb-120">
-            <div className="container">
-                <div className="row g-4 align-items-end">
-                    <div className="col-xxl-3 col-lg-6 col-md-6">
-                        <h1 className="fw-500 fz-ds-1 mb-0">Awards.</h1>
-                    </div>
-                    <div className="col-xxl-3 col-lg-4 col-md-4 ms-auto d-flex justify-content-lg-end">
-                        <div
-                            className="at-btn-group at-btn-group-transparent at_fade_anim"
-                            data-delay=".5"
-                            data-fade-from="bottom"
-                            data-ease="bounce"
-                        >
-                            <Link className="at-btn-circle" href="/portfolio-2">
-                                {ARROW_SVG}
-                            </Link>
-                            <Link className="at-btn z-index-1" href="/portfolio-2">
-                                View All Awards
-                            </Link>
-                            <Link className="at-btn-circle" href="/portfolio-2">
-                                {ARROW_SVG}
-                            </Link>
-                        </div>
-                    </div>
-                </div>
+  return (
+    <section className="home-2-section-7 pt-120 pb-120">
+      <div className="container">
+        <div className="row g-4 align-items-end">
+          <div className="col-xxl-3 col-lg-6 col-md-6">
+            <h1
+              className="fw-500 fz-ds-1 mb-0"
+              style={{
+                maxWidth: "min(760px, 100%)",
+                lineHeight: 1.08,
+                wordBreak: "normal",
+                overflowWrap: "normal",
+              }}
+            >
+              Projects
+            </h1>
+          </div>
 
-                <div className="row pt-120">
-                    <div className="col-12">
-                        {AWARDS.map((award, index) => (
-                            <div
-                                key={index}
-                                className="card-award scroll-move-up"
-                                data-img-award={award.imgLg}
-                            >
-                                <a
-                                    href={award.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="card-award-link"
-                                >
-                                    <span className="card-award-date">{award.date}</span>
-                                    <div className="card-award-content">
-                                        <div className="card-award-image">
-                                            <Image
-                                                src={award.img}
-                                                alt="Award"
-                                                width={120}
-                                                height={80}
-                                                className="w-100 h-100"
-                                            />
-                                        </div>
-                                        <h6 className="card-award-title mb-0">{award.title}</h6>
-                                    </div>
-                                    <h6 className="card-award-web-excellence mb-0">
-                                        {award.excellence}
-                                    </h6>
-                                    <div className="card-award-meta">
-                                        <span className="card-award-url fz-font-lg">
-                                            {award.url}
-                                        </span>
-                                    </div>
-                                    <div className="card-award-icon ms-auto">
-                                        {EXTERNAL_ICON_SVG}
-                                    </div>
-                                </a>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                <div className="row">
-                    <div className="col-lg-7 col-12 ms-auto pt-80">
-                        <div className="award-description d-flex gap-5">
-                            <div className="icon">{DIAMOND_SVG}</div>
-                            <div className="content">
-                                <h5 className="revert-text mb-0 reveal-text">
-                                    <RevealText>
-                                        Orisa is a digital agency creating impactful digital
-                                        experiences. We think like strategists and execute with
-                                        clarity, creativity, and performance.
-                                    </RevealText>
-                                </h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+          <div className="col-xxl-3 col-lg-4 col-md-4 ms-auto d-flex justify-content-lg-end">
+            <div
+              className="at-btn-group at-btn-group-transparent at_fade_anim"
+              data-delay=".5"
+              data-fade-from="bottom"
+              data-ease="bounce"
+            >
+              <Link className="at-btn-circle" href="/portfolio-2">
+                {ARROW_SVG}
+              </Link>
+              <Link className="at-btn z-index-1" href="/portfolio-2">
+                View All Projects
+              </Link>
+              <Link className="at-btn-circle" href="/portfolio-2">
+                {ARROW_SVG}
+              </Link>
             </div>
-        </section>
-    );
+          </div>
+        </div>
+
+        {/* BODY TEXT */}
+        <div className="row pt-80">
+          <div className="col-12">
+            <p
+              className="mb-0"
+              style={{
+                maxWidth: "680px",
+                lineHeight: 1.9,
+              }}
+            >
+              A curated selection of software products, brand platforms, and
+              marketing campaigns we have delivered for clients across
+              industries. Each project is a case study in what happens when
+              technology and strategy move together.
+            </p>
+          </div>
+        </div>
+
+        {/* PROJECT CARDS */}
+        <div className="row pt-120">
+          <div className="col-12">
+            {AWARDS.map((project, index) => (
+              <div
+                key={index}
+                className="card-award scroll-move-up"
+                data-img-award={project.imgLg}
+              >
+                <a
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="card-award-link"
+                >
+                  <span className="card-award-date">{project.date}</span>
+
+                  <div className="card-award-content">
+                    <div className="card-award-image">
+                      <Image
+                        src={project.img}
+                        alt="Project"
+                        width={120}
+                        height={80}
+                        className="w-100 h-100"
+                      />
+                    </div>
+
+                    <h6 className="card-award-title mb-0">{project.title}</h6>
+                  </div>
+
+                  <h6 className="card-award-web-excellence mb-0">
+                    {project.excellence}
+                  </h6>
+
+                  <div className="card-award-meta">
+                    <span className="card-award-url fz-font-lg">
+                      {project.url}
+                    </span>
+                  </div>
+
+                  <div className="card-award-icon ms-auto">
+                    {EXTERNAL_ICON_SVG}
+                  </div>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

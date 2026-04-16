@@ -43,103 +43,106 @@ const SERVICE_BTN_CLASS =
 
 export default function Section2() {
     return (
-        <section className="sec-2-home-2 container-2200">
-            <div className="mx-4 pt-20 pb-20">
-                <div className="d-flex align-items-center justify-content-between">
-                    {CIRCLE_SVG}
-                    {CIRCLE_SVG}
-                    {CIRCLE_SVG}
+      <section className="sec-2-home-2 container-2200">
+        <div className="mx-4 pt-20 pb-20">
+          <div className="d-flex align-items-center justify-content-between">
+            {CIRCLE_SVG}
+            {CIRCLE_SVG}
+            {CIRCLE_SVG}
+          </div>
+        </div>
+        <div
+          className="bg-coating rounded-5 overflow-hidden mx-lg-3 mx-2 bg-cover"
+          data-background="/assets/imgs/pages/img-28.webp"
+        >
+          <video
+            src="/assets/imgs/video/live-bg.mov"
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="img-cover p-absolute top-0 start-0 end-0 bottom-0 z-0"
+          />
+          <div className="container pb-100 p-relative z-index-2">
+            <div className="row">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="col-lg-3 col-md-6 col-12 text-center">
+                  <div className={`${SERVICE_BTN_CLASS}`}>
+                    <span>
+                      <span className="text-1">{SERVICE_LABEL[i - 1]}</span>
+                      <span className="text-2">{SERVICE_LABEL[i - 1]}</span>
+                    </span>
+                    <i>
+                      {ARROW_SVG}
+                      {ARROW_SVG}
+                    </i>
+                  </div>
                 </div>
+              ))}
             </div>
-            <div
-                className="bg-coating rounded-5 overflow-hidden mx-lg-3 mx-2 bg-cover"
-                data-background="/assets/imgs/pages/img-28.webp"
-            >
-                <video
-                    src="/assets/imgs/video/live-bg.mov"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    className="img-cover p-absolute top-0 start-0 end-0 bottom-0 z-0"
-                />
-                <div className="container pb-100 p-relative z-index-2">
-                    <div className="row">
-                        {[1, 2, 3, 4].map((i) => (
-                            <div key={i} className="col-lg-3 col-md-6 col-12 text-center">
-                                <div className={`${SERVICE_BTN_CLASS}`}>
-                                    <span>
-                                        <span className="text-1">{SERVICE_LABEL[i - 1]}</span>
-                                        <span className="text-2">{SERVICE_LABEL[i - 1]}</span>
-                                    </span>
-                                    <i>
-                                        {ARROW_SVG}
-                                        {ARROW_SVG}
-                                    </i>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+          </div>
+          <div className="container pb-100 p-relative z-index-2">
+            <div className="row g-4 justify-content-lg-between justify-content-center align-items-end">
+              <div className="col-lg-5 col-12">
+                <div className="at-about-title-wrap">
+                  <span className="at-btn text-white bg-transparent mb-10 rounded-0 p-0">
+                    <span className="text-uppercase">
+                      <span className="text-1">See Our Work </span>
+                      <span className="text-2">See Our Work</span>
+                    </span>
+                    <i>
+                      {ARROW_SVG}
+                      {ARROW_SVG}
+                    </i>
+                  </span>
+                  <h2 className="at-section-title reveal-text text-white lh-1 mb-40 mt-20">
+                    <RevealText>Digital Solutions That Flow.</RevealText>
+                  </h2>
+                  <p className="text-white mb-0">
+                    Ravan Studio builds custom software and performance
+                    marketing systems for brands that demand more than ordinary.
+                    We engineer experiences that move.
+                    {/* <br className="d-xxl-block d-lg-none d-none" />  */}
+                  </p>
                 </div>
-                <div className="container pb-100 p-relative z-index-2">
-                    <div className="row g-4 justify-content-lg-between justify-content-center align-items-end">
-                        <div className="col-lg-5 col-12">
-                            <div className="at-about-title-wrap">
-                                <span className="at-btn text-white bg-transparent mb-10 rounded-0 p-0">
-                                    <span className="text-uppercase">
-                                        <span className="text-1">who we are</span>
-                                        <span className="text-2">who we are</span>
-                                    </span>
-                                    <i>
-                                        {ARROW_SVG}
-                                        {ARROW_SVG}
-                                    </i>
-                                </span>
-                                <h2 className="at-section-title reveal-text text-white lh-1 mb-40 mt-20">
-                                    <RevealText>We build digital experiences that drive real growth.</RevealText>
-                                </h2>
-                                <p className="text-white mb-0">
-                                    Strategy, design, and technology aligned to deliver measurable{" "}
-                                    <br className="d-xxl-block d-lg-none d-none" /> business results for ambitious brands.
-                                </p>
-                            </div>
-                        </div>
-                        <div className="col-xxl-3 col-lg-4 col-md-7 tp_fade-anim">
-                            <div
-                                className="card-item p-relative at_fade_anim"
-                                data-fade-from="bottom"
-                                data-duration="1"
-                                data-delay="0.5"
-                            >
-                                <div className="card-item__bg">
-                                    <Image
-                                        src="/assets/imgs/pages/img-29.webp"
-                                        alt="Mountain background"
-                                        className="home-2-card-item__bg-img img-cover"
-                                        width={400}
-                                        height={400}
-                                    />
-                                </div>
-                                <div className="card-item-avatar p-absolute top-0 end-0 changeless">
-                                    <Image
-                                        src="/assets/imgs/template/avatar/avatar-9.webp"
-                                        alt="Profile"
-                                        className="home-2-card-item__avatar-img"
-                                        width={65}
-                                        height={65}
-                                    />
-                                </div>
-                                <div className="card-item-content p-absolute bottom-0 start-0">
-                                    {QUOTE_SVG}
-                                    <h6 className="card-item-text mb-0 text-white">
-                                        Trusted by fast-growing startups and global companies worldwide
-                                    </h6>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+              </div>
+              <div className="col-xxl-3 col-lg-4 col-md-7 tp_fade-anim">
+                <div
+                  className="card-item p-relative at_fade_anim"
+                  data-fade-from="bottom"
+                  data-duration="1"
+                  data-delay="0.5"
+                >
+                  <div className="card-item__bg">
+                    <Image
+                      src="/assets/imgs/pages/img-29.webp"
+                      alt="Mountain background"
+                      className="home-2-card-item__bg-img img-cover"
+                      width={400}
+                      height={400}
+                    />
+                  </div>
+                  <div className="card-item-avatar p-absolute top-0 end-0 changeless">
+                    <Image
+                      src="/assets/imgs/template/avatar/avatar-9.webp"
+                      alt="Profile"
+                      className="home-2-card-item__avatar-img"
+                      width={65}
+                      height={65}
+                    />
+                  </div>
+                  <div className="card-item-content p-absolute bottom-0 start-0">
+                    {QUOTE_SVG}
+                    <h6 className="card-item-text mb-0 text-white">
+                      Trusted by fast-growing startups and global companies
+                      worldwide
+                    </h6>
+                  </div>
                 </div>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
+      </section>
     );
 }

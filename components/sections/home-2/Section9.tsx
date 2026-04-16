@@ -1,35 +1,35 @@
 import OdometerCounter from "@/components/elements/OdometerCounter";
 const STATS = [
-    {
-        prefix: "$",
-        count: 28,
-        suffix: "M+",
-        label: (
-            <>
-                Revenue driven through <br /> digital strategy
-            </>
-        ),
-    },
-    {
-        prefix: "",
-        count: 64,
-        suffix: "K+",
-        label: (
-            <>
-                Qualified leads <br /> generated
-            </>
-        ),
-    },
-    {
-        prefix: "",
-        count: 190,
-        suffix: "+",
-        label: (
-            <>
-                Brands scaled <br /> with Orisa
-            </>
-        ),
-    },
+  {
+    prefix: "",
+    count: 50,
+    suffix: "+",
+    label: (
+      <>
+        Projects <br /> Delivered
+      </>
+    ),
+  },
+  {
+    prefix: "",
+    count: 12,
+    suffix: "+",
+    label: (
+      <>
+        Industries <br /> Served
+      </>
+    ),
+  },
+  {
+    prefix: "",
+    count: 95,
+    suffix: "%",
+    label: (
+      <>
+        Client <br /> Retention
+      </>
+    ),
+  },
 ];
 
 export default function Section9() {

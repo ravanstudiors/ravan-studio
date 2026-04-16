@@ -4,18 +4,27 @@ import { MainMenuRootList } from "@/components/layout/MobileMenuCloneContext";
 export default function MainMenuServer() {
 
     return (
-        <MainMenuRootList>
-            <li className="has-dropdown">
-                <Link href="#">Home</Link>
-                <ul className="at-submenu submenu">
-                    <li><Link href="/">Creative agency</Link></li>
-                    <li><Link href="/index-2">Digital agency</Link></li>
-                    <li><Link href="/index-3">Marketing agency</Link></li>
-                    <li><Link href="/index-4">AI & Tech Agency</Link></li>
-                    <li><Link href="/index-5">Personal Creative</Link></li>
-                </ul>
-            </li>
-            <li className="has-dropdown">
+      <MainMenuRootList>
+        <li>
+          <Link href="#">Home</Link>
+        </li>
+        <li>
+          <Link href="#">Portfolio</Link>
+        </li>
+        <li>
+          <Link href="#">Team</Link>
+        </li>
+        <li>
+          <Link href="#">Services</Link>
+        </li>
+        <li>
+          <Link href="#">Blog</Link>
+        </li>
+        <li>
+          <Link href="#">Contact</Link>
+        </li>
+
+        {/* <li className="has-dropdown">
                 <Link href="#">Page</Link>
                 <div className="at-submenu submenu at-megamenu">
                     <div className="row">
@@ -108,7 +117,7 @@ export default function MainMenuServer() {
                     <li><Link href="/contact-1">Contact 01</Link></li>
                     <li><Link href="/contact-2">Contact 02</Link></li>
                 </ul>
-            </li>
-        </MainMenuRootList>
+            </li> */}
+      </MainMenuRootList>
     );
 }

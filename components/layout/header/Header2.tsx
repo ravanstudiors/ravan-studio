@@ -21,7 +21,7 @@ export default function Header2() {
                                             src="/assets/imgs/template/logo/favicon.svg"
                                             alt="Orisa"
                                         />
-                                        <h6 className="fw-700 fz-24 mb-0">Orisa</h6>
+                                        <h6 className="fw-700 fz-24 mb-0">Ravan Studio</h6>
                                     </Link>
                                 </div>
                             </div>
