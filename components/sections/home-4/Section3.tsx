@@ -23,36 +23,38 @@ const ARROW_CIRCLE = (
 );
 
 const PROCESS_CARDS = [
-    {
-        cardClass: "card-1",
-        pillClass: "card__process-pill--1",
-        num: "01",
-        title: "Discover & Diagnose",
-        description:
-            "We analyze your market, audience, data, and existing performance to uncover real growth opportunities.",
-    },
-    {
-        cardClass: "card-2",
-        pillClass: "card__process-pill--2",
-        num: "02",
-        title: "Strategy & Plan",
-        description:
-            "We craft data-driven strategies tailored to your goals, ensuring every decision is backed by insights.",
-    },
-    {
-        cardClass: "card-3",
-        pillClass: "card__process-pill--3",
-        num: "03",
-        title: "Execute & Optimize",
-        description: "We implement with precision and continuously optimize to maximize impact and ROI.",
-    },
-    {
-        cardClass: "card-4",
-        pillClass: "card__process-pill--4",
-        num: "04",
-        title: "Scale & Sustain",
-        description: "We help you scale what works and build sustainable systems for long-term growth.",
-    },
+  {
+    cardClass: "card-1",
+    pillClass: "card__process-pill--1",
+    num: "01",
+    title: "Discover & Audit",
+    description:
+      "We begin every engagement with a discovery session: understanding your business model, auditing your existing digital presence, and identifying the highest-leverage opportunities in your market.",
+  },
+  {
+    cardClass: "card-2",
+    pillClass: "card__process-pill--2",
+    num: "02",
+    title: "Strategize & Architect",
+    description:
+      "Our strategists and engineers collaborate to define the solution architecture — whether that's a technical roadmap, a content strategy, or a full-funnel marketing plan. Nothing is built without a blueprint.",
+  },
+  {
+    cardClass: "card-3",
+    pillClass: "card__process-pill--3",
+    num: "03",
+    title: "Build & Execute",
+    description:
+      "Development sprints, content production, campaign launches — executed with precision and communicated transparently. We build in iterations so you can see progress without waiting for a 'big reveal.'",
+  },
+  {
+    cardClass: "card-4",
+    pillClass: "card__process-pill--4",
+    num: "04",
+    title: "Measure & Optimize",
+    description:
+      "Post-launch, we monitor performance against agreed KPIs. Every data signal informs the next optimization cycle. Growth is not a destination — it's an ongoing process.",
+  },
 ];
 
 const QUOTE_ICON = (
@@ -68,114 +70,120 @@ const QUOTE_ICON = (
 
 export default function Section3() {
     return (
-        <div className="container-2200 bg-neutral-50">
-            <section className="sec-3-home-4 pt-130 rounded-5 mx-lg-3 mx-2 fix p-relative bg-neutral-0">
-                {/* Background grid */}
-                <div className="position-absolute w-100 h-100 d-grid top-0 md:grid-cols-7 gap-0 z-0 opacity-10">
-                    {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-                        <div
-                            key={i}
-                            className={
-                                i === 3
-                                    ? "position-relative h-100 border-r border-dark/01 md:border-none"
-                                    : "position-relative h-100 overflow-hidden d-md-block border-dark/01"
-                            }
-                        >
-                            <div className="absolute bottom-0 left-0 right-0 border-white/10" />
-                            {i === 3 && (
-                                <div className="absolute top-[20%] left-0 right-0 h-[30%] bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
-                            )}
-                        </div>
-                    ))}
+      <div className="container-2200 ">
+        <section className="sec-3-home-4 pt-130 rounded-5 mx-lg-3 mx-2 fix p-relative ">
+          {/* Background grid */}
+          <div className="position-absolute w-100 h-100 d-grid top-0 md:grid-cols-7 gap-0 z-0 opacity-10">
+            {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+              <div
+                key={i}
+                className={
+                  i === 3
+                    ? "position-relative h-100 border-r border-dark/01 md:border-none"
+                    : "position-relative h-100 overflow-hidden d-md-block border-dark/01"
+                }
+              >
+                <div className="absolute bottom-0 left-0 right-0 border-white/10" />
+                {i === 3 && (
+                  <div className="absolute top-[20%] left-0 right-0 h-[30%] bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="container p-relative z-1">
+            <div className="row align-items-end g-4">
+              <div className="col-lg-6 col-md-10">
+                <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
+                  <span className="text-uppercase">
+                    <span className="text-1">HOW WE WORK</span>
+                    <span className="text-2">HOW WE WORK</span>
+                  </span>
+                  <i>
+                    {ARROW_SVG}
+                    {ARROW_SVG}
+                  </i>
+                </span>
+                <h3 className="reveal-text mb-0">
+                  <RevealText>
+                    A Process Built for{" "}
+                    <br className="d-xxl-block d-lg-none d-none" />
+                    Clarity and Speed.
+                  </RevealText>
+                </h3>
+              </div>
+              <div className="col-lg-3 ms-auto d-flex justify-content-lg-end">
+                <div
+                  className="at-btn-group at_fade_anim"
+                  data-delay=".4"
+                  data-fade-from="bottom"
+                  data-ease="bounce"
+                >
+                  <Link className="at-btn-circle" href="/contact-1">
+                    {ARROW_CIRCLE}
+                  </Link>
+                  <Link className="at-btn z-index-1" href="/contact-1">
+                    Get a free quote
+                  </Link>
+                  <Link className="at-btn-circle" href="/contact-1">
+                    {ARROW_CIRCLE}
+                  </Link>
                 </div>
+              </div>
+            </div>
 
-                <div className="container p-relative z-1">
-                    <div className="row align-items-end g-4">
-                        <div className="col-lg-6 col-md-10">
-                            <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
-                                <span className="text-uppercase">
-                                    <span className="text-1">HOW WE WORK</span>
-                                    <span className="text-2">HOW WE WORK</span>
-                                </span>
-                                <i>
-                                    {ARROW_SVG}
-                                    {ARROW_SVG}
-                                </i>
-                            </span>
-                            <h3 className="reveal-text mb-0">
-                                <RevealText>
-                                    A structured process built for real-world impact
-                                </RevealText>
-                            </h3>
-                        </div>
-                        <div className="col-lg-3 ms-auto d-flex justify-content-lg-end">
-                            <div
-                                className="at-btn-group at_fade_anim"
-                                data-delay=".4"
-                                data-fade-from="bottom"
-                                data-ease="bounce"
-                            >
-                                <Link className="at-btn-circle" href="/contact-1">
-                                    {ARROW_CIRCLE}
-                                </Link>
-                                <Link className="at-btn z-index-1" href="/contact-1">
-                                    Get a free quote
-                                </Link>
-                                <Link className="at-btn-circle" href="/contact-1">
-                                    {ARROW_CIRCLE}
-                                </Link>
-                            </div>
-                        </div>
+            <div className="row g-4 pt-60">
+              {PROCESS_CARDS.map((card) => (
+                <div key={card.num} className="col-lg-3 col-md-6">
+                  <div
+                    className={`card__process-card at_fade_anim ${card.cardClass}`}
+                    data-delay=".4"
+                    data-fade-from="bottom"
+                    data-ease="bounce"
+                  >
+                    <div className="card__process-visual">
+                      <div className={`card__process-pill ${card.pillClass}`} />
+                      <span className="card__process-num">{card.num}</span>
                     </div>
-
-                    <div className="row g-4 pt-60">
-                        {PROCESS_CARDS.map((card) => (
-                            <div key={card.num} className="col-lg-3 col-md-6">
-                                <div className={`card__process-card at_fade_anim ${card.cardClass}`} data-delay=".4" data-fade-from="bottom" data-ease="bounce">
-                                    <div className="card__process-visual">
-                                        <div className={`card__process-pill ${card.pillClass}`} />
-                                        <span className="card__process-num">{card.num}</span>
-                                    </div>
-                                    <div className="card__process-content">
-                                        <h6 className="card__process-title">{card.title}</h6>
-                                        <p className="card__process-desc">{card.description}</p>
-                                        <div className="card__process-divider" />
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
+                    <div className="card__process-content">
+                      <h6 className="card__process-title">{card.title}</h6>
+                      <p className="card__process-desc">{card.description}</p>
+                      <div className="card__process-divider" />
                     </div>
-
-                    <div className="row align-items-center g-md-5 g-4 mt-lg-0 mt-20">
-                        <div className="col-lg-3 order-lg-1 order-2">
-                            <div
-                                className="at_fade_anim"
-                                data-delay=".4"
-                                data-fade-from="bottom"
-                                data-ease="bounce"
-                            >
-                                <Image
-                                    src="/assets/imgs/pages/img-85.webp"
-                                    alt="orisa"
-                                    width={400}
-                                    height={400}
-                                    className="w-100"
-
-                                />
-                            </div>
-                        </div>
-                        <div className="col-lg-4 order-lg-2 order-1">
-                            <div className="mb-3">{QUOTE_ICON}</div>
-                            <span className="fz-font-3xl neutral-900 reveal-text">
-                                <RevealText>
-                                    We design intelligent systems that help businesses think, decide, and scale
-                                    faster.
-                                </RevealText>
-                            </span>
-                        </div>
-                    </div>
+                  </div>
                 </div>
-            </section>
-        </div>
+              ))}
+            </div>
+
+            <div className="row align-items-center g-md-5 g-4 mt-lg-0 mt-20">
+              <div className="col-lg-3 order-lg-1 order-2">
+                <div
+                  className="at_fade_anim"
+                  data-delay=".4"
+                  data-fade-from="bottom"
+                  data-ease="bounce"
+                >
+                  <Image
+                    src="/assets/imgs/pages/img-85.webp"
+                    alt="orisa"
+                    width={400}
+                    height={400}
+                    className="w-100 h-auto"
+                  />
+                </div>
+              </div>
+              <div className="col-lg-4 order-lg-2 order-1">
+                <div className="mb-3">{QUOTE_ICON}</div>
+                <span className="fz-font-3xl neutral-900 reveal-text">
+                  <RevealText>
+                    We design intelligent systems that help businesses think,
+                    decide, and scale faster.
+                  </RevealText>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     );
 }

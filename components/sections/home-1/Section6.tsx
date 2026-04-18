@@ -7,66 +7,66 @@ import Image from "next/image";
 import Link from "next/link";
 
 const TESTIMONIALS = [
-    {
-        starColor: "#FFB618",
-        img: "/assets/imgs/template/avatar/avatar-6.webp",
-        logo: "/assets/imgs/icons/brand-7.webp",
-        name: "Amelia Wright",
-        position: "Head of Marketing",
-        company: "London United Kingdom",
-        comment:
-            "They delivered not just a design, but a complete brand experience. Strategic, creative, and incredibly detail-oriented.",
-    },
-    {
-        starColor: "#585959",
-        img: "/assets/imgs/template/avatar/avatar-7.webp",
-        logo: "/assets/imgs/icons/brand-8.webp",
-        name: "Lucas Moreno",
-        position: "Product Manager",
-        company: "Barcelona, Spain",
-        comment:
-            "The collaboration was seamless from start to finish. Their UX decisions significantly improved our product engagement.",
-    },
-    {
-        starColor: "#FFB618",
-        img: "/assets/imgs/template/avatar/avatar-8.webp",
-        logo: "/assets/imgs/icons/brand-9.webp",
-        name: "Hannah Lee",
-        position: "Creative Director",
-        company: "Studio Kinetic",
-        comment:
-            "A rare combination of technical expertise and artistic vision. The final result felt premium and purposeful.",
-    },
-    {
-        starColor: "#FFB618",
-        img: "/assets/imgs/template/avatar/avatar-6.webp",
-        logo: "/assets/imgs/icons/brand-7.webp",
-        name: "Amelia Wright",
-        position: "Head of Marketing",
-        company: "London United Kingdom",
-        comment:
-            "They delivered not just a design, but a complete brand experience. Strategic, creative, and incredibly detail-oriented.",
-    },
-    {
-        starColor: "#585959",
-        img: "/assets/imgs/template/avatar/avatar-7.webp",
-        logo: "/assets/imgs/icons/brand-8.webp",
-        name: "Lucas Moreno",
-        position: "Product Manager",
-        company: "Barcelona, Spain",
-        comment:
-            "The collaboration was seamless from start to finish. Their UX decisions significantly improved our product engagement.",
-    },
-    {
-        starColor: "#FFB618",
-        img: "/assets/imgs/template/avatar/avatar-8.webp",
-        logo: "/assets/imgs/icons/brand-9.webp",
-        name: "Hannah Lee",
-        position: "Creative Director",
-        company: "Studio Kinetic",
-        comment:
-            "A rare combination of technical expertise and artistic vision. The final result felt premium and purposeful.",
-    },
+  {
+    starColor: "#FFB618",
+    img: "/assets/imgs/template/avatar/avatar-6.webp",
+    logo: "/assets/imgs/icons/brand-7.webp",
+    name: "Ali Raza",
+    position: "Operations Manager",
+    company: "City Property Group",
+    comment:
+      "The property management system streamlined our entire workflow — from tenant records to rent tracking. What used to take hours is now done in minutes.",
+  },
+  {
+    starColor: "#585959",
+    img: "/assets/imgs/template/avatar/avatar-7.webp",
+    logo: "/assets/imgs/icons/brand-8.webp",
+    name: "Sara Khan",
+    position: "Academic Coordinator",
+    company: "Bright Future Academy",
+    comment:
+      "Their LMS transformed how we manage students, courses, and results. Everything is centralized, easy to use, and incredibly efficient for our staff.",
+  },
+  {
+    starColor: "#FFB618",
+    img: "/assets/imgs/template/avatar/avatar-8.webp",
+    logo: "/assets/imgs/icons/brand-9.webp",
+    name: "Hassan Mehmood",
+    position: "Director",
+    company: "SkillUp Institute",
+    comment:
+      "We moved from spreadsheets to a full student management system. Enrollment, attendance, and performance tracking are now seamless and accurate.",
+  },
+  {
+    starColor: "#FFB618",
+    img: "/assets/imgs/template/avatar/avatar-6.webp",
+    logo: "/assets/imgs/icons/brand-7.webp",
+    name: "Fatima Noor",
+    position: "Property Administrator",
+    company: "Urban Living Solutions",
+    comment:
+      "Managing multiple properties became effortless. The system gives us real-time insights into payments, tenants, and maintenance requests.",
+  },
+  {
+    starColor: "#585959",
+    img: "/assets/imgs/template/avatar/avatar-7.webp",
+    logo: "/assets/imgs/icons/brand-8.webp",
+    name: "Bilal Ahmed",
+    position: "IT Manager",
+    company: "EduCore Systems",
+    comment:
+      "The custom management system replaced our outdated processes. It's fast, reliable, and tailored exactly to our operational needs.",
+  },
+  {
+    starColor: "#FFB618",
+    img: "/assets/imgs/template/avatar/avatar-8.webp",
+    logo: "/assets/imgs/icons/brand-9.webp",
+    name: "Ayesha Siddiqui",
+    position: "School Administrator",
+    company: "Knowledge Hub",
+    comment:
+      "Attendance tracking, grading, and communication are now all in one place. The LMS made our institution far more organized and scalable.",
+  },
 ];
 
 const LOGO_SVG = (
@@ -96,84 +96,99 @@ const ARROW_NEXT_SVG = (
 
 export default function Section6() {
     return (
-        <div className="container-2200">
-            <section id="sec-6-home-1" className="sec-6-home-1 mx-lg-3 mx-2 bg-black pt-100 pb-100 rounded-5 changeless overflow-hidden">
-                <div className="container">
-                    <div className="row align-items-end mb-50 g-3 z-index-2">
-                        <div className="col-md-8">
-                            {LOGO_SVG}
-                            <h2 className="alt-section-title lh-1 mb-10 reveal-text text-white">
-                                <RevealText>Trusted by Clients</RevealText>
-                            </h2>
-                            <p className="mg-portfolio-dec mb-50 text-white mb-0">
-                                Real client experiences that speak to the strength of our work.
-                            </p>
-                        </div>
-                        <div className="col-lg-2 ms-auto">
-                            <div className="swiper-button-wrapper justify-content-end">
-                                <button type="button" className="swiper-btn-prev" aria-label="Previous">
-                                    {ARROW_PREV_SVG}
-                                </button>
-                                <button type="button" className="swiper-btn-next" aria-label="Next">
-                                    {ARROW_NEXT_SVG}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="row">
-                        <div className="col-12 scroll-move-up2 z-index-2">
-                            <SwiperDynamic
-                                className="swiper slider-testimonial rounded-4"
-                                slidesPerView={1}
-                                spaceBetween={24}
-                                centeredSlides
-                                loop
-                                navigation={{
-                                    prevEl: "#sec-6-home-1 .swiper-btn-prev",
-                                    nextEl: "#sec-6-home-1 .swiper-btn-next",
-                                }}
-                                breakpoints={{
-                                    768: { slidesPerView: 1 },
-                                    992: { slidesPerView: 1 },
-                                    1200: { slidesPerView: 3 },
-                                }}
-                            >
-                                {TESTIMONIALS.map((item, idx) => (
-                                    <TestimonialCard1
-                                        key={`testimonial-${idx}`}
-                                        img={item.img}
-                                        logo={item.logo}
-                                        name={item.name}
-                                        position={item.position}
-                                        company={item.company}
-                                        comment={item.comment}
-                                        starColor={item.starColor}
-                                    />
-                                ))}
-                            </SwiperDynamic>
-                        </div>
-                        <div className="col-12 text-center pt-50 z-index-1">
-                            <Link href="mailto:hello@orisa.com" className="at-btn bg-transparent p-relative">
-                                <Image
-                                    className="badge-zoon-in"
-                                    src="/assets/imgs/icons/badge-2.svg"
-                                    alt="orisa"
-                                    width={120}
-                                    height={120}
-                                />
-                                <span className="position-absolute top-50 start-50 translate-middle d-flex flex-column align-items-center justify-content-center overflow-unset">
-                                    <span className="mt-2 badge-text-zoom-in overflow-unset text-wrap">
-                                        <span className="fw-700 common-white text-uppercase overflow-unset">
-                                            Client <br />
-                                            Stories
-                                        </span>
-                                    </span>
-                                </span>
-                            </Link>
-                        </div>
-                    </div>
+      <div className="container-2200">
+        <section
+          id="sec-6-home-1"
+          className="sec-6-home-1 mx-lg-3 mx-2 bg-black pt-100 pb-100 rounded-5 changeless overflow-hidden"
+        >
+          <div className="container">
+            <div className="row align-items-end mb-50 g-3 z-index-2">
+              <div className="col-md-8">
+                {LOGO_SVG}
+                <h2 className="alt-section-title lh-1 mb-10 reveal-text text-white">
+                  <RevealText>Results Speak. Clients Confirm.</RevealText>
+                </h2>
+                <p className="mg-portfolio-dec mb-50 text-white mb-0">
+                  Real client experiences that speak to the strength of our
+                  work.
+                </p>
+              </div>
+              <div className="col-lg-2 ms-auto">
+                <div className="swiper-button-wrapper justify-content-end">
+                  <button
+                    type="button"
+                    className="swiper-btn-prev"
+                    aria-label="Previous"
+                  >
+                    {ARROW_PREV_SVG}
+                  </button>
+                  <button
+                    type="button"
+                    className="swiper-btn-next"
+                    aria-label="Next"
+                  >
+                    {ARROW_NEXT_SVG}
+                  </button>
                 </div>
-            </section>
-        </div>
+              </div>
+            </div>
+            <div className="row">
+              <div className="col-12 scroll-move-up2 z-index-2">
+                <SwiperDynamic
+                  className="swiper slider-testimonial rounded-4"
+                  slidesPerView={1}
+                  spaceBetween={24}
+                  centeredSlides
+                  loop
+                  navigation={{
+                    prevEl: "#sec-6-home-1 .swiper-btn-prev",
+                    nextEl: "#sec-6-home-1 .swiper-btn-next",
+                  }}
+                  breakpoints={{
+                    768: { slidesPerView: 1 },
+                    992: { slidesPerView: 1 },
+                    1200: { slidesPerView: 3 },
+                  }}
+                >
+                  {TESTIMONIALS.map((item, idx) => (
+                    <TestimonialCard1
+                      key={`testimonial-${idx}`}
+                      img={item.img}
+                      logo={item.logo}
+                      name={item.name}
+                      position={item.position}
+                      company={item.company}
+                      comment={item.comment}
+                      starColor={item.starColor}
+                    />
+                  ))}
+                </SwiperDynamic>
+              </div>
+              <div className="col-12 text-center pt-50 z-index-1">
+                <Link
+                  href="mailto:hello@orisa.com"
+                  className="at-btn bg-transparent p-relative"
+                >
+                  <Image
+                    className="badge-zoon-in"
+                    src="/assets/imgs/icons/badge-2.svg"
+                    alt="orisa"
+                    width={120}
+                    height={120}
+                  />
+                  <span className="position-absolute top-50 start-50 translate-middle d-flex flex-column align-items-center justify-content-center overflow-unset">
+                    <span className="mt-2 badge-text-zoom-in overflow-unset text-wrap">
+                      <span className="fw-700 common-white text-uppercase overflow-unset">
+                        Client <br />
+                        Stories
+                      </span>
+                    </span>
+                  </span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     );
 }

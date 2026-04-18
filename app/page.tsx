@@ -11,12 +11,12 @@ import Section4_H1 from "@/components/sections/home-1/Section4";
 
 
 // Remaining sections for layout stability (Placeholders for next steps)
+import Section3 from "@/components/sections/home-4/Section3"
+import Section6 from "@/components/sections/home-1/Section6"
 import Section7 from "@/components/sections/home-2/Section7";
-import Section8 from "@/components/sections/home-2/Section8";
-import Section9 from "@/components/sections/home-2/Section9";
+import Section9_H3 from "@/components/sections/home-3/Section9";
+import Section9_H2 from "@/components/sections/home-2/Section9";
 import Section10 from "@/components/sections/home-2/Section10";
-import Section11 from "@/components/sections/home-2/Section11";
-import Section12 from "@/components/sections/home-2/Section12";
 import Section13 from "@/components/sections/home-2/Section13";
 
 export default function Home() {
@@ -29,27 +29,32 @@ export default function Home() {
         <Section2_H2 />
 
         {/* The extra space between the hero section and the services */}
-        
 
         {/* Word Section 3: Services Overview ("Things we offer") */}
         <Section4_H1 />
 
-        {/* Word Section 4: Why Ravan ("Why Choose us") */}
-        <Section10/>
-
         {/* Word Section 5: Social Proof (Stats Bar) */}
-        <Section9 />
+        <Section9_H2 />
 
-        {/* Word Section 6: Portfolio ("Selected work we are proud of") */}
-        <Section7/>
+        {/* Word Section 4: Why Ravan ("Why Choose us")  home 2*/}
+        <Section10 />
+
+        {/* Word Section 6: Portfolio ("Selected work we are proud of") home 2 */}
+        <Section7 />
+
+        {/* Word Section 7: Our Process  home 4 */}
+        <Section3 />
+
+        {/* Word Section 7: Our Process */}
+        <Section6 />
+
+        {/* Word Section 9: Blog */}
+        <Section13 />
+
+        {/* Word Section 7: Our Process */}
+        <Section9_H3 />
 
         {/* Placeholder sections for next update */}
-        <Section8 />
-        <Section9 />
-        <Section10 />
-        <Section11 />
-        <Section12 />
-        <Section13 />
       </Layout>
     </>
   );

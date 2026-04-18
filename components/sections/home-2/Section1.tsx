@@ -43,12 +43,12 @@ export default function Section1({ classList }: { classList?: string }) {
             data-background="/assets/imgs/pages/noise.gif"
           />
           <div className="container p-relative z-1">
-            <div className="row g-4 align-items-end">
+            <div className="row g-4 align-items-center">
               <div className="col-xxl-2 col-md-4">
                 <div className="ripple-image ripples rounded-3 overflow-hidden">
                   <Image
                     className="img-cover"
-                    src="/assets/imgs/pages/img-27.webp"
+                    src="/assets/imgs/pages/img-12.webp"
                     alt="orisa"
                     width={400}
                     height={500}

@@ -23,10 +23,34 @@ const ARROW_CIRCLE = (
 );
 
 const TEAM = [
-    { classList: "col-lg-3 col-md-6 pt-md-5", linkPost: "/team-details", img: "/assets/imgs/pages/img-17.webp", name: "Darrell Steward", position: "UI/UX Designer" },
-    { classList: "col-lg-3 col-md-6", linkPost: "/team-details", img: "/assets/imgs/pages/img-18.webp", name: "Amelia Courtney", position: "Project Manager" },
-    { classList: "col-lg-3 col-md-6 pt-md-5", linkPost: "/team-details", img: "/assets/imgs/pages/img-19.webp", name: "Esther Howard", position: "Software Developer" },
-    { classList: "col-lg-3 col-md-6", linkPost: "/team-details", img: "/assets/imgs/pages/img-20.webp", name: "Jacob Jones", position: "Marketing CEO" },
+  {
+    classList: "col-lg-3 col-md-6 pt-md-5",
+    linkPost: "/team-details",
+    img: "/assets/imgs/pages/img-17.webp",
+    name: "Zabih Bakhtiari",
+    position: "UI/UX Designer",
+  },
+  {
+    classList: "col-lg-3 col-md-6",
+    linkPost: "/team-details",
+    img: "/assets/imgs/pages/img-18.webp",
+    name: "Setara Bakhtiari",
+    position: "Project Manager",
+  },
+  {
+    classList: "col-lg-3 col-md-6 pt-md-5",
+    linkPost: "/team-details",
+    img: "/assets/imgs/pages/img-19.webp",
+    name: "Freshta Nazari",
+    position: "Software Developer",
+  },
+  {
+    classList: "col-lg-3 col-md-6",
+    linkPost: "/team-details",
+    img: "/assets/imgs/pages/img-20.webp",
+    name: "Tamana Samim",
+    position: "Marketing CEO",
+  },
 ];
 
 const TAGS = [
@@ -39,100 +63,104 @@ const TAGS = [
 
 export default function Section9() {
     return (
-        <section className="home-3-section-9 p-relative">
-            {/* Background grid */}
-            <div className="position-absolute w-100 h-100 d-grid top-0 md:grid-cols-7 gap-0 z-n1 opacity-10">
-                {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-                    <div
-                        key={i}
-                        className={
-                            i === 3
-                                ? "position-relative h-100 border-r border-dark/01 md:border-none"
-                                : "position-relative h-100 overflow-hidden d-md-block border-dark/01"
-                        }
-                    >
-                        <div className="absolute bottom-0 left-0 right-0 border-white/10" />
-                        {i === 3 && (
-                            <div className="absolute top-[20%] left-0 right-0 h-[30%] bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
-                        )}
-                    </div>
-                ))}
+      <section className="home-3-section-9 p-relative">
+        {/* Background grid */}
+        <div className="position-absolute w-100 h-100 d-grid top-0 md:grid-cols-7 gap-0 z-n1 opacity-10">
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <div
+              key={i}
+              className={
+                i === 3
+                  ? "position-relative h-100 border-r border-dark/01 md:border-none"
+                  : "position-relative h-100 overflow-hidden d-md-block border-dark/01"
+              }
+            >
+              <div className="absolute bottom-0 left-0 right-0 border-white/10" />
+              {i === 3 && (
+                <div className="absolute top-[20%] left-0 right-0 h-[30%] bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
+              )}
             </div>
+          ))}
+        </div>
 
-            <div className="pt-120 overflow-hidden">
-                <div className="container">
-                    <div className="row align-items-center">
-                        <div className="col-12">
-                            <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
-                                <span className="text-uppercase">
-                                    <span className="text-1">MEET OUR TEAM</span>
-                                    <span className="text-2">MEET OUR TEAM</span>
-                                </span>
-                                <i>
-                                    {ARROW_SVG}
-                                    {ARROW_SVG}
-                                </i>
-                            </span>
-                        </div>
-                        <div className="col-lg-5 h-100">
-                            <h1 className="section-title fw-500 fz-ds-1 lh-1 reveal-text">
-                                <RevealText>Behind the Visionaries</RevealText>
-                            </h1>
-                        </div>
-                        <div className="col-lg-5 ms-auto">
-                            <p className="fz-font-3xl mb-4">
-                                Creative experts designing meaningful digital experiences that help ambitious brands grow
-                                faster and lead their markets.
-                            </p>
-                            <div
-                                className="at-btn-group at_fade_anim"
-                                data-delay=".4"
-                                data-fade-from="bottom"
-                                data-ease="bounce"
-                            >
-                                <Link className="at-btn-circle" href="/portfolio-1">
-                                    {ARROW_CIRCLE}
-                                </Link>
-                                <Link className="at-btn z-index-1" href="/portfolio-1">
-                                    Join our Team
-                                </Link>
-                                <Link className="at-btn-circle" href="/portfolio-1">
-                                    {ARROW_CIRCLE}
-                                </Link>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="row pt-80 g-4">
-                        {TEAM.map((member, index) => (
-                            <TeamCard1
-                                key={index}
-                                classList={member.classList}
-                                linkPost={member.linkPost}
-                                img={member.img}
-                                name={member.name}
-                                position={member.position}
-                            />
-                        ))}
-                    </div>
-
-                    <div className="row">
-                        <div className="col-12 order-5">
-                            <div
-                                className="d-flex flex-wrap align-items-center justify-content-lg-between justify-content-center pb-50 pt-50 gap-md-4 gap-2 at_fade_anim"
-                                data-fade-from="bottom"
-                                data-duration="2"
-                            >
-                                {TAGS.map((tag, i) => (
-                                    <p key={i} className="neutral-900 mb-0">
-                                        {tag}
-                                    </p>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
+        <div className="pt-120 overflow-hidden">
+          <div className="container">
+            <div className="row align-items-center">
+              <div className="col-12">
+                <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
+                  <span className="text-uppercase">
+                    <span className="text-1">WHO WE ARE</span>
+                    <span className="text-2">WHO WE ARE</span>
+                  </span>
+                  <i>
+                    {ARROW_SVG}
+                    {ARROW_SVG}
+                  </i>
+                </span>
+              </div>
+              <div className="col-lg-5 h-100">
+                <h1 className="section-title fw-500 fz-ds-1 lh-1 reveal-text">
+                  <RevealText>Behind the Visionaries</RevealText>
+                </h1>
+              </div>
+              <div className="col-lg-5 ms-auto">
+                <p className="fz-font-3xl mb-4">
+                  Ravan Studio was founded on a single belief: that great
+                  software and great marketing are not separate disciplines —
+                  they are the same conversation happening at different layers.
+                  Our team brings together software engineers, UX designers,
+                  content strategists, and performance marketers who think in
+                  systems, not silos.
+                </p>
+                <div
+                  className="at-btn-group at_fade_anim"
+                  data-delay=".4"
+                  data-fade-from="bottom"
+                  data-ease="bounce"
+                >
+                  <Link className="at-btn-circle" href="/portfolio-1">
+                    {ARROW_CIRCLE}
+                  </Link>
+                  <Link className="at-btn z-index-1" href="/portfolio-1">
+                    Meet the Team
+                  </Link>
+                  <Link className="at-btn-circle" href="/portfolio-1">
+                    {ARROW_CIRCLE}
+                  </Link>
                 </div>
+              </div>
             </div>
-        </section>
+
+            <div className="row pt-80 g-4">
+              {TEAM.map((member, index) => (
+                <TeamCard1
+                  key={index}
+                  classList={member.classList}
+                  linkPost={member.linkPost}
+                  img={member.img}
+                  name={member.name}
+                  position={member.position}
+                />
+              ))}
+            </div>
+
+            <div className="row">
+              <div className="col-12 order-5">
+                <div
+                  className="d-flex flex-wrap align-items-center justify-content-lg-between justify-content-center pb-50 pt-50 gap-md-4 gap-2 at_fade_anim"
+                  data-fade-from="bottom"
+                  data-duration="2"
+                >
+                  {TAGS.map((tag, i) => (
+                    <p key={i} className="neutral-900 mb-0">
+                      {tag}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     );
 }

@@ -29,104 +29,146 @@ function FooterServiceTag({ label }: { label: string }) {
 
 export default function Footer2() {
     return (
-        <footer className="footer-fixed-bottom bg-neutral-950 changeless">
-            <div className="at-footer-area mp-footer-style mp-footer-style-2 pt-120 pb-0">
-                <div className="container">
-                    <div className="row g-5 pb-md-5 pb-2">
-                        <div className="col-lg-4">
-                            <div className="d-flex flex-wrap align-items-start gap-5">
-                                <div className="at-header-logo">
-                                    <Link href="/">
-                                        <Image
-                                            data-width="30"
-                                            src="/assets/imgs/template/logo/favicon-dark.svg"
-                                            alt="Orisa"
-                                            width={30}
-                                            height={30}
-                                        />
-                                        <h6 className="fw-700 text-white mb-0 fz-24">Orisa</h6>
-                                    </Link>
-                                </div>
-                                <div className="d-flex flex-column gap-3">
-                                    <h6 className="text-white mb-2 fw-medium">+212-555-7398</h6>
-                                    <h6 className="text-white mb-2">
-                                        <a href="mailto:hello@orisa.com" className="text-white text-decoration-none">hello@orisa.com</a>
-                                    </h6>
-                                    <h6 className="text-white mb-0">
-                                        245 Fifth Avenue, Suite 1800
-                                        <br />
-                                        New York, NY 10016, USA
-                                    </h6>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="col-lg-4 col-md-6 mx-auto">
-                            <div className="at-footer-widget alt-footer-link-item-wrap row">
-                                <div className="alt-footer-link-item col-6">
-                                    <ul>
-                                        <li className="mb-15"><Link href="/">Home</Link></li>
-                                        <li className="mb-15"><Link href="/about-1">About</Link></li>
-                                        <li className="mb-15"><Link href="/portfolio-1">Works</Link></li>
-                                        <li className="mb-15"><Link href="/archive-1">Blog</Link></li>
-                                        <li className="mb-15"><Link href="/contact-1">Contact</Link></li>
-                                    </ul>
-                                </div>
-                                <div className="alt-footer-link-item col-6">
-                                    <ul>
-                                        <li className="mb-15"><Link href="/product-archive">Shop</Link></li>
-                                        <li className="mb-15"><Link href="/pricing">Pricing</Link></li>
-                                        <li className="mb-15"><Link href="/product-cart">Cart</Link></li>
-                                        <li className="mb-15"><Link href="/product-checkout">Checkout</Link></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="col-lg-3 col-md-6 flex-column justify-content-lg-end d-none d-md-flex">
-                            <p className="footer-2-follow-label text-white opacity-50 text-uppercase small mb-3">Follow Us</p>
-                            <div className="at-footer-widget at-footer-link">
-                                <div className="at-hero-social">
-                                    <a href="#">Twitter {SOCIAL_ARROW}</a>
-                                    <a href="#">Facebook {SOCIAL_ARROW}</a>
-                                    <a href="#">Instagram {SOCIAL_ARROW}</a>
-                                    <a href="#">Linkedin {SOCIAL_ARROW}</a>
-                                    <a href="#">Behance {SOCIAL_ARROW}</a>
-                                    <a href="#">Dribbble {SOCIAL_ARROW}</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="footer-2-border pt-40 pb-40">
-                        <div className="row align-items-end g-4">
-                            <div className="col-lg-10 col-md-8">
-                                <span className="at-footer-copyright">Orisa © 2026</span>
-                                <div className="at-title-anim overflow-hidden">
-                                    <h2 className="footer-2-connect-title text-white mb-0 at-title-text text-scale-anim">Let&apos;s Connect</h2>
-                                </div>
-                            </div>
-                            <div className="col-lg-2 col-md-4 text-end">
-                                <div className="d-flex flex-wrap align-items-end gap-4 gap-md-5 mb-3">
-                                    <div className="footer-2-hours text-white">
-                                        <span className="d-block fz-font-md opacity-50">Mo - Sa</span>
-                                        <h5 className="fw-400 common-white">9am - 5pm</h5>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="row d-none d-md-block">
-                            <div className="col-12">
-                                <ul className="d-flex flex-wrap gap-lg-4 gap-2 ps-3 pt-4 pb-2">
-                                    {FOOTER_SERVICES.map((label) => (
-                                        <li key={label}>
-                                            <FooterServiceTag label={label} />
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+      <footer className="footer-fixed-bottom bg-neutral-950 changeless">
+        <div className="at-footer-area mp-footer-style mp-footer-style-2 pt-120 pb-0">
+          <div className="container">
+            <div className="row g-5 pb-md-5 pb-2">
+              <div className="col-lg-4">
+                <div className="d-flex flex-wrap align-items-start gap-5">
+                  <div className="at-header-logo">
+                    <Link href="/">
+                      <Image
+                        data-width="30"
+                        src="/assets/imgs/template/logo/favicon-dark.svg"
+                        alt="Orisa"
+                        width={30}
+                        height={30}
+                      />
+                      <h6 className="fw-700 text-white mb-0 fz-24">Ravan</h6>
+                    </Link>
+                  </div>
+                  <div className="d-flex flex-column gap-3">
+                    <h6 className="text-white mb-2 fw-medium">+212-555-7398</h6>
+                    <h6 className="text-white mb-2">
+                      <a
+                        href="mailto:hello@orisa.com"
+                        className="text-white text-decoration-none"
+                      >
+                        info@ravan.studio
+                      </a>
+                    </h6>
+                    <h6 className="text-white mb-0">
+                      245 Fifth Avenue, Suite 1800
+                      <br />
+                      New York, NY 10016, USA
+                    </h6>
+                  </div>
                 </div>
+              </div>
+              <div className="col-lg-4 col-md-6 mx-auto">
+                <div className="at-footer-widget alt-footer-link-item-wrap row">
+                  <div className="alt-footer-link-item col-6">
+                    <ul>
+                      <li className="mb-15">
+                        <Link href="/">Home</Link>
+                      </li>
+                      <li className="mb-15">
+                        <Link href="/about-1">About</Link>
+                      </li>
+                      <li className="mb-15">
+                        <Link href="/portfolio-1">Works</Link>
+                      </li>
+                      <li className="mb-15">
+                        <Link href="/archive-1">Blog</Link>
+                      </li>
+                      <li className="mb-15">
+                        <Link href="/contact-1">Contact</Link>
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="alt-footer-link-item col-6">
+                    <ul>
+                      <li className="mb-15">
+                        <Link href="/product-archive">Shop</Link>
+                      </li>
+                      <li className="mb-15">
+                        <Link href="/pricing">Pricing</Link>
+                      </li>
+                      <li className="mb-15">
+                        <Link href="/product-cart">Cart</Link>
+                      </li>
+                      <li className="mb-15">
+                        <Link href="/product-checkout">Checkout</Link>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div className="col-lg-3 col-md-6 flex-column justify-content-lg-end d-none d-md-flex">
+                <p className="footer-2-follow-label text-white opacity-50 text-uppercase small mb-3">
+                  Follow Us
+                </p>
+                <div className="at-footer-widget at-footer-link">
+                  <div className="at-hero-social">
+                    <a
+                      href="https://x.com/Ravan_Studio"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Twitter {SOCIAL_ARROW}
+                    </a>
+                    <a
+                      href="https://www.facebook.com/ravanstudio26/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Facebook {SOCIAL_ARROW}
+                    </a>
+                    <a
+                      href="https://www.instagram.com/ravanstudio.rs?igsh=cmJxM2s5bWN4MGJz"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Instagram {SOCIAL_ARROW}
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/company/ravan-studio/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Linkedin {SOCIAL_ARROW}
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
-        </footer>
+
+            <div className="footer-2-border pt-40 pb-40">
+              <div className="row align-items-end g-4">
+                <div className="col-lg-10 col-md-8">
+                  <span className="at-footer-copyright">
+                    Ravan Studio © 2026
+                  </span>
+                  <div className="at-title-anim overflow-hidden">
+                    <h2 className="footer-2-connect-title text-white mb-0 at-title-text text-scale-anim">
+                      Let&apos;s Connect
+                    </h2>
+                  </div>
+                </div>
+                <div className="col-lg-2 col-md-4 text-end">
+                  <div className="d-flex flex-wrap align-items-end gap-4 gap-md-5 mb-3">
+                    <div className="footer-2-hours text-white">
+                      <span className="d-block fz-font-md opacity-50">
+                        Mo - Sa
+                      </span>
+                      <h5 className="fw-400 common-white">9am - 5pm</h5>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
     );
 }
