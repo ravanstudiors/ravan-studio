@@ -35,7 +35,7 @@ const STATS = [
 export default function Section9() {
     return (
         <section className="home-2-section-9 at-item-anime-area">
-            <div className="container pt-100 pb-100">
+            <div className="container pt-50 pb-50">
                 <div className="row justify-content-center">
                     {STATS.map((stat, index) => (
                         <div

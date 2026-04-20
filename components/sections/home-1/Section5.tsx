@@ -71,52 +71,58 @@ const PORTFOLIO_ITEMS = [
 
 export default function Section5({ classList = "" }: { classList?: string }) {
     return (
-        <div className={`mg-portfolio-area pt-145 pb-65 ${classList}`.trim()}>
-            <div className="container">
-                <div className="row">
-                    <div className="col-xxl-4 col-lg-4">
-                        <div className="mg-portfolio-title-wrap mg-portfolio-pin mb-30">
-                            {CUBE_SVG}
-                            <h2 className="alt-section-title lh-1 mb-30 reveal-text">
-                                <RevealText>
-                                    Selected work we&apos;re proud of
-                                </RevealText>
-                            </h2>
-                            <div className="at_fade_anim" data-delay=".3">
-                                <p className="mg-portfolio-dec mb-50">
-                                    A curated selection of projects where strategy, creativity, and craftsmanship come together to build meaningful and enduring brand experiences.
-                                </p>
-                            </div>
-                            <div className="at-btn-group at_fade_anim" data-delay=".4" data-fade-from="bottom" data-ease="bounce">
-                                <Link className="at-btn-circle" href="/portfolio-1">
-                                    {ARROW_CIRCLE_SVG}
-                                </Link>
-                                <Link className="at-btn z-index-1" href="/portfolio-1">
-                                    View latest projects
-                                </Link>
-                                <Link className="at-btn-circle" href="/portfolio-1">
-                                    {ARROW_CIRCLE_SVG}
-                                </Link>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="col-lg-7 ms-auto">
-                        <div className="mg-portfolio-item-wrap ml-130 mb-40">
-                            {PORTFOLIO_ITEMS.map((item, idx) => (
-                                <PortfolioCard1
-                                    key={idx}
-                                    link={item.link}
-                                    img={item.img}
-                                    title={item.title}
-                                    description={item.description}
-                                    tags={item.tags}
-                                    classList={item.classList}
-                                />
-                            ))}
-                        </div>
-                    </div>
+      <div className={`mg-portfolio-area pt-145 pb-65 ${classList}`.trim()}>
+        <div className="container">
+          <div className="row">
+            <div className="col-xxl-4 col-lg-4">
+              <div className="mg-portfolio-title-wrap mg-portfolio-pin mb-30">
+                {CUBE_SVG}
+                <h2 className="alt-section-title lh-1 mb-30 reveal-text">
+                  <RevealText>Projects That Prove the Point.</RevealText>
+                </h2>
+                <div className="at_fade_anim" data-delay=".3">
+                  <p className="mg-portfolio-dec mb-50">
+                    A curated selection of web applications, e-commerce stores,
+                    brand identities, and SEO campaigns — each one a
+                    demonstration of what happens when development, design, and
+                    strategy work as one.
+                  </p>
                 </div>
+                <div
+                  className="at-btn-group at_fade_anim"
+                  data-delay=".4"
+                  data-fade-from="bottom"
+                  data-ease="bounce"
+                >
+                  <Link className="at-btn-circle" href="/portfolio-1">
+                    {ARROW_CIRCLE_SVG}
+                  </Link>
+                  <Link className="at-btn z-index-1" href="/portfolio-1">
+                    View All Projects
+                  </Link>
+                  <Link className="at-btn-circle" href="/portfolio-1">
+                    {ARROW_CIRCLE_SVG}
+                  </Link>
+                </div>
+              </div>
             </div>
+            <div className="col-lg-7 ms-auto">
+              <div className="mg-portfolio-item-wrap ml-130 mb-40">
+                {PORTFOLIO_ITEMS.map((item, idx) => (
+                  <PortfolioCard1
+                    key={idx}
+                    link={item.link}
+                    img={item.img}
+                    title={item.title}
+                    description={item.description}
+                    tags={item.tags}
+                    classList={item.classList}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     );
 }

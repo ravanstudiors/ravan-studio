@@ -57,11 +57,6 @@ export default function Footer2() {
                         info@ravan.studio
                       </a>
                     </h6>
-                    <h6 className="text-white mb-0">
-                      245 Fifth Avenue, Suite 1800
-                      <br />
-                      New York, NY 10016, USA
-                    </h6>
                   </div>
                 </div>
               </div>
@@ -70,16 +65,13 @@ export default function Footer2() {
                   <div className="alt-footer-link-item col-6">
                     <ul>
                       <li className="mb-15">
-                        <Link href="/">Home</Link>
+                        <Link href="/about-1">About Ravan Studio </Link>
                       </li>
                       <li className="mb-15">
-                        <Link href="/about-1">About</Link>
+                        <Link href="/portfolio-1">Our Work </Link>
                       </li>
                       <li className="mb-15">
-                        <Link href="/portfolio-1">Works</Link>
-                      </li>
-                      <li className="mb-15">
-                        <Link href="/archive-1">Blog</Link>
+                        <Link href="/archive-1">Insights & Blog </Link>
                       </li>
                       <li className="mb-15">
                         <Link href="/contact-1">Contact</Link>
@@ -147,7 +139,7 @@ export default function Footer2() {
               <div className="row align-items-end g-4">
                 <div className="col-lg-10 col-md-8">
                   <span className="at-footer-copyright">
-                    Ravan Studio © 2026
+                    © 2026 Ravan Studio. All Rights Reserved.
                   </span>
                   <div className="at-title-anim overflow-hidden">
                     <h2 className="footer-2-connect-title text-white mb-0 at-title-text text-scale-anim">

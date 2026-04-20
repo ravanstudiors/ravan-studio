@@ -74,195 +74,219 @@ const ICON_BUILD = (
 );
 
 const SERVICES = [
-    {
-        type: "card-1",
-        background: "/assets/imgs/pages/img-76.webp",
-        icon: ICON_STRATEGY,
-        title: "Strategy & Research",
-        description: "Through research, analysis, and positioning, we build a clear foundation for meaningful digital growth.",
-        textWhite: true,
-    },
-    {
-        type: "card-2",
-        img: "/assets/imgs/pages/img-77.webp",
-        imgPosition: "bottom",
-        icon: ICON_DESIGN,
-        title: "Design & Experience",
-        description: "Every interaction is crafted to balance beauty, usability, and brand personality.",
-        textWhite: false,
-    },
-    {
-        type: "card-3",
-        imgTop: "/assets/imgs/pages/img-78.webp",
-        imgBottom: "/assets/imgs/pages/img-79.webp",
-        icon: ICON_NETWORK,
-        title: "Network Integration",
-        description:
-            "From on-premise to cloud environments, we ensure seamless communication, scalability, and operational stability.",
-        textWhite: true,
-    },
-    {
-        type: "card-2",
-        img: "/assets/imgs/pages/img-80.webp",
-        imgPosition: "bottom",
-        contentPosition: "top-50",
-        icon: ICON_BUILD,
-        title: "Build & Launch",
-        description:
-            "Bring ideas to life with clean, scalable, and performance-driven builds. From development to launch, we focus on reliability and long-term growth.",
-        textWhite: false,
-    },
+  {
+    type: "card-1",
+    background: "/assets/imgs/pages/img-76.webp",
+    icon: ICON_STRATEGY,
+    title: "Web Application Development",
+    description:
+      "We build scalable web products—from company websites to fully custom applications—architected from the ground up with no templates or shortcuts.",
+    link: "/services/web-application-development",
+    textWhite: true,
+  },
+  {
+    type: "card-2",
+    img: "/assets/imgs/pages/img-77.webp",
+    imgPosition: "bottom",
+    icon: ICON_DESIGN,
+    title: "E-Commerce Solutions",
+    description:
+      "Conversion-focused e-commerce websites and WooCommerce stores, built for speed, mobile performance, and real sales growth.",
+    link: "/services/ecommerce-solutions",
+    textWhite: false,
+  },
+  {
+    type: "card-3",
+    imgTop: "/assets/imgs/pages/img-78.webp",
+    imgBottom: "/assets/imgs/pages/img-79.webp",
+    icon: ICON_NETWORK,
+    title: "Graphic Design",
+    description:
+      "Brand identities, UI/UX, and visual systems designed to capture attention and stay consistent across every platform.",
+    link: "/services/graphic-design",
+    textWhite: true,
+  },
+  {
+    type: "card-2",
+    img: "/assets/imgs/pages/img-80.webp",
+    imgPosition: "bottom",
+    contentPosition: "top-50",
+    icon: ICON_BUILD,
+    title: "SEO & Optimization",
+    description:
+      "Entity-based SEO and technical optimization focused on long-term visibility, authority, and compounding growth.",
+    link: "/services/seo-optimization",
+    textWhite: false,
+  },
 ];
 
 export default function Section2() {
     return (
-        <div className="bg-neutral-50">
-            <section className="sec-2-home-4 portfolio-area pt-80 pb-80 fix">
-                <div className="container">
-                    <div className="row pb-60">
-                        <div className="col-lg-2 col-md-3">
-                            <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
-                                <span className="text-uppercase">
-                                    <span className="text-1">what we offer</span>
-                                    <span className="text-2">what we offer</span>
-                                </span>
-                                <i>
-                                    {ARROW_SVG}
-                                    {ARROW_SVG}
-                                </i>
-                            </span>
-                            <div className="pt-40 ps-5 d-none d-md-block">
-                                <Image
-                                    src="/assets/imgs/pages/img-gemstone.webp"
-                                    alt="orisa"
-                                    width={80}
-                                    height={110}
-                                    className="portfolio-text"
-                                />
-                            </div>
-                        </div>
-                        <div className="col-lg-6 col-md-9">
-                            <h3 className="reveal-text lh-1">
-                                <RevealText>
-                                    Turning ideas into digital experiences that perform in the real world.
-                                </RevealText>
-                            </h3>
-                        </div>
-                        <div className="col-lg-3 col-md-6 ms-auto mt-md-0 mt-4">
-                            <ul className="list-unstyled navigation-section-10">
-                                {AVATARS.map((src, i) => (
-                                    <li key={i}>
-                                        <div className="icon-shape size-60 rounded-2 fix">
-                                            <Image
-                                                src={src}
-                                                alt="orisa"
-                                                width={60}
-                                                height={60}
-                                                className="img-cover w-100 h-100"
-
-                                            />
-                                        </div>
-                                    </li>
-                                ))}
-                            </ul>
-                            <div className="d-flex gap-3 pt-30">
-                                <div>{QUOTE_SVG}</div>
-                                <span className="neutral-900">
-                                    We design intelligent systems that help businesses think, decide, and scale faster.
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="row g-3">
-                        {SERVICES.map((service, index) => (
-                            <div key={index} className="col-lg-3 col-md-6">
-                                {service.type === "card-1" ? (
-                                    <div
-                                        className="at-service-card card-1 rounded-4 overflow-hidden p-relative bg-cover"
-                                        data-background={service.background}
-                                        style={{
-                                            backgroundImage: `url(${service.background})`,
-                                            backgroundSize: "cover",
-                                        }}
-                                    >
-                                        <Link href="#" className="p-absolute top-0 left-0 w-100 h-100" aria-hidden />
-                                        <div className="at-service-card-content text-white p-absolute bottom-0 start-0 end-0 m-xxl-5 m-4">
-                                            <div className="at-service-card-icon">{service.icon}</div>
-                                            <h6 className="text-white mt-3">
-                                                <Link href="#">{service.title}</Link>
-                                            </h6>
-                                            <div className="at-service-card-description">
-                                                <p className="text-white mb-0">{service.description}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ) : service.type === "card-3" ? (
-                                    <div className="at-service-card card-3 rounded-4 overflow-hidden p-relative">
-                                        <Link href="#" className="p-absolute top-0 left-0">
-                                            <Image
-                                                src={service.imgTop!}
-                                                alt="orisa"
-                                                width={400}
-                                                height={300}
-                                                className="img-cover w-100 h-100"
-
-                                            />
-                                        </Link>
-                                        <Link href="#" className="p-absolute bottom-0 start-0 end-0">
-                                            <Image
-                                                src={service.imgBottom!}
-                                                alt="orisa"
-                                                width={400}
-                                                height={300}
-                                                className="img-cover w-100 h-100"
-
-                                            />
-                                        </Link>
-                                        <div className="at-service-card-content text-white p-absolute top-50 left-0 mx-xxl-5 mx-4 translate-middle-y">
-                                            <div className="at-service-card-icon">{service.icon}</div>
-                                            <h6 className="text-white mt-3">
-                                                <Link href="#">{service.title}</Link>
-                                            </h6>
-                                            <div className="at-service-card-description">
-                                                <p className="mb-0 text-white">{service.description}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ) : (
-                                    <div className="at-service-card card-2 rounded-4 overflow-hidden p-relative bg-neutral-0">
-                                        <Link href="#" className="p-absolute bottom-0 start-0 end-0">
-                                            <Image
-                                                src={service.img!}
-                                                alt="orisa"
-                                                width={400}
-                                                height={300}
-                                                className="img-cover w-100 h-100"
-
-                                            />
-                                        </Link>
-                                        <div
-                                            className={
-                                                (service as { contentPosition?: string }).contentPosition
-                                                    ? "at-service-card-content p-absolute top-50 left-0 mx-xxl-5 mx-4 translate-middle-y"
-                                                    : "at-service-card-content p-absolute top-0 left-0 m-xxl-5 m-4"
-                                            }
-                                        >
-                                            <div className="at-service-card-icon">{service.icon}</div>
-                                            <h6 className="mt-3">
-                                                <Link href="#">{service.title}</Link>
-                                            </h6>
-                                            <div className="at-service-card-description">
-                                                <p className="mb-0">{service.description}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-                        ))}
-                    </div>
+      <div className="bg-neutral-50">
+        <section className="sec-2-home-4 portfolio-area pt-80 pb-80 fix">
+          <div className="container">
+            <div className="row pb-60">
+              <div className="col-lg-2 col-md-3">
+                <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
+                  <span className="text-uppercase">
+                    <span className="text-1">what we offer</span>
+                    <span className="text-2">what we offer</span>
+                  </span>
+                  <i>
+                    {ARROW_SVG}
+                    {ARROW_SVG}
+                  </i>
+                </span>
+                <div className="pt-40 ps-5 d-none d-md-block">
+                  <Image
+                    src="/assets/imgs/pages/img-gemstone.webp"
+                    alt="orisa"
+                    width={80}
+                    height={110}
+                    className="portfolio-text"
+                  />
                 </div>
-            </section>
-        </div>
+              </div>
+              <div className="col-lg-6 col-md-9">
+                <h2 className="reveal-text lh-1">
+                  <RevealText>Our Agency <br/>Services</RevealText>
+                </h2>
+              </div>
+              <div className="col-lg-3 col-md-6 ms-auto mt-md-0 mt-4">
+                <ul className="list-unstyled navigation-section-10">
+                  {AVATARS.map((src, i) => (
+                    <li key={i}>
+                      <div className="icon-shape size-60 rounded-2 fix">
+                        <Image
+                          src={src}
+                          alt="orisa"
+                          width={60}
+                          height={60}
+                          className="img-cover w-100 h-100"
+                        />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <div className="d-flex gap-3 pt-30">
+                  <div>{QUOTE_SVG}</div>
+                  <span className="neutral-900" style={{ maxWidth: "280px" }}>
+                    From the first line of code to the first page-one ranking,
+                    Ravan Studio covers the full digital spectrum. Explore a
+                    selection of our services below — or view the complete
+                    catalogue to see everything we do.
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="row g-3">
+              {SERVICES.map((service, index) => (
+                <div key={index} className="col-lg-3 col-md-6">
+                  {service.type === "card-1" ? (
+                    <div
+                      className="at-service-card card-1 rounded-4 overflow-hidden p-relative bg-cover"
+                      data-background={service.background}
+                      style={{
+                        backgroundImage: `url(${service.background})`,
+                        backgroundSize: "cover",
+                      }}
+                    >
+                      <Link
+                        href="#"
+                        className="p-absolute top-0 left-0 w-100 h-100"
+                        aria-hidden
+                      />
+                      <div className="at-service-card-content text-white p-absolute bottom-0 start-0 end-0 m-xxl-5 m-4">
+                        <div className="at-service-card-icon">
+                          {service.icon}
+                        </div>
+                        <h6 className="text-white mt-3">
+                          <Link href="#">{service.title}</Link>
+                        </h6>
+                        <div className="at-service-card-description">
+                          <p className="text-white mb-0">
+                            {service.description}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  ) : service.type === "card-3" ? (
+                    <div className="at-service-card card-3 rounded-4 overflow-hidden p-relative">
+                      <Link href="#" className="p-absolute top-0 left-0">
+                        <Image
+                          src={service.imgTop!}
+                          alt="orisa"
+                          width={400}
+                          height={300}
+                          className="img-cover w-100 h-100"
+                        />
+                      </Link>
+                      <Link
+                        href="#"
+                        className="p-absolute bottom-0 start-0 end-0"
+                      >
+                        <Image
+                          src={service.imgBottom!}
+                          alt="orisa"
+                          width={400}
+                          height={300}
+                          className="img-cover w-100 h-100"
+                        />
+                      </Link>
+                      <div className="at-service-card-content text-white p-absolute top-50 left-0 mx-xxl-5 mx-4 translate-middle-y">
+                        <div className="at-service-card-icon">
+                          {service.icon}
+                        </div>
+                        <h6 className="text-white mt-3">
+                          <Link href="#">{service.title}</Link>
+                        </h6>
+                        <div className="at-service-card-description">
+                          <p className="mb-0 text-white">
+                            {service.description}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="at-service-card card-2 rounded-4 overflow-hidden p-relative bg-neutral-0">
+                      <Link
+                        href="#"
+                        className="p-absolute bottom-0 start-0 end-0"
+                      >
+                        <Image
+                          src={service.img!}
+                          alt="orisa"
+                          width={400}
+                          height={300}
+                          className="img-cover w-100 h-100"
+                        />
+                      </Link>
+                      <div
+                        className={
+                          (service as { contentPosition?: string })
+                            .contentPosition
+                            ? "at-service-card-content p-absolute top-50 left-0 mx-xxl-5 mx-4 translate-middle-y"
+                            : "at-service-card-content p-absolute top-0 left-0 m-xxl-5 m-4"
+                        }
+                      >
+                        <div className="at-service-card-icon">
+                          {service.icon}
+                        </div>
+                        <h6 className="mt-3">
+                          <Link href="#">{service.title}</Link>
+                        </h6>
+                        <div className="at-service-card-description">
+                          <p className="mb-0">{service.description}</p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
     );
 }

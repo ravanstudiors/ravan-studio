@@ -44,150 +44,158 @@ const STAT_SVG_2 = (
 
 export default function Section7() {
     return (
-        <div className="container-2200">
-            {/* at-sec7-area-start */}
-            <section className="at-sec7-area pt-120 pb-120 bg-neutral-50 rounded-5 mx-lg-3 mx-2 mt-10">
-                <div className="container">
-                    <div className="row align-items-end">
-                        <div className="col-xxl-8 col-xl-12">
-                            <div className="at-about-title-wrap mb-30">
-                                <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
-                                    <span className="text-uppercase">
-                                        <span className="text-1">Why choose us</span>
-                                        <span className="text-2">Why choose us</span>
-                                    </span>
-                                    <i>
-                                        {ARROW_SVG}
-                                        {ARROW_SVG}
-                                    </i>
-                                </span>
-                                <h3 className="at-section-title reveal-text mb-80">
-                                    <RevealText>
-                                        Delivering measurable results through a strong balance of design excellence and
-                                        functional performance.
-                                    </RevealText>
-                                </h3>
-                            </div>
-                        </div>
-                        <div className="col-lg-2 col-md-3 align-self-end ms-auto d-none d-md-block">
-                            <div className="at-about-svg-wrap">
-                                {DECO_SVG_1}
-                                {DECO_SVG_2}
-                                {DECO_SVG_3}
-                            </div>
-                        </div>
-                    </div>
-                    <div className="row align-items-end g-4">
-                        <div className="col-lg-4 col-md-9 col-12">
-                            <div className="d-flex flex-column gap-2">
-                                <div className="at-image-hover p-relative rounded-4 overflow-hidden">
-                                    <div className="anim-zoomin">
-                                        <Image
-                                            className="zoom-blur-image img-cover"
-                                            src="/assets/imgs/pages/img-15.webp"
-                                            alt="orisa"
-                                            width={600}
-                                            height={400}
-                                        />
-                                    </div>
-                                    <Image
-                                        className="p-absolute bottom-0 start-0 m-4"
-                                        src="/assets/imgs/template/logo/logo-w-lg.svg"
-                                        alt="orisa"
-                                        width={230}
-                                        height={70}
-                                    />
-                                    <div className="content position-absolute top-0 end-0 m-4">
-                                        <Link
-                                            className="bg-transparent text-uppercase border px-3 py-1 rounded-pill text-white fz-font-label"
-                                            href="#"
-                                        >
-                                            Creative
-                                        </Link>
-                                    </div>
-                                </div>
-                                <div className="at-image-hover p-relative rounded-4 overflow-hidden">
-                                    <div className="anim-zoomin">
-                                        <Image
-                                            className="zoom-blur-image img-cover"
-                                            src="/assets/imgs/pages/img-16.webp"
-                                            alt="orisa"
-                                            width={600}
-                                            height={450}
-                                        />
-                                    </div>
-                                    <div className="content">
-                                        <h6 className="common-white position-absolute bottom-0 start-0 m-4">
-                                            Great digital experiences begin with a conversation. Let&apos;s talk.
-                                        </h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="col-xxl-6 col-lg-8 ms-auto">
-                            <div className="row g-2">
-                                <div className="col-lg-7 col-md-8 col-12">
-                                    <h6 className="reveal-text neutral-800 mb-60">
-                                        <RevealText>
-                                            Orisa™ goes beyond aesthetics—bringing clarity through motion, flexible
-                                            structure, and practical tools that help you move faster without defining
-                                            your identity.
-                                        </RevealText>
-                                    </h6>
-                                </div>
-                                <div className="col-md-6 col-12">
-                                    <div className="hover-unborder">
-                                        <div className="bg-neutral-0 rounded-4 px-5 py-3">
-                                            <h4 className="d-flex justify-content-between align-items-center mb-0">
-                                                <span>1.8M</span>
-                                                <span>+</span>
-                                            </h4>
-                                        </div>
-                                        <div className="bg-neutral-0 rounded-4 p-5 mt-2">
-                                            <h6 className="text-end mb-0">
-                                                Active <br />
-                                                live cases
-                                            </h6>
-                                            <div className="pt-150">
-                                                {STAT_SVG_1}
-                                                <p className="fz-font-lg mt-3 mb-0">
-                                                    We always provide people a complete solution upon focused of any
-                                                    business
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-md-6 col-12">
-                                    <div className="hover-unborder">
-                                        <div className="bg-neutral-0 rounded-4 p-5 mb-2">
-                                            <h6 className="text-end mb-0">
-                                                Trusted
-                                                <br />
-                                                Partners
-                                            </h6>
-                                            <div className="pt-150">
-                                                {STAT_SVG_2}
-                                                <p className="fz-font-lg mt-3 mb-0">
-                                                    Because sometimes the best design is the one you don&apos;t have to
-                                                    think about.
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div className="bg-neutral-0 rounded-4 px-5 py-3">
-                                            <h4 className="d-flex justify-content-between align-items-center mb-0">
-                                                <span>16K</span>
-                                                <span>+</span>
-                                            </h4>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+      <div className="container-2200">
+        {/* at-sec7-area-start */}
+        <section className="at-sec7-area pt-120 pb-120 bg-neutral-50 rounded-5 mx-lg-3 mx-2 mt-10">
+          <div className="container">
+            <div className="row align-items-end">
+              <div className="col-xxl-8 col-xl-12">
+                <div className="at-about-title-wrap mb-30">
+                  <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
+                    <span className="text-uppercase">
+                      <span className="text-1">WHY CHOOSE US</span>
+                      <span className="text-2">WHY CHOOSE US</span>
+                    </span>
+                    <i>
+                      {ARROW_SVG}
+                      {ARROW_SVG}
+                    </i>
+                  </span>
+                  <h2 className="at-section-title reveal-text mb-10">
+                    <RevealText>
+                      Why
+                      <br />
+                      Ravan Studio?
+                    </RevealText>
+                  </h2>
                 </div>
-            </section>
-            {/* at-sec7-area-end */}
-        </div>
+              </div>
+              <div className="col-lg-2 col-md-3 align-self-end ms-auto d-none d-md-block">
+                <div className="at-about-svg-wrap">
+                  {DECO_SVG_1}
+                  {DECO_SVG_2}
+                  {DECO_SVG_3}
+                </div>
+              </div>
+            </div>
+            <div className="row align-items-end g-4">
+              <div className="col-lg-4 col-md-9 col-12">
+                <div className="d-flex flex-column gap-2">
+                  <div className="at-image-hover p-relative rounded-4 overflow-hidden">
+                    <div className="anim-zoomin">
+                      <Image
+                        className="zoom-blur-image img-cover"
+                        src="/assets/imgs/pages/img-15.webp"
+                        alt="orisa"
+                        width={600}
+                        height={400}
+                      />
+                    </div>
+
+                    <div className="content position-absolute top-0 end-0 m-4">
+                      <Link
+                        className="bg-transparent text-uppercase border px-3 py-1 rounded-pill text-white fz-font-label"
+                        href="#"
+                      >
+                        Creative
+                      </Link>
+                    </div>
+                  </div>
+                  <div className="at-image-hover p-relative rounded-4 overflow-hidden">
+                    <div className="anim-zoomin">
+                      <Image
+                        className="zoom-blur-image img-cover"
+                        src="/assets/imgs/pages/img-16.webp"
+                        alt="orisa"
+                        width={600}
+                        height={450}
+                      />
+                    </div>
+                    <div className="content">
+                      <h6 className="common-white position-absolute bottom-0 start-0 m-4">
+                        Great digital experiences begin with a conversation.
+                        Let&apos;s talk.
+                      </h6>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="col-xxl-6 col-lg-8 ms-auto">
+                <div className="row g-2">
+                  <div className="col-lg-11 col-md-8 col-12">
+                    <h6
+                      className="reveal-text neutral-800 mb-40"
+                      style={{ maxWidth: "100%" }}
+                    >
+                      <RevealText>
+                        The word Ravan — ناور — means flowing in Persian. Fluid,
+                        effortless, always forward. We chose this name because
+                        it describes the standard we hold ourselves to: software
+                        that does not frustrate, design that does not confuse,
+                        and SEO that does not plateau. Everything we build is
+                        engineered to move.
+                      </RevealText>
+                    </h6>
+                  </div>
+                  <div className="row g-3">
+                    {/* CARD 1 */}
+                    <div className="col-md-6 col-12 d-flex">
+                      <div className="hover-unborder w-100">
+                        <div className="bg-neutral-0 rounded-4 p-5 h-100 d-flex flex-column justify-content-between">
+                          <h6 className="mb-3">One Studio. Full Spectrum.</h6>
+                          <p className="fz-font-lg mb-0">
+                            Web dev, design, and SEO — one team, no agency
+                            handoffs between disciplines.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* CARD 2 */}
+                    <div className="col-md-6 col-12 d-flex">
+                      <div className="hover-unborder w-100">
+                        <div className="bg-neutral-0 rounded-4 p-5 h-100 d-flex flex-column justify-content-between">
+                          <h6 className="mb-3">Strategy Before Execution.</h6>
+                          <p className="fz-font-lg mb-0">
+                            Every project starts with a structured discovery
+                            audit before a single line is built.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* CARD 3 */}
+                    <div className="col-md-6 col-12 d-flex">
+                      <div className="hover-unborder w-100">
+                        <div className="bg-neutral-0 rounded-4 p-5 h-100 d-flex flex-column justify-content-between">
+                          <h6 className="mb-3">Complete Transparency.</h6>
+                          <p className="fz-font-lg mb-0">
+                            Live dashboards, plain-language weekly reports, and
+                            a dedicated project lead.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* CARD 4 */}
+                    <div className="col-md-6 col-12 d-flex">
+                      <div className="hover-unborder w-100">
+                        <div className="bg-neutral-0 rounded-4 p-5 h-100 d-flex flex-column justify-content-between">
+                          <h6 className="mb-3">Outcomes, Not Outputs.</h6>
+                          <p className="fz-font-lg mb-0">
+                            We report on rankings, revenue, and conversions —
+                            not hours and deliverables.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        {/* at-sec7-area-end */}
+      </div>
     );
 }

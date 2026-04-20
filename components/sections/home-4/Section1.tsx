@@ -30,10 +30,10 @@ const CARDS_IMGS = [
 const TAGS = ["LLMs", "Data pipelines", "Data pipelines", "Automation tools", "Cloud & APIs"];
 
 const FOOTER_NAV = [
-    { label: "Web Development", href: "/services-1" },
-    { label: "Design & Experience", href: "/services-1" },
-    { label: "Network Integration", href: "/services-1" },
-    { label: "Build & Launch", href: "/services-1" },
+    { label: "Web Application", href: "/services-1" },
+    { label: "E-Commerce", href: "/services-1" },
+    { label: "Graphic Design", href: "/services-1" },
+    { label: "SEO & Optimization", href: "/services-1" },
 ];
 
 function AtBtn({
@@ -73,83 +73,113 @@ function AtBtnBorder({ href, label }: { href: string; label: string }) {
         </Link>
     );
 }
+const SOCIAL_LINKS = [
+  { label: "Twitter", href: "https://x.com/Ravan_Studio" },
+  { label: "Facebook", href: "https://www.facebook.com/ravanstudio26/" },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/ravanstudio.rs?igsh=cmJxM2s5bWN4MGJz",
+  },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/ravan-studio/" },
+];
 
 export default function Section1() {
     return (
-        <div className="bg-neutral-50">
-            <div className="container-2200 sec-1-home-4-wrap p-relative z-0 pt-85">
-                <div
-                    className="sec-1-home-4 bg-linear-opacity p-relative bg-cover mt-20 rounded-5 mx-lg-3 mx-2"
-                    data-background="/assets/imgs/pages/bg-img-4.webp"
-                >
-                    <div className="container p-relative z-index-1">
-                        <div className="row align-items-start">
-                            <div className="col-12">
-                                <span className="sec-1-home-4__tagline d-inline-block mb-30">
-                                    [AI & TECHNOLOGY AGENCY ]
-                                </span>
-                            </div>
-                            <div className="col-xxl-5 col-lg-5 mb-5 mb-lg-0 pe-xxl-5">
-                                <h4 className="sec-1-home-4__headline fw-600 text-white mb-4 mb-md-5 lh-1">
-                                    From strategy to execution, we turn intelligence into real-world impact.
-                                </h4>
-                                <div className="sec-1-home-4__btns d-flex flex-wrap gap-3">
-                                    <AtBtn href="/services-1">
-                                        <span className="text-1">EXPLORE SOLUTIONS</span>
-                                        <span className="text-2">EXPLORE SOLUTIONS</span>
-                                    </AtBtn>
-                                    <AtBtn href="/portfolio-4">
-                                        <span className="text-1">VIEW CASE STUDIES</span>
-                                        <span className="text-2">VIEW CASE STUDIES</span>
-                                    </AtBtn>
-                                </div>
-                            </div>
-                            <div className="col-xxl-4 col-lg-6 col-md-10 ms-lg-auto mt-lg-0 mt-4">
-                                <div className="sec-1-home-4__cards d-flex gap-3 mb-4">
-                                    {CARDS_IMGS.map((src, i) => (
-                                        <div key={i} className="sec-1-home-4__card rounded-3 overflow-hidden">
-                                            <Image
-                                                src={src}
-                                                alt="orisa"
-                                                width={280}
-                                                height={200}
-                                                className="img-cover w-100 h-100"
-
-                                            />
-                                        </div>
-                                    ))}
-                                </div>
-                                <div className="sec-1-home-4__tags d-flex flex-wrap gap-3 mt-40">
-                                    {TAGS.map((tag, i) => (
-                                        <Link key={i} href="#" className="sec-1-home-4__tag">
-                                            {tag}
-                                            {TAG_ARROW_SVG}
-                                        </Link>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="sec-1-home-4__footer pt-60 pt-lg-8 mt-5 mt-lg-8">
-                            <h2 className="sec-1-home-4__brand fz-200 text-white mb-4 text-scale-anim">
-                                Orisa AI Solutions
-                                <span className="sec-1-home-4__brand-suffix">
-                                    <sup>®</sup>
-                                </span>
-                            </h2>
-                            <div className="container p-relative z-index-2">
-                                <div className="row">
-                                    {FOOTER_NAV.map((item, i) => (
-                                        <div key={i} className="col-lg-3 col-md-6 col-12 text-center">
-                                            <AtBtnBorder href={item.href} label={item.label} />
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+      <div className="bg-neutral-50">
+        <div className="container-2200 sec-1-home-4-wrap p-relative z-0 pt-85">
+          <div
+            className="sec-1-home-4 bg-linear-opacity p-relative bg-cover mt-20 rounded-5 mx-lg-3 mx-2"
+            data-background="/assets/imgs/pages/bg-img-3.webp"
+          >
+            <div className="container p-relative z-index-1">
+              <div className="row align-items-start">
+                <div className="col-12">
+                  <span className="sec-1-home-4__tagline d-inline-block mb-30">
+                    [SOFTWARE · DESIGN · SEO]
+                  </span>
                 </div>
+                <div className="col-xxl-5 col-lg-5 mb-5 mb-lg-0 pe-xxl-5">
+                  <h4
+                    className="sec-1-home-4__headline fw-600  text-white mb-4 mb-md-5 lh-1"
+                    style={{ fontSize: "32px" }}
+                  >
+                    Ravan Studio is a web development, design, and SEO agency
+                    that builds and grows digital systems as one. No
+                    fragmentation. Just connected products, identity, and
+                    visibility.
+                  </h4>
+                  <div className="sec-1-home-4__btns d-flex flex-wrap gap-3">
+                    <AtBtn href="/services-1">
+                      <span className="text-1">SEE OUR WORK</span>
+                      <span className="text-2">SEE OUR WORK</span>
+                    </AtBtn>
+                    <AtBtn href="/portfolio-4">
+                      <span className="text-1">TALK TO OUR TEAM</span>
+                      <span className="text-2">TALK TO OUR TEAM</span>
+                    </AtBtn>
+                  </div>
+                </div>
+                <div className="col-xxl-4 col-lg-6 col-md-10 ms-lg-auto mt-lg-0 mt-4">
+                  <div className="sec-1-home-4__cards d-flex gap-3 mb-4">
+                    {CARDS_IMGS.map((src, i) => (
+                      <div
+                        key={i}
+                        className="sec-1-home-4__card rounded-3 overflow-hidden"
+                      >
+                        <Image
+                          src={src}
+                          alt="orisa"
+                          width={280}
+                          height={200}
+                          className="img-cover w-100 h-100"
+                        />
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <div className="sec-1-home-4__tags d-flex flex-wrap gap-3">
+                      {SOCIAL_LINKS.map(({ label, href }) => (
+                        <Link
+                          key={label}
+                          href={href}
+                          className="sec-1-home-4__tag"
+                        >
+                          {label}
+                          {ARROW_SVG}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="sec-1-home-4__footer pt-60 pt-lg-8 mt-5 mt-lg-8">
+                <h1 className="sec-1-home-4__brand fz-120 text-white mb-4">
+                  <span className="text-scale-anim">
+                    Digital Solutions<br />
+                    That Flow.
+                  </span>
+                  <span className="sec-1-home-4__brand-suffix">
+                    <sup></sup>
+                  </span>
+                </h1>
+                <div className="container p-relative z-index-2">
+                  <div className="row">
+                    {FOOTER_NAV.map((item, i) => (
+                      <div
+                        key={i}
+                        className="col-lg-3 col-md-6 col-12 text-center"
+                      >
+                        <AtBtnBorder href={item.href} label={item.label} />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
+          </div>
         </div>
+      </div>
     );
 }

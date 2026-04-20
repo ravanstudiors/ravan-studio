@@ -25,31 +25,59 @@ const ARROW_CIRCLE = (
 const TEAM = [
   {
     classList: "col-lg-3 col-md-6 pt-md-5",
-    linkPost: "/team-details",
+    linkPost: "/team/zabih-bakhtiari",
     img: "/assets/imgs/pages/img-17.webp",
     name: "Zabih Bakhtiari",
-    position: "UI/UX Designer",
+    position: "Co-Founder & Lead Web Developer",
+    description:
+      "Zabih Bakhtiari specializes in full-stack web development with a focus on building scalable, performance-driven digital products. At Ravan Studio, he leads technical architecture and ensures every project is engineered for speed, stability, and long-term growth.",
+    social: {
+      linkedin: "",
+      github: "",
+      other: "",
+    },
   },
   {
     classList: "col-lg-3 col-md-6",
-    linkPost: "/team-details",
+    linkPost: "/team/setara-bakhtiari",
     img: "/assets/imgs/pages/img-18.webp",
     name: "Setara Bakhtiari",
-    position: "Project Manager",
+    position: "Co-Founder & Creative Director",
+    description:
+      "Setara Bakhtiari focuses on creative direction, user experience, and brand storytelling. She shapes the visual and strategic identity of client projects, ensuring every product feels cohesive, intuitive, and aligned with business goals.",
+    social: {
+      linkedin: "",
+      github: "",
+      other: "",
+    },
   },
   {
     classList: "col-lg-3 col-md-6 pt-md-5",
-    linkPost: "/team-details",
+    linkPost: "/team/freshta-nazari",
     img: "/assets/imgs/pages/img-19.webp",
     name: "Freshta Nazari",
-    position: "Software Developer",
+    position: "Co-Founder & Content Strategy",
+    description:
+      "Freshta Nazari specializes in content strategy and semantic SEO, helping brands structure their messaging for both users and search engines. She ensures all content aligns with long-term organic visibility and authority building.",
+    social: {
+      linkedin: "",
+      github: "",
+      other: "",
+    },
   },
   {
     classList: "col-lg-3 col-md-6",
-    linkPost: "/team-details",
+    linkPost: "/team/tamana-samim",
     img: "/assets/imgs/pages/img-20.webp",
     name: "Tamana Samim",
-    position: "Marketing CEO",
+    position: "Co-Founder & Head of Performance Marketing",
+    description:
+      "Tamana Samim leads performance marketing strategy with a focus on data-driven growth campaigns. She manages paid media, conversion optimization, and analytics to maximize ROI across all client projects.",
+    social: {
+      linkedin: "",
+      github: "",
+      other: "",
+    },
   },
 ];
 
@@ -100,17 +128,16 @@ export default function Section9() {
               </div>
               <div className="col-lg-5 h-100">
                 <h1 className="section-title fw-500 fz-ds-1 lh-1 reveal-text">
-                  <RevealText>Behind the Visionaries</RevealText>
+                  <RevealText>The People Behind the Studio.</RevealText>
                 </h1>
               </div>
               <div className="col-lg-5 ms-auto">
                 <p className="fz-font-3xl mb-4">
-                  Ravan Studio was founded on a single belief: that great
-                  software and great marketing are not separate disciplines —
-                  they are the same conversation happening at different layers.
-                  Our team brings together software engineers, UX designers,
-                  content strategists, and performance marketers who think in
-                  systems, not silos.
+                  Ravan Studio is four specialists — one strategic lead, one
+                  creative director, one SEO architect, and one performance
+                  marketer. No account managers between you and the people doing
+                  the work. No revolving door of project staff. You always know
+                  who is building for you.
                 </p>
                 <div
                   className="at-btn-group at_fade_anim"

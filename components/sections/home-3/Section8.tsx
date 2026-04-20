@@ -15,63 +15,59 @@ const ARROW_SVG = (
 
 export default function Section8() {
     return (
-        <section
-            className="home-3-section-8 bg-cover pt-120 pb-120 bg-neutral-900"
-            data-background="/assets/imgs/pages/bg-img-3.webp"
-            style={{
-                backgroundImage: "url(/assets/imgs/pages/bg-img-3.webp)",
-                backgroundSize: "cover",
-            }}
-        >
-            <div className="container">
-                <div className="row g-4 align-items-center">
-                    <div className="col-lg-5 me-auto">
-                        <h2 className="reveal-text mb-0 pe-lg-5 text-white">
-                            <RevealText>Ready to turn marketing into a growth engine?</RevealText>
-                        </h2>
-                        <p className="text-white fz-xl py-4">
-                            Let&apos;s audit your current marketing and <br /> uncover your biggest growth
-                            opportunities.
-                        </p>
-                        <div
-                            className="at-btn-group at-btn-group-transparent at_fade_anim"
-                            data-delay=".4"
-                            data-fade-from="bottom"
-                            data-ease="bounce"
-                        >
-                            <Link className="at-btn-circle" href="/portfolio-1">
-                                {ARROW_SVG}
-                            </Link>
-                            <Link className="at-btn z-index-1" href="/portfolio-1">
-                                View latest projects
-                            </Link>
-                            <Link className="at-btn-circle" href="/portfolio-1">
-                                {ARROW_SVG}
-                            </Link>
-                        </div>
-                    </div>
-                    <div className="col-lg-5">
-                        <div className="p-relative rounded-4 overflow-hidden">
-                            <Image
-                                src="/assets/imgs/pages/img-70.webp"
-                                alt="orisa"
-                                width={600}
-                                height={400}
-                                className="img-cover w-100 h-100"
-
-                            />
-                            <div className="p-absolute bottom-0 start-0 m-5">
-                                <Image
-                                    src="/assets/imgs/template/logo/favicon-md.webp"
-                                    alt="orisa"
-                                    width={64}
-                                    height={64}
-                                />
-                            </div>
-                        </div>
-                    </div>
-                </div>
+      <section
+        className="home-3-section-8 bg-cover pt-120 pb-120 bg-neutral-900"
+      >
+        <div className="container">
+          <div className="row g-4 align-items-center">
+            <div className="col-lg-5 me-auto">
+              <h2 className="reveal-text mb-0 pe-lg-5 text-white">
+                <RevealText>Ready to Build Something That Flows?</RevealText>
+              </h2>
+              <p className="text-white fz-xl py-4">
+                Whether you need a web application, a WooCommerce store, a brand
+                identity, or a search strategy that compounds — start with a
+                conversation. No pitch decks. No commitment. Just clarity on
+                what's possible.
+              </p>
+              <div
+                className="at-btn-group at-btn-group-transparent at_fade_anim"
+                data-delay=".4"
+                data-fade-from="bottom"
+                data-ease="bounce"
+              >
+                <Link className="at-btn-circle" href="/portfolio-1">
+                  {ARROW_SVG}
+                </Link>
+                <Link className="at-btn z-index-1" href="/portfolio-1">
+                  Start the Conversation
+                </Link>
+                <Link className="at-btn-circle" href="/portfolio-1">
+                  {ARROW_SVG}
+                </Link>
+              </div>
             </div>
-        </section>
+            <div className="col-lg-5">
+              <div className="p-relative rounded-4 overflow-hidden">
+                <Image
+                  src="/assets/imgs/pages/img-86.webp"
+                  alt="orisa"
+                  width={600}
+                  height={400}
+                  className="img-cover w-100 h-100"
+                />
+                <div className="p-absolute bottom-0 start-0 m-5">
+                  <Image
+                    src="/assets/imgs/template/logo/favicon-md.webp"
+                    alt="orisa"
+                    width={64}
+                    height={64}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     );
 }

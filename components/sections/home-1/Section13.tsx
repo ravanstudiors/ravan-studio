@@ -12,96 +12,88 @@ const ARROW_SVG = (
 );
 
 const BLOG_ITEMS = [
-    {
-        classList: "col-lg-3 col-md-6 col-12",
-        linkPost: "/blog-details",
-        linkAuthor: "/team-details",
-        img: "/assets/imgs/pages/img-23.webp",
-        title: "Designing Digital Experiences That Connect Brands and People",
-        author: "Olivia",
-        date: "July 3, 2026",
-    },
-    {
-        classList: "col-lg-3 col-md-6 col-12",
-        linkPost: "/blog-details",
-        linkAuthor: "/team-details",
-        img: "/assets/imgs/pages/img-24.webp",
-        title: "From Concept to Launch: Building Products That Truly Matter",
-        author: "Daniel",
-        date: "July 8, 2026",
-    },
-    {
-        classList: "col-lg-3 col-md-6 col-12",
-        linkPost: "/blog-details",
-        linkAuthor: "/team-details",
-        img: "/assets/imgs/pages/img-25.webp",
-        title: "Why Strong Visual Identity Is the Foundation of Modern Brands",
-        author: "Emma",
-        date: "July 12, 2026",
-    },
-    {
-        classList: "col-lg-3 col-md-6 col-12",
-        linkPost: "/blog-details",
-        linkAuthor: "/team-details",
-        img: "/assets/imgs/pages/img-26.webp",
-        title: "Creating Impactful Interfaces Through Thoughtful Design Systems",
-        author: "Lucas",
-        date: "July 17, 2026",
-    },
+  {
+    classList: "col-lg-3 col-md-6 col-12",
+    linkPost: "/services/ecommerce-solutions",
+    linkAuthor: "/team-details",
+    img: "/assets/imgs/pages/img-23.webp",
+    title:
+      "WooCommerce vs Custom E-Commerce: Which Is Right for Your Business?",
+    author: "Ravan Studio",
+    date: "E-Commerce Strategy",
+  },
+  {
+    classList: "col-lg-3 col-md-6 col-12",
+    linkPost: "/services/wordpress-solutions",
+    linkAuthor: "/team-details",
+    img: "/assets/imgs/pages/img-24.webp",
+    title: "Why Your WordPress Site Is Slow (And How to Fix It)",
+    author: "Ravan Studio",
+    date: "Technical SEO",
+  },
+  {
+    classList: "col-lg-3 col-md-6 col-12",
+    linkPost: "/services/seo-optimization",
+    linkAuthor: "/team-details",
+    img: "/assets/imgs/pages/img-25.webp",
+    title: "What Is Semantic SEO and Why It Matters More Than Keywords",
+    author: "Ravan Studio",
+    date: "SEO Strategy",
+  },
 ];
 
 export default function Section13() {
     return (
-        <div className="at-sec13-thumb fix w-100 scale-up-img p-relative pt-120 pb-120">
-            <div className="container">
-                <div className="row align-items-end mb-50">
-                    <div className="col-lg-8 col-xxl-6">
-                        <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
-                            <span className="text-uppercase">
-                                <span className="text-1">INSIDE COMPANY</span>
-                                <span className="text-2">INSIDE COMPANY</span>
-                            </span>
-                            <i>
-                                {ARROW_SVG}
-                                {ARROW_SVG}
-                            </i>
-                        </span>
-                        <h3 className="alt-section-title lh-1 neutral-900 fw-700 mb-30 reveal-text mb-0">
-                            <RevealText>
-                                Latest Posts From Our <br />blog and Event Fan page
-                            </RevealText>
-                        </h3>
-                    </div>
-                    <div className="col-xxl-2 col-lg-3 ms-auto text-xxl-end text-lg-end">
-                        <div className="at-service-btn pt-30">
-                            <Link className="at-btn" href="/archive">
-                                <span>
-                                    <span className="text-1">ALL ARTICLES</span>
-                                    <span className="text-2">ALL ARTICLES</span>
-                                </span>
-                                <i>
-                                    {ARROW_SVG}
-                                    {ARROW_SVG}
-                                </i>
-                            </Link>
-                        </div>
-                    </div>
-                </div>
-                <div className="row">
-                    {BLOG_ITEMS.map((item) => (
-                        <ArticleCard1
-                            key={item.title}
-                            classList={item.classList}
-                            linkPost={item.linkPost}
-                            linkAuthor={item.linkAuthor}
-                            img={item.img}
-                            title={item.title}
-                            author={item.author}
-                            date={item.date}
-                        />
-                    ))}
-                </div>
+      <div className="at-sec13-thumb fix w-100 scale-up-img p-relative pt-120 pb-120">
+        <div className="container">
+          <div className="row align-items-end mb-50">
+            <div className="col-lg-8 col-xxl-6">
+              <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
+                <span className="text-uppercase">
+                  <span className="text-1">INSIGHTS</span>
+                  <span className="text-2">INSIGHTS</span>
+                </span>
+                <i>
+                  {ARROW_SVG}
+                  {ARROW_SVG}
+                </i>
+              </span>
+              <h2 className="alt-section-title lh-1 neutral-900 fw-700 mb-30 reveal-text mb-0">
+                <RevealText>
+                  Thinking That Moves the Industry Forward.
+                </RevealText>
+              </h2>
             </div>
+            <div className="col-xxl-2 col-lg-3 ms-auto text-xxl-end text-lg-end">
+              <div className="at-service-btn pt-30">
+                <Link className="at-btn" href="/archive">
+                  <span>
+                    <span className="text-1">Read All Insights </span>
+                    <span className="text-2">Read All Insights </span>
+                  </span>
+                  <i>
+                    {ARROW_SVG}
+                    {ARROW_SVG}
+                  </i>
+                </Link>
+              </div>
+            </div>
+          </div>
+          <div className="row">
+            {BLOG_ITEMS.map((item) => (
+              <ArticleCard1
+                key={item.title}
+                classList={item.classList}
+                linkPost={item.linkPost}
+                linkAuthor={item.linkAuthor}
+                img={item.img}
+                title={item.title}
+                author={item.author}
+                date={item.date}
+              />
+            ))}
+          </div>
         </div>
+      </div>
     );
 }
