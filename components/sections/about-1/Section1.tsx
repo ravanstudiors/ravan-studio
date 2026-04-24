@@ -32,77 +32,82 @@ const SLIDES = [
 
 export default function Section1() {
     return (
-        <section className="sec-1-about pt-150 overflow-hidden">
-            <div className="container pb-100">
-                <div className="row align-items-center g-4">
-                    <div className="col-12">
-                        <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
-                            <span className="text-uppercase">
-                                <span className="text-1">About Us</span>
-                                <span className="text-2">About Us</span>
-                            </span>
-                            <i>
-                                {ARROW_SVG}
-                                {ARROW_SVG}
-                            </i>
-                        </span>
-                    </div>
-                    <div className="col-lg-7 h-100">
-                        <h2 className="section-title fw-600 lh-1 reveal-text">
-                            <RevealText>
-                                We are a creative digital agency shaping meaningful experiences
-                            </RevealText>
-                        </h2>
-                    </div>
-                    <div className="col-lg-5 ms-auto">
-                        <h6 className="mb-4 fw-600">
-                            We blend strategy, creativity, and technology to help brands grow, connect, and stand out
-                            in an ever-evolving digital world.
-                        </h6>
-                        <div className="sec-2-home-5__avatars-row d-flex gap-2">
-                            {AVATARS.map((avatar, i) => (
-                                <div
-                                    key={i}
-                                    className={`sec-2-home-5__avatar-sm at-offcanvas-gallery-img ${avatar.hiddenOnMobile ? "d-none d-md-block" : ""}`}
-                                >
-                                    <Image
-                                        src={avatar.src}
-                                        alt={avatar.alt}
-                                        width={65}
-                                        height={65}
-                                        className="img-cover"
-                                    />
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
+      <section className="sec-1-about pt-150 overflow-hidden">
+        <div className="container pb-100">
+          <div className="row align-items-center g-4">
+            <div className="col-12">
+              <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
+                <span className="text-uppercase">
+                  <span className="text-1">OUR STORY</span>
+                  <span className="text-2">OUR STORY</span>
+                </span>
+                <i>
+                  {ARROW_SVG}
+                  {ARROW_SVG}
+                </i>
+              </span>
             </div>
-            <div className="at-item-anime-area">
-                <SwiperDynamic
-                    className="swiper about-me-slider-active"
-                    slidesPerView={2}
-                    spaceBetween={24}
-                    loop={true}
-                    breakpoints={{
-                        576: { slidesPerView: 1, spaceBetween: 24 },
-                        768: { slidesPerView: 1, spaceBetween: 24 },
-                        992: { slidesPerView: 2, spaceBetween: 30 },
-                    }}
-                >
-                    {SLIDES.map((slide, index) => (
-                        <div key={index} className="about-me-slider-thumb at-item-anime marque">
-                            <Image
-                                src={slide.src}
-                                alt={slide.alt}
-                                width={770}
-                                height={700}
-                                className="w-100 rounded-4"
-                            />
-                        </div>
-                    ))}
-                </SwiperDynamic>
+            <div className="col-lg-7 h-100">
+              <h1 className="section-title fw-600 lh-1 reveal-text">
+                <RevealText>
+                  We Are Ravan Studio. We Build Things That Flow.
+                </RevealText>
+              </h1>
             </div>
-        </section>
+            <div className="col-lg-5 ms-auto">
+              <h6 className="mb-4 fw-600">
+                A web development, design, and SEO agency built on one belief:
+                that building a product and growing it are not two separate jobs
+                — they are the same conversation, happening at different layers.
+                We handle both.
+              </h6>
+              <div className="sec-2-home-5__avatars-row d-flex gap-2">
+                {AVATARS.map((avatar, i) => (
+                  <div
+                    key={i}
+                    className={`sec-2-home-5__avatar-sm at-offcanvas-gallery-img ${avatar.hiddenOnMobile ? "d-none d-md-block" : ""}`}
+                  >
+                    <Image
+                      src={avatar.src}
+                      alt={avatar.alt}
+                      width={65}
+                      height={65}
+                      className="img-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="at-item-anime-area">
+          <SwiperDynamic
+            className="swiper about-me-slider-active"
+            slidesPerView={2}
+            spaceBetween={24}
+            loop={true}
+            breakpoints={{
+              576: { slidesPerView: 1, spaceBetween: 24 },
+              768: { slidesPerView: 1, spaceBetween: 24 },
+              992: { slidesPerView: 2, spaceBetween: 30 },
+            }}
+          >
+            {SLIDES.map((slide, index) => (
+              <div
+                key={index}
+                className="about-me-slider-thumb at-item-anime marque"
+              >
+                <Image
+                  src={slide.src}
+                  alt={slide.alt}
+                  width={770}
+                  height={700}
+                  className="w-100 rounded-4"
+                />
+              </div>
+            ))}
+          </SwiperDynamic>
+        </div>
+      </section>
     );
 }

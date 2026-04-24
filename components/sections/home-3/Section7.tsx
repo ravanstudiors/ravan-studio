@@ -1,134 +1,172 @@
 import Image from "next/image";
+import Link from "next/link";
 import RevealText from "@/components/effects/RevealText";
 
-// Home 3 Section 7 - Our Solutions + testimonial
-
-const ARROW_SVG = (
-    <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path
-            d="M0.21967 9.40717C-0.0732232 9.70006 -0.0732232 10.1749 0.21967 10.4678C0.512563 10.7607 0.987437 10.7607 1.28033 10.4678L0.21967 9.40717ZM10.6875 0.75C10.6875 0.335786 10.3517 2.97145e-09 9.9375 1.50485e-07L3.1875 -2.70983e-07C2.77329 -2.70983e-07 2.4375 0.335786 2.4375 0.75C2.4375 1.16421 2.77329 1.5 3.1875 1.5H9.1875V7.5C9.1875 7.91421 9.52329 8.25 9.9375 8.25C10.3517 8.25 10.6875 7.91421 10.6875 7.5L10.6875 0.75ZM0.75 9.9375L1.28033 10.4678L10.4678 1.28033L9.9375 0.75L9.40717 0.21967L0.21967 9.40717L0.75 9.9375Z"
-            fill="currentColor"
-        />
-    </svg>
+const ARROW_CIRCLE = (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="15"
+    viewBox="0 0 16 15"
+    fill="none"
+  >
+    <path
+      d="M0.0001297 8.99993L0 3.00407e-05L2 0L2.0001 6.99993L12.1719 7.00003L8.22224 3.05027L9.63644 1.63606L16.0003 8.00003L9.63644 14.364L8.22224 12.9497L12.1719 9.00003L0.0001297 8.99993Z"
+      fill="currentColor"
+    />
+  </svg>
 );
 
-const BULLET_ICON = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
-        <path
-            d="M9 0C13.9706 0 18 4.02944 18 9C18 13.9706 13.9706 18 9 18C4.02944 18 0 13.9706 0 9C0 4.02944 4.02944 0 9 0ZM8 5V8H5V10H8V13H10V10H13V8H10V5H8Z"
-            fill="currentColor"
-        />
-    </svg>
-);
-
-const BULLETS = [
-    "Strategy-first digital thinking",
-    "Scalable & future-ready solutions",
-    "Human-centered design approach",
-    "Long-term brand partnerships",
+const cards = [
+  {
+    num: "01",
+    title: "One team. One invoice. Total accountability.",
+    desc: "You never translate between a developer and a marketer again.",
+  },
+  {
+    num: "02",
+    title: "We start with discovery, not execution.",
+    desc: "If you want to skip the audit and go straight to building, we are not the right fit — and we will tell you that.",
+  },
+  {
+    num: "03",
+    title: "You get the core team on your project.",
+    desc: "Not account managers and subcontractors. The four people you meet are the four people who do the work.",
+  },
+  {
+    num: "04",
+    title: "Our reporting is tied to your business metrics.",
+    desc: "If something is not working, you will know before the budget is gone.",
+  },
 ];
 
-export default function Section7() {
-    return (
-        <section className="home-3-section-7 pt-120 pb-120 p-relative">
-            {/* Background grid */}
-            <div className="position-absolute w-100 h-100 d-grid top-0 md:grid-cols-7 gap-0 z-n1 opacity-10">
-                {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-                    <div
-                        key={i}
-                        className={
-                            i === 3
-                                ? "position-relative h-100 border-r border-dark/01 md:border-none"
-                                : "position-relative h-100 overflow-hidden d-md-block border-dark/01"
-                        }
-                    >
-                        <div className="absolute bottom-0 left-0 right-0 border-white/10" />
-                        {i === 3 && (
-                            <div className="absolute top-[20%] left-0 right-0 h-[30%] bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
-                        )}
-                    </div>
-                ))}
+export default function Section_WhyChooseRavan() {
+  return (
+    <section className="why-section pt-120 pb-120">
+      <div className="container">
+        <div className="row g-5 align-items-stretch">
+          {/* LEFT */}
+          <div className="col-lg-6 d-flex flex-column">
+            <h2 className="section-title fw-500 fz-ds-1 lh-1 mb-4 reveal-text">
+              <RevealText>Why Clients Choose Ravan Studio</RevealText>
+            </h2>
+
+            <p className="mb-4 intro-text">
+              There is no shortage of agencies. This is our honest answer to
+              'why us?'
+            </p>
+
+            <div
+              className="mt-auto rounded-4 overflow-hidden"
+              style={{ height: "280px" }}
+            >
+              <Image
+                src="/assets/imgs/pages/bg-img-4.webp"
+                alt="Why choose us"
+                width={900}
+                height={600}
+                className="w-100 h-100"
+                style={{ objectFit: "cover" }}
+              />
             </div>
+          </div>
 
-            <div className="container">
-                <div className="row g-4 align-items-center">
-                    <div className="col-lg-6">
-                        <Image
-                            src="/assets/imgs/pages/img-69.webp"
-                            alt="orisa"
-                            width={800}
-                            height={600}
-                            className="img-cover"
-
-                        />
-                    </div>
-                    <div className="col-lg-5 mx-auto">
-                        <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
-                            <span className="text-uppercase">
-                                <span className="text-1">OUR SOLUTIONS</span>
-                                <span className="text-2">OUR SOLUTIONS</span>
-                            </span>
-                            <i>
-                                {ARROW_SVG}
-                                {ARROW_SVG}
-                            </i>
-                        </span>
-                        <h4 className="reveal-text mb-0 fw-600 pe-lg-5">
-                            <RevealText>
-                                Together, we build experiences, relationships, and digital solutions that move brands
-                                ahead.
-                            </RevealText>
-                        </h4>
-
-                        <div className="row pt-30 pb-80">
-                            <div className="col-md-6">
-                                {BULLETS.slice(0, 2).map((text, i) => (
-                                    <div key={i} className="d-flex align-items-center gap-2 mb-2">
-                                        {BULLET_ICON}
-                                        <p className="mb-0 fz-font-md neutral-700">{text}</p>
-                                    </div>
-                                ))}
-                            </div>
-                            <div className="col-md-6">
-                                {BULLETS.slice(2, 4).map((text, i) => (
-                                    <div key={i} className="d-flex align-items-center gap-2 mb-2">
-                                        {BULLET_ICON}
-                                        <p className="mb-0 fz-font-md neutral-700">{text}</p>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className="testimonial-author d-flex align-items-start mb-0 gap-4">
-                            <div>
-                                <div className="testimonial-left-img size-50 rounded-3 overflow-hidden">
-                                    <Image
-                                        src="/assets/imgs/template/avatar/avatar-8.webp"
-                                        alt="orisa"
-                                        width={50}
-                                        height={50}
-                                        className="img-cover"
-
-                                    />
-                                </div>
-                            </div>
-                            <div className="testimonial-content">
-                                <p className="fz-xl neutral-900 fw-400">
-                                    &ldquo;Orisa completely transformed how we present our brand online. Their strategic
-                                    mindset and attention to detail resulted in a digital experience that feels both
-                                    refined and high-performing.&rdquo;
-                                </p>
-                                <h6 className="testimonial-content-author-name fw-600 mb-0 fz-font-md">
-                                    Hannah Lee
-                                </h6>
-                                <p className="testimonial-content-author-position m-0 fz-font-label">
-                                    Creative Director
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+          {/* RIGHT */}
+          <div className="col-lg-6 d-flex">
+            <div className="row g-4 w-100 align-items-stretch">
+              {cards.map((item, i) => (
+                <div key={i} className="col-md-6 d-flex">
+                  <div className="liquid-card">
+                    <h5>{item.num}</h5>
+                    <p className="liquid-card-text">
+                      {item.title}
+                      <br />
+                      {item.desc}
+                    </p>
+                  </div>
                 </div>
+              ))}
+
+              <div className="col-12 d-flex">
+                <div className="liquid-card">
+                  <h5>05</h5>
+                  <p className="liquid-card-text">
+                    We have worked across six industries and seven service
+                    disciplines.
+                    <br />
+                    We know what good looks like — and what expensive mistakes
+                    look like.
+                  </p>
+                </div>
+              </div>
             </div>
-        </section>
-    );
+          </div>
+        </div>
+      </div>
+
+      {/* PURE CSS (NO styled-jsx, NO errors) */}
+      <style>{`
+        .why-section {
+          background: white;
+          color: black;
+        }
+
+        .dark .why-section,
+        [data-bs-theme="dark"] .why-section {
+          background: #0a0a0a !important;
+          color: white !important;
+        }
+
+        .intro-text {
+          color: rgba(0,0,0,0.75);
+        }
+
+        .dark .intro-text,
+        [data-bs-theme="dark"] .intro-text {
+          color: rgba(255,255,255,0.7);
+        }
+
+        /* LIQUID CARD */
+        .liquid-card {
+          width: 100%;
+          padding: 1.5rem;
+          border-radius: 28px;
+          backdrop-filter: blur(14px);
+
+          background: rgba(255,255,255,0.55);
+          border: 1px solid rgba(0,0,0,0.08);
+
+          box-shadow:
+            0 8px 30px rgba(0,0,0,0.06),
+            inset 0 1px 0 rgba(255,255,255,0.7);
+        }
+
+        .dark .liquid-card,
+        [data-bs-theme="dark"] .liquid-card {
+          background: rgba(255,255,255,0.08);
+          border: 1px solid rgba(255,255,255,0.12);
+
+          box-shadow:
+            0 10px 40px rgba(0,0,0,0.6),
+            inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+
+        .liquid-card h5 {
+          margin-bottom: 10px;
+        }
+
+        .liquid-card .liquid-card-text {
+          font-size: 0.95rem;
+          line-height: 1.8;
+          margin-top: 0.75rem;
+          color: rgba(0,0,0,0.75);
+        }
+
+        .dark .liquid-card .liquid-card-text,
+        [data-bs-theme="dark"] .liquid-card .liquid-card-text {
+          color: rgba(255,255,255,0.85);
+        }
+      `}</style>
+    </section>
+  );
 }

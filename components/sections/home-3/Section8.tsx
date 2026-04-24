@@ -16,7 +16,7 @@ const ARROW_SVG = (
 export default function Section8() {
     return (
       <section
-        className="home-3-section-8 bg-cover pt-120 pb-120 bg-neutral-900"
+        className="home-3-section-8 bg-cover pt-120 pb-120 bg-neutral-900" 
       >
         <div className="container">
           <div className="row g-4 align-items-center">
@@ -68,6 +68,17 @@ export default function Section8() {
             </div>
           </div>
         </div>
+
+        <style>{`
+          .home-3-section-8 {
+            background-color: #0a0a0a;
+          }
+
+          .dark .home-3-section-8,
+          [data-bs-theme="dark"] .home-3-section-8 {
+            background-color: #0a0a0a !important;
+          }
+        `}</style>
       </section>
     );
 }

@@ -12,10 +12,11 @@ export type TeamCard1Props = {
     img: string;
     name: string;
     position: string;
+    linkedin?: string;
     classList?: string;
 };
 
-export default function TeamCard1({ linkPost, img, name, position, classList = "" }: TeamCard1Props) {
+export default function TeamCard1({ linkPost, img, name, position, linkedin = "", classList = "" }: TeamCard1Props) {
     return (
         <div className={[classList, "changeless"].filter(Boolean).join(" ")}>
             <div className="team-card">
@@ -32,8 +33,57 @@ export default function TeamCard1({ linkPost, img, name, position, classList = "
                         <h6 className="fz-font-2xl">{name}</h6>
                     </Link>
                     <p className="team-card-position fz-font-sm m-0 common-white">{position}</p>
+                    <Link
+                        href={linkedin || "#"}
+                        className="team-card-link mt-4"
+                        target={linkedin ? "_blank" : undefined}
+                        rel={linkedin ? "noopener noreferrer" : undefined}
+                    >
+                        LinkedIn
+                    </Link>
                 </div>
             </div>
+
+            <style>{`
+                .team-card-link {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin-top: 1.25rem;
+                    padding: 0.8rem 1.4rem;
+                    border-radius: 999px;
+                    border: 1px solid rgba(255,255,255,0.22);
+                    color: rgba(255,255,255,0.95);
+                    background: rgba(0,0,0,0.95);
+                    text-decoration: none;
+                    transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+                }
+
+                .team-card-link:hover,
+                .team-card-link:focus,
+                .team-card-link:active {
+                    background: rgba(0,0,0,1);
+                    color: rgba(255,255,255,1);
+                    transform: translateY(-1px);
+                    outline: none;
+                }
+
+                .dark .team-card-link,
+                [data-bs-theme="dark"] .team-card-link {
+                    background: rgba(0,0,0,0.95);
+                    border-color: rgba(255,255,255,0.28);
+                    color: rgba(255,255,255,0.95);
+                }
+
+                .dark .team-card-link:hover,
+                [data-bs-theme="dark"] .team-card-link:hover,
+                .dark .team-card-link:active,
+                [data-bs-theme="dark"] .team-card-link:active,
+                .dark .team-card-link:focus,
+                [data-bs-theme="dark"] .team-card-link:focus {
+                    color: rgba(255,255,255,1);
+                }
+            `}</style>
         </div>
     );
 }

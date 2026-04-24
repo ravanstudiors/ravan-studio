@@ -6,13 +6,13 @@ export default function MainMenuServer() {
     return (
       <MainMenuRootList>
         <li>
-          <Link href="#">Home</Link>
+          <Link href="/">Home</Link>
         </li>
         <li>
           <Link href="#">Portfolio</Link>
         </li>
         <li>
-          <Link href="#">Team</Link>
+          <Link href="/about-1">About</Link>
         </li>
         <li>
           <Link href="#">Services</Link>

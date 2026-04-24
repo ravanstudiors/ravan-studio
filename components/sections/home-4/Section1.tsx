@@ -101,7 +101,7 @@ export default function Section1() {
                 <div className="col-xxl-5 col-lg-5 mb-5 mb-lg-0 pe-xxl-5">
                   <h4
                     className="sec-1-home-4__headline fw-600  text-white mb-4 mb-md-5 lh-1"
-                    style={{ fontSize: "32px" }}
+                    style={{ fontSize: "24px" }}
                   >
                     Ravan Studio is a web development, design, and SEO agency
                     that builds and grows digital systems as one. No
@@ -155,7 +155,7 @@ export default function Section1() {
               </div>
 
               <div className="sec-1-home-4__footer pt-60 pt-lg-8 mt-5 mt-lg-8">
-                <h1 className="sec-1-home-4__brand fz-120 text-white mb-4">
+                <h1 className="sec-1-home-4__brand fz-170 text-white mb-4">
                   <span className="text-scale-anim">
                     Digital Solutions<br />
                     That Flow.

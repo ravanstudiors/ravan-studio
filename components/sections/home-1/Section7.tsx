@@ -140,53 +140,45 @@ export default function Section7() {
                   <div className="row g-3">
                     {/* CARD 1 */}
                     <div className="col-md-6 col-12 d-flex">
-                      <div className="hover-unborder w-100">
-                        <div className="bg-neutral-0 rounded-4 p-5 h-100 d-flex flex-column justify-content-between">
-                          <h6 className="mb-3">One Studio. Full Spectrum.</h6>
-                          <p className="fz-font-lg mb-0">
-                            Web dev, design, and SEO — one team, no agency
-                            handoffs between disciplines.
-                          </p>
-                        </div>
+                      <div className="liquid-card w-100 h-100 d-flex flex-column justify-content-between">
+                        <h6 className="mb-3">One Studio. Full Spectrum.</h6>
+                        <p className="fz-font-lg mb-0">
+                          Web dev, design, and SEO — one team, no agency
+                          handoffs between disciplines.
+                        </p>
                       </div>
                     </div>
 
                     {/* CARD 2 */}
                     <div className="col-md-6 col-12 d-flex">
-                      <div className="hover-unborder w-100">
-                        <div className="bg-neutral-0 rounded-4 p-5 h-100 d-flex flex-column justify-content-between">
-                          <h6 className="mb-3">Strategy Before Execution.</h6>
-                          <p className="fz-font-lg mb-0">
-                            Every project starts with a structured discovery
-                            audit before a single line is built.
-                          </p>
-                        </div>
+                      <div className="liquid-card w-100 h-100 d-flex flex-column justify-content-between">
+                        <h6 className="mb-3">Strategy Before Execution.</h6>
+                        <p className="fz-font-lg mb-0">
+                          Every project starts with a structured discovery
+                          audit before a single line is built.
+                        </p>
                       </div>
                     </div>
 
                     {/* CARD 3 */}
                     <div className="col-md-6 col-12 d-flex">
-                      <div className="hover-unborder w-100">
-                        <div className="bg-neutral-0 rounded-4 p-5 h-100 d-flex flex-column justify-content-between">
-                          <h6 className="mb-3">Complete Transparency.</h6>
-                          <p className="fz-font-lg mb-0">
-                            Live dashboards, plain-language weekly reports, and
-                            a dedicated project lead.
-                          </p>
-                        </div>
+                      <div className="liquid-card w-100 h-100 d-flex flex-column justify-content-between">
+                        <h6 className="mb-3">Complete Transparency.</h6>
+                        <p className="fz-font-lg mb-0">
+                          Live dashboards, plain-language weekly reports, and
+                          a dedicated project lead.
+                        </p>
                       </div>
                     </div>
 
                     {/* CARD 4 */}
                     <div className="col-md-6 col-12 d-flex">
-                      <div className="hover-unborder w-100">
-                        <div className="bg-neutral-0 rounded-4 p-5 h-100 d-flex flex-column justify-content-between">
-                          <h6 className="mb-3">Outcomes, Not Outputs.</h6>
-                          <p className="fz-font-lg mb-0">
-                            We report on rankings, revenue, and conversions —
-                            not hours and deliverables.
-                          </p>
-                        </div>
+                      <div className="liquid-card w-100 h-100 d-flex flex-column justify-content-between">
+                        <h6 className="mb-3">Outcomes, Not Outputs.</h6>
+                        <p className="fz-font-lg mb-0">
+                          We report on rankings, revenue, and conversions —
+                          not hours and deliverables.
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -194,6 +186,42 @@ export default function Section7() {
               </div>
             </div>
           </div>
+
+          <style>{`
+            .liquid-card {
+              width: 100%;
+              padding: 1.5rem;
+              border-radius: 28px;
+              backdrop-filter: blur(14px);
+              background: rgba(255,255,255,0.55);
+              border: 1px solid rgba(0,0,0,0.08);
+              box-shadow:
+                0 8px 30px rgba(0,0,0,0.06),
+                inset 0 1px 0 rgba(255,255,255,0.7);
+            }
+
+            .dark .liquid-card,
+            [data-bs-theme="dark"] .liquid-card {
+              background: rgba(255,255,255,0.08);
+              border: 1px solid rgba(255,255,255,0.12);
+              box-shadow:
+                0 10px 40px rgba(0,0,0,0.6),
+                inset 0 1px 0 rgba(255,255,255,0.08);
+            }
+
+            .liquid-card h6 {
+              margin-bottom: 10px;
+            }
+
+            .liquid-card p {
+              color: rgba(0,0,0,0.75);
+            }
+
+            .dark .liquid-card p,
+            [data-bs-theme="dark"] .liquid-card p {
+              color: rgba(255,255,255,0.85);
+            }
+          `}</style>
         </section>
         {/* at-sec7-area-end */}
       </div>

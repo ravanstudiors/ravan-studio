@@ -104,13 +104,13 @@ export default function Section3() {
                     {ARROW_SVG}
                   </i>
                 </span>
-                <h3 className="reveal-text mb-0">
+                <h2 className="reveal-text mb-0">
                   <RevealText>
                     A Process Built for{" "}
                     <br className="d-xxl-block d-lg-none d-none" />
                     Clarity and Speed.
                   </RevealText>
-                </h3>
+                </h2>
               </div>
               <div className="col-lg-3 ms-auto d-flex justify-content-lg-end">
                 <div

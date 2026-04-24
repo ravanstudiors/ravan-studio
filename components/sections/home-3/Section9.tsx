@@ -29,12 +29,8 @@ const TEAM = [
     img: "/assets/imgs/pages/img-17.webp",
     name: "Zabih Bakhtiari",
     position: "Co-Founder & Lead Web Developer",
-    description:
-      "Zabih Bakhtiari specializes in full-stack web development with a focus on building scalable, performance-driven digital products. At Ravan Studio, he leads technical architecture and ensures every project is engineered for speed, stability, and long-term growth.",
     social: {
-      linkedin: "",
-      github: "",
-      other: "",
+      linkedin: "https://www.linkedin.com/in/zabih-bakhtiari/",
     },
   },
   {
@@ -43,12 +39,8 @@ const TEAM = [
     img: "/assets/imgs/pages/img-18.webp",
     name: "Setara Bakhtiari",
     position: "Co-Founder & Creative Director",
-    description:
-      "Setara Bakhtiari focuses on creative direction, user experience, and brand storytelling. She shapes the visual and strategic identity of client projects, ensuring every product feels cohesive, intuitive, and aligned with business goals.",
     social: {
-      linkedin: "",
-      github: "",
-      other: "",
+      linkedin: "https://www.linkedin.com/in/setara-bakhtiari-bba459336/",
     },
   },
   {
@@ -57,12 +49,8 @@ const TEAM = [
     img: "/assets/imgs/pages/img-19.webp",
     name: "Freshta Nazari",
     position: "Co-Founder & Content Strategy",
-    description:
-      "Freshta Nazari specializes in content strategy and semantic SEO, helping brands structure their messaging for both users and search engines. She ensures all content aligns with long-term organic visibility and authority building.",
     social: {
-      linkedin: "",
-      github: "",
-      other: "",
+      linkedin: "https://www.linkedin.com/in/freshta-nazari-7575a135b/",
     },
   },
   {
@@ -71,12 +59,8 @@ const TEAM = [
     img: "/assets/imgs/pages/img-20.webp",
     name: "Tamana Samim",
     position: "Co-Founder & Head of Performance Marketing",
-    description:
-      "Tamana Samim leads performance marketing strategy with a focus on data-driven growth campaigns. She manages paid media, conversion optimization, and analytics to maximize ROI across all client projects.",
     social: {
-      linkedin: "",
-      github: "",
-      other: "",
+      linkedin: "https://www.linkedin.com/in/tamana-samim-7772372b1/",
     },
   },
 ];
@@ -127,9 +111,9 @@ export default function Section9() {
                 </span>
               </div>
               <div className="col-lg-5 h-100">
-                <h1 className="section-title fw-500 fz-ds-1 lh-1 reveal-text">
+                <h2 className="section-title fw-500 fz-ds-1 lh-1 reveal-text">
                   <RevealText>The People Behind the Studio.</RevealText>
-                </h1>
+                </h2>
               </div>
               <div className="col-lg-5 ms-auto">
                 <p className="fz-font-3xl mb-4">
@@ -167,6 +151,7 @@ export default function Section9() {
                   img={member.img}
                   name={member.name}
                   position={member.position}
+                  linkedin={member.social.linkedin}
                 />
               ))}
             </div>
