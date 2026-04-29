@@ -163,6 +163,19 @@ li,
   transform: translateY(-2px);
 }
 
+.hero-image-box {
+  position: relative;
+  width: 100%;
+  height: 560px;
+  overflow: hidden;
+}
+
+@media (max-width: 991.98px) {
+  .hero-image-box {
+    height: 350px;
+  }
+}
+
 .bg-coating {
   position: relative;
 }
@@ -6937,6 +6950,19 @@ input[type=color] {
 @media only screen and (min-width: 1400px) and (max-width: 1599px), only screen and (min-width: 1200px) and (max-width: 1399px), only screen and (min-width: 992px) and (max-width: 1199px), only screen and (min-width: 768px) and (max-width: 991px), only screen and (min-width: 576px) and (max-width: 767px), (max-width: 574.98px) {
   .at-faq-body p br {
     display: none;
+  }
+}
+.alt-faq-title-wrap .faq-img-wrap {
+  overflow: hidden;
+}
+@media only screen and (max-width: 767.98px) {
+  .alt-faq-title-wrap .faq-img-wrap {
+    height: 220px;
+  }
+  .alt-faq-title-wrap .faq-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 }
 .at-faq-number {

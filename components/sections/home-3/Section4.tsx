@@ -21,11 +21,13 @@ const NAV_ARROW = (
 );
 
 const NAV_ITEMS = [
-    { num: "01", title: "Performance Marketing" },
-    { num: "02", title: "SEO & Content Growth" },
-    { num: "03", title: "Rate Optimization" },
-    { num: "04", title: "Marketing Automation" },
-    { num: "05", title: "Analytics & Attribution" },
+    { num: "01", title: "Web Application Development" },
+    { num: "02", title: "Backend & System Development" },
+    { num: "03", title: "E-Commerce Solutions" },
+    { num: "04", title: "Enhancements & Integrations" },
+    { num: "05", title: "WordPress Solutions" },
+    { num: "06", title: "Graphic Design" },
+    { num: "07", title: "SEO & Optimization" },
 ];
 
 const ICON_1 = (
@@ -61,33 +63,94 @@ const ICON_5 = (
 const SCROLL_ITEMS = [
     {
         icon: ICON_1,
-        title: "Paid ads across Google, Meta, TikTok, LinkedIn",
-        bullets: ["Campaign strategy & planning", "Ad creative & copy testing", "Audience targeting & retargeting", "Budget optimization & scaling", "ROAS & CPA optimization"],
+        title: "Web Application Development",
+        href: "/services/web-application-development",
+        description: "Company sites, portfolios, and custom apps — built for performance, SEO, and scale.",
+        whatYouGet: [
+            "Mobile-first architecture",
+            "SEO-ready structure",
+            "Fast, optimised performance",
+            "Clean, scalable code",
+        ],
         img: "/assets/imgs/pages/img-58.webp",
     },
     {
         icon: ICON_2,
-        title: "Search visibility that compounds over time",
-        bullets: ["Keyword research & search intent mapping", "On-page SEO optimization", "Content strategy & editorial planning", "Technical SEO audits", "Link building & authority growth"],
+        title: "Backend & System Development",
+        href: "/services/backend-system-development",
+        description: "APIs, dashboards, and data platforms that keep everything running.",
+        whatYouGet: [
+            "REST / GraphQL APIs",
+            "Authentication systems",
+            "Admin dashboards",
+            "Structured databases",
+        ],
         img: "/assets/imgs/pages/img-59.webp",
     },
     {
         icon: ICON_3,
-        title: "Optimization – Turning high-intent traffic into loyal",
-        bullets: ["Funnel analysis & user behavior tracking", "Landing page optimization", "A/B testing & experimentation", "UX & messaging refinement", "Conversion tracking setup"],
+        title: "E-Commerce Solutions",
+        href: "/services/ecommerce-solutions",
+        description: "Fast, frictionless shopping experiences from product to checkout.",
+        whatYouGet: [
+            "WooCommerce development",
+            "Optimised checkout flow",
+            "Mobile-first UX",
+            "Scalable product structure",
+        ],
         img: "/assets/imgs/pages/img-60.webp",
     },
     {
         icon: ICON_4,
-        title: "Scale campaigns with smart workflows",
-        bullets: ["Email & lifecycle automation", "CRM integration & setup", "Lead scoring & segmentation", "Automated nurturing flows", "Campaign performance triggers"],
+        title: "Enhancements & Integrations",
+        href: "/services/website-enhancements-integrations",
+        description: "Turn your website into part of your workflow.",
+        whatYouGet: [
+            "Automation (Zapier, webhooks)",
+            "CRM & email integrations",
+            "AI chatbots",
+            "API connections",
+        ],
         img: "/assets/imgs/pages/img-61.webp",
     },
     {
         icon: ICON_5,
-        title: "Track what truly drives long-term revenue performance",
-        bullets: ["GA4 & event tracking setup", "Multi-touch attribution modeling", "Dashboard & reporting systems", "Funnel & cohort analysis", "Data-driven optimization insights"],
+        title: "WordPress Solutions",
+        href: "/services/wordpress-solutions",
+        description: "No bloat. No unnecessary plugins.",
+        whatYouGet: [
+            "Custom themes",
+            "Performance optimisation",
+            "Security setup",
+            "Custom plugins",
+        ],
         img: "/assets/imgs/pages/img-62.webp",
+    },
+    {
+        icon: ICON_1,
+        title: "Graphic Design",
+        href: "/services/graphic-design",
+        description: "From brand identity to digital assets.",
+        whatYouGet: [
+            "Logo & brand identity",
+            "UI/UX design",
+            "Web & social graphics",
+            "Marketing materials",
+        ],
+        img: "/assets/imgs/pages/img-58.webp",
+    },
+    {
+        icon: ICON_2,
+        title: "SEO & Optimization",
+        href: "/services/seo-optimization",
+        description: "Built on structure, content, and technical SEO.",
+        whatYouGet: [
+            "Technical audit",
+            "Content strategy",
+            "On-page SEO",
+            "Performance tracking",
+        ],
+        img: "/assets/imgs/pages/img-59.webp",
     },
 ];
 
@@ -99,8 +162,8 @@ export default function Section4() {
                     <div className="col-xxl-10 col-12">
                         <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
                             <span className="text-uppercase">
-                                <span className="text-1">What we do</span>
-                                <span className="text-2">What we do</span>
+                                <span className="text-1">Our Agency Services</span>
+                                <span className="text-2">Our Agency Services</span>
                             </span>
                             <i>
                                 {ARROW_SVG}
@@ -109,7 +172,7 @@ export default function Section4() {
                         </span>
                         <h3 className="reveal-text mb-0">
                             <RevealText>
-                                We turn ideas into high-impact digital solutions that attract customers, boost conversions, and accelerate sustainable growth.
+                                From the first line of code to the first page-one ranking — every service below is built to work with the others.
                             </RevealText>
                         </h3>
                     </div>
@@ -172,9 +235,14 @@ export default function Section4() {
                                                         <div className="d-flex flex-column p-xxl-5 p-4 justify-content-between h-100">
                                                             <div className="icon pb-20">{card.icon}</div>
                                                             <span className="fz-font-2xl fw-400 mb-4 text-scale-anim">{card.title}</span>
-                                                            <ul className="ps-3 neutral-950 mb-3">
-                                                                {card.bullets.map((bullet, i) => (
-                                                                    <li key={i}>{bullet}</li>
+                                                            <Link href={card.href} className="at-btn text-white text-uppercase rounded-0 p-0 pb-2 pt-2 mb-3 ">
+                                                                Explore →
+                                                            </Link>
+                                                            <p className="neutral-950 mb-4">{card.description}</p>
+                                                            <span className="fz-font-md fw-600 mb-2">WHAT YOU GET</span>
+                                                            <ul className="ps-3 neutral-950 mb-0">
+                                                                {card.whatYouGet.map((item, i) => (
+                                                                    <li key={i}>{item}</li>
                                                                 ))}
                                                             </ul>
                                                         </div>

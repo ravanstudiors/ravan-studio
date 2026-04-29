@@ -112,7 +112,12 @@ export default function Section9() {
               </div>
               <div className="col-lg-5 h-100">
                 <h2 className="section-title fw-500 fz-ds-1 lh-1 reveal-text">
-                  <RevealText>The People Behind the Studio.</RevealText>
+                  <RevealText>
+                    The People
+                    <br />
+                    Behind the <br />
+                    Studio.
+                  </RevealText>
                 </h2>
               </div>
               <div className="col-lg-5 ms-auto">

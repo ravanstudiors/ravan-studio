@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import RevealText from "@/components/effects/RevealText";
@@ -18,41 +21,60 @@ const FAQ_ITEMS = [
     {
         id: "collapseOne",
         num: "1",
-        question: "How does your design process work?",
-        answer: "Our process includes discovery, strategy, design, feedback, and delivery — ensuring clarity, collaboration, and results at every stage.",
-        open: true,
+        question: "What web development services does Ravan Studio offer?",
+        answer: "We offer full-stack web development, company websites, portfolio websites, custom web applications, backend and API development, admin dashboards, and authentication systems. Every build is mobile-first, performance-optimised, and SEO-ready from day one.",
     },
     {
         id: "collapseTwo",
         num: "2",
-        question: "How long does a typical project take?",
-        answer: "Timelines vary by scope, but most projects take between 2–6 weeks — with clear milestones to keep everything on track.",
-        open: false,
+        question: "Does Ravan Studio do WooCommerce development?",
+        answer: "Yes. Our E-Commerce Solutions service includes dedicated WooCommerce development — from store setup and product catalogue architecture to payment gateway integration and checkout optimisation.",
     },
     {
         id: "collapseThree",
         num: "3",
-        question: "Do you work with startups or only established brands?",
-        answer: "We work with both startups and established brands — tailoring our approach to fit each stage of growth.",
-        open: false,
+        question: "Can Ravan Studio build a custom WordPress plugin?",
+        answer: "Yes. Under WordPress Solutions we build both full WordPress websites and custom WordPress plugins for functionality that no off-the-shelf plugin can provide.",
     },
     {
         id: "collapseFour",
         num: "4",
-        question: "Can you handle custom or complex requests?",
-        answer: "Yes — we specialize in custom and complex projects, creating flexible solutions to meet unique needs.",
-        open: false,
+        question: "Does Ravan Studio integrate AI chatbots?",
+        answer: "Yes. AI chatbot integration is part of our Website Enhancements & Integrations service, alongside website automation workflows and email platform integrations.",
+    },
+    {
+        id: "collapseFive",
+        num: "5",
+        question: "What does the graphic design service cover?",
+        answer: "Our graphic design service covers UI/UX design, web graphics, logo design, complete brand identity systems, social media graphics, and marketing and promotional design — all built as one coherent visual system.",
+    },
+    {
+        id: "collapseSix",
+        num: "6",
+        question: "Does Ravan Studio provide SEO services?",
+        answer: "Yes. Our SEO & Optimization service builds organic visibility through semantic content architecture, technical SEO, and entity-based optimization. We use the Holistic SEO framework to build rankings that compound over time.",
+    },
+    {
+        id: "collapseSeven",
+        num: "7",
+        question: "Does Ravan Studio work on projects of all sizes?",
+        answer: "Yes. We work with early-stage startups building their first web product and with established businesses scaling their digital presence. Every engagement — regardless of size — starts with a structured discovery session.",
     },
 ];
 
 export default function Section11({ classList = "" }: { classList?: string }) {
+    const [activeFaq, setActiveFaq] = useState("collapseOne");
+
+    const toggleFaq = (id: string) => {
+        setActiveFaq((current) => (current === id ? "" : id));
+    };
     return (
         <div className={`alt-faq-area pt-145 pb-80 ${classList || ""}`}>
             <div className="container">
                 <div className="row">
-                    <div className="col-lg-5">
+                    <div className="col-lg-5 order-2 order-lg-1">
                         <div className="alt-faq-title-wrap mb-40">
-                            <div className="rounded-4 overflow-hidden anim-zoomin">
+                            <div className="rounded-4 overflow-hidden anim-zoomin faq-img-wrap">
                                 <Image
                                     src="/assets/imgs/pages/img-21.webp"
                                     width={600}
@@ -73,7 +95,7 @@ export default function Section11({ classList = "" }: { classList?: string }) {
                                     {BTN_CIRCLE_ARROW_SVG}
                                 </Link>
                                 <Link className="at-btn z-index-1" href="/faqs">
-                                    Support Center
+                                    Contact Us
                                 </Link>
                                 <Link className="at-btn-circle" href="/faqs">
                                     {BTN_CIRCLE_ARROW_SVG}
@@ -81,7 +103,7 @@ export default function Section11({ classList = "" }: { classList?: string }) {
                             </div>
                         </div>
                     </div>
-                    <div className="col-lg-7">
+                    <div className="col-lg-7 order-1 order-lg-2">
                         <div className="at-faq ml-115">
                             <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                                 <span className="text-uppercase">
@@ -95,7 +117,7 @@ export default function Section11({ classList = "" }: { classList?: string }) {
                             </span>
                             <h3 className="at-section-title reveal-text">
                                 <RevealText>
-                                    Answered questions. Everything you might want to know—up front.
+                                    Frequently Asked Questions
                                 </RevealText>
                             </h3>
                             <div className="accordion pt-80" id="accordionExample">
@@ -106,20 +128,18 @@ export default function Section11({ classList = "" }: { classList?: string }) {
                                                 <span className="at-faq-number">{item.num}</span>
                                             </div>
                                             <button
-                                                className={`at-faq-button${item.open ? "" : " collapsed"}`}
+                                                className={`at-faq-button${activeFaq === item.id ? "" : " collapsed"}`}
                                                 type="button"
-                                                data-bs-toggle="collapse"
-                                                data-bs-target={`#${item.id}`}
-                                                aria-expanded={item.open}
+                                                aria-expanded={activeFaq === item.id}
                                                 aria-controls={item.id}
+                                                onClick={() => toggleFaq(item.id)}
                                             >
                                                 {item.question}
                                             </button>
                                         </div>
                                         <div
                                             id={item.id}
-                                            className={`at-faq-collapse collapse${item.open ? " show" : ""}`}
-                                            data-bs-parent="#accordionExample"
+                                            className={`at-faq-collapse collapse${activeFaq === item.id ? " show" : ""}`}
                                         >
                                             <div className="at-faq-body">
                                                 <p>{item.answer}</p>
