@@ -1,6 +1,5 @@
 import Layout from "@/components/layout/Layout";
 
-
 // Sections 1, 2, 3, and 5 from Home-2
 import Section1_H2 from "@/components/sections/home-2/Section1";
 import Section2_H2 from "@/components/sections/home-2/Section2";
@@ -17,7 +16,8 @@ import Section6 from "@/components/sections/home-1/Section6"
 import Section7 from "@/components/sections/home-1/Section7";
 import Section9_H3 from "@/components/sections/home-3/Section9";
 import Section9_H2 from "@/components/sections/home-2/Section9";
-import Section10 from "@/components/sections/home-2/Section10";
+import Section14_H1 from "@/components/sections/home-1/Section14";
+import Section16_H1 from "@/components/sections/home-1/Section16";
 import Section13 from "@/components/sections/home-1/Section13";
 import Section2_H4 from "@/components/sections/home-4/Section2";
 import Section5_H1 from "@/components/sections/home-1/Section5";
@@ -45,10 +45,10 @@ export default function Home() {
         <Section5_H1 />
 
         {/*Our process */}
-        <Section3 />
+        <Section14_H1 />
 
         {/* Testimonials */}
-        <Section6 />
+        <Section16_H1 />
 
         {/* Blog */}
         <Section13 />

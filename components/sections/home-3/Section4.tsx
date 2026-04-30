@@ -61,97 +61,100 @@ const ICON_5 = (
 );
 
 const SCROLL_ITEMS = [
-    {
-        icon: ICON_1,
-        title: "Web Application Development",
-        href: "/services/web-application-development",
-        description: "Company sites, portfolios, and custom apps — built for performance, SEO, and scale.",
-        whatYouGet: [
-            "Mobile-first architecture",
-            "SEO-ready structure",
-            "Fast, optimised performance",
-            "Clean, scalable code",
-        ],
-        img: "/assets/imgs/pages/img-58.webp",
-    },
-    {
-        icon: ICON_2,
-        title: "Backend & System Development",
-        href: "/services/backend-system-development",
-        description: "APIs, dashboards, and data platforms that keep everything running.",
-        whatYouGet: [
-            "REST / GraphQL APIs",
-            "Authentication systems",
-            "Admin dashboards",
-            "Structured databases",
-        ],
-        img: "/assets/imgs/pages/img-59.webp",
-    },
-    {
-        icon: ICON_3,
-        title: "E-Commerce Solutions",
-        href: "/services/ecommerce-solutions",
-        description: "Fast, frictionless shopping experiences from product to checkout.",
-        whatYouGet: [
-            "WooCommerce development",
-            "Optimised checkout flow",
-            "Mobile-first UX",
-            "Scalable product structure",
-        ],
-        img: "/assets/imgs/pages/img-60.webp",
-    },
-    {
-        icon: ICON_4,
-        title: "Enhancements & Integrations",
-        href: "/services/website-enhancements-integrations",
-        description: "Turn your website into part of your workflow.",
-        whatYouGet: [
-            "Automation (Zapier, webhooks)",
-            "CRM & email integrations",
-            "AI chatbots",
-            "API connections",
-        ],
-        img: "/assets/imgs/pages/img-61.webp",
-    },
-    {
-        icon: ICON_5,
-        title: "WordPress Solutions",
-        href: "/services/wordpress-solutions",
-        description: "No bloat. No unnecessary plugins.",
-        whatYouGet: [
-            "Custom themes",
-            "Performance optimisation",
-            "Security setup",
-            "Custom plugins",
-        ],
-        img: "/assets/imgs/pages/img-62.webp",
-    },
-    {
-        icon: ICON_1,
-        title: "Graphic Design",
-        href: "/services/graphic-design",
-        description: "From brand identity to digital assets.",
-        whatYouGet: [
-            "Logo & brand identity",
-            "UI/UX design",
-            "Web & social graphics",
-            "Marketing materials",
-        ],
-        img: "/assets/imgs/pages/img-58.webp",
-    },
-    {
-        icon: ICON_2,
-        title: "SEO & Optimization",
-        href: "/services/seo-optimization",
-        description: "Built on structure, content, and technical SEO.",
-        whatYouGet: [
-            "Technical audit",
-            "Content strategy",
-            "On-page SEO",
-            "Performance tracking",
-        ],
-        img: "/assets/imgs/pages/img-59.webp",
-    },
+  {
+    icon: ICON_1,
+    title: "Web Application Development",
+    href: "/services-detail-pages/service-1",
+    description:
+      "Company sites, portfolios, and custom apps — built for performance, SEO, and scale.",
+    whatYouGet: [
+      "Mobile-first architecture",
+      "SEO-ready structure",
+      "Fast, optimised performance",
+      "Clean, scalable code",
+    ],
+    img: "/assets/imgs/pages/img-58.webp",
+  },
+  {
+    icon: ICON_2,
+    title: "Backend & System Development",
+    href: "/services-detail-pages/service-2",
+    description:
+      "APIs, dashboards, and data platforms that keep everything running.",
+    whatYouGet: [
+      "REST / GraphQL APIs",
+      "Authentication systems",
+      "Admin dashboards",
+      "Structured databases",
+    ],
+    img: "/assets/imgs/pages/img-59.webp",
+  },
+  {
+    icon: ICON_3,
+    title: "E-Commerce Solutions",
+    href: "/services-detail-pages/service-3",
+    description:
+      "Fast, frictionless shopping experiences from product to checkout.",
+    whatYouGet: [
+      "WooCommerce development",
+      "Optimised checkout flow",
+      "Mobile-first UX",
+      "Scalable product structure",
+    ],
+    img: "/assets/imgs/pages/img-60.webp",
+  },
+  {
+    icon: ICON_4,
+    title: "Enhancements & Integrations",
+    href: "/services-detail-pages/service-4",
+    description: "Turn your website into part of your workflow.",
+    whatYouGet: [
+      "Automation (Zapier, webhooks)",
+      "CRM & email integrations",
+      "AI chatbots",
+      "API connections",
+    ],
+    img: "/assets/imgs/pages/img-61.webp",
+  },
+  {
+    icon: ICON_5,
+    title: "WordPress Solutions",
+    href: "/services-detail-pages/service-5",
+    description: "No bloat. No unnecessary plugins.",
+    whatYouGet: [
+      "Custom themes",
+      "Performance optimisation",
+      "Security setup",
+      "Custom plugins",
+    ],
+    img: "/assets/imgs/pages/img-62.webp",
+  },
+  {
+    icon: ICON_1,
+    title: "Graphic Design",
+    href: "/services-detail-pages/service-6",
+    description: "From brand identity to digital assets.",
+    whatYouGet: [
+      "Logo & brand identity",
+      "UI/UX design",
+      "Web & social graphics",
+      "Marketing materials",
+    ],
+    img: "/assets/imgs/pages/img-58.webp",
+  },
+  {
+    icon: ICON_2,
+    title: "SEO & Optimization",
+    href: "/services-detail-pages/service-7",
+    description: "Built on structure, content, and technical SEO.",
+    whatYouGet: [
+      "Technical audit",
+      "Content strategy",
+      "On-page SEO",
+      "Performance tracking",
+    ],
+    img: "/assets/imgs/pages/img-59.webp",
+  },
 ];
 
 export default function Section4() {

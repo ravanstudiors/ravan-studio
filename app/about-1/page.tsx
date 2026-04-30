@@ -22,10 +22,6 @@ export default function About_1() {
           {/* Why Ravan Exists? */}
           <Section7_H1 />
 
-          {/* What we build and scale */}\
-          {/* <Section15_H1/> */}
-          {/* <Section7_H3 /> */}
-
           {/* Our Process */}
           <Section14_H1 />
 

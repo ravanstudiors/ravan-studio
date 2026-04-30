@@ -6701,6 +6701,22 @@ input[type=color] {
   position: absolute;
 }
 
+.sec-3-services-details .scroll-section {
+  margin-top: 0;
+}
+
+@media only screen and (max-width: 991px) {
+  .sec-3-services-details .scroll-section {
+    margin-top: 3rem;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .sec-3-services-details .scroll-section {
+    margin-top: 4rem;
+  }
+}
+
 /*  testimonial css end */
 /*----------------------------------------*/
 /*  Team Card Styles
@@ -9828,6 +9844,64 @@ body.at-magic-cursor #magic-cursor {
   --at-neutral-100: #DFDFDF;
   --at-neutral-50: #F2F2F2;
   --at-neutral-0: #FEFEFE;
+}
+
+.testimonial-section {
+  background-color: var(--at-neutral-50);
+}
+.testimonial-section .testimonial-card {
+  background-color: var(--at-neutral-0);
+}
+.testimonial-section .testimonial-name,
+.testimonial-section .testimonial-company,
+.testimonial-section .testimonial-text,
+.testimonial-section .testimonial-stars,
+.testimonial-section .at-btn.common-black {
+  color: var(--at-neutral-900);
+}
+
+.liquid-card {
+  width: 100%;
+  padding: 1.5rem;
+  border-radius: 28px;
+  backdrop-filter: blur(14px);
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow:
+    0 8px 30px rgba(0,0,0,0.06),
+    inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+.dark .liquid-card,
+[data-bs-theme="dark"] .liquid-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.liquid-card p {
+  color: rgba(0,0,0,0.75);
+}
+
+.dark .liquid-card p,
+[data-bs-theme="dark"] .liquid-card p {
+  color: rgba(255,255,255,0.85);
+}
+
+[data-bs-theme=dark] .testimonial-section {
+  background-color: #000 !important;
+}
+[data-bs-theme=dark] .testimonial-section .testimonial-card {
+  background-color: #111;
+}
+[data-bs-theme=dark] .testimonial-section .testimonial-name,
+[data-bs-theme=dark] .testimonial-section .testimonial-company,
+[data-bs-theme=dark] .testimonial-section .testimonial-text,
+[data-bs-theme=dark] .testimonial-section .testimonial-stars,
+[data-bs-theme=dark] .testimonial-section .at-btn.common-black {
+  color: #f8fafc !important;
 }
 
 .dark-light-mode .toggle {
