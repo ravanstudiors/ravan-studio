@@ -6,11 +6,11 @@ import SwiperDynamic from "@/components/shared/SwiperDynamic";
 // Services details Section 2 - Image slider (about-me-slider-active)
 
 const SLIDES = [
-    { src: "/assets/imgs/pages/img-156.webp", alt: "orisa" },
-    { src: "/assets/imgs/pages/img-157.webp", alt: "orisa" },
-    { src: "/assets/imgs/pages/img-158.webp", alt: "orisa" },
-    { src: "/assets/imgs/pages/img-159.webp", alt: "orisa" },
-    { src: "/assets/imgs/pages/img-160.webp", alt: "orisa" },
+    { src: "/assets/imgs/pages/servicespage/detailServices/img-158.jpg", alt: "orisa" },
+    { src: "/assets/imgs/pages/servicespage/detailServices/img-159.jpg", alt: "orisa" },
+    { src: "/assets/imgs/pages/servicespage/detailServices/img-160.jpg", alt: "orisa" },
+    { src: "/assets/imgs/pages/servicespage/detailServices/img-156.jpg", alt: "orisa" },
+    { src: "/assets/imgs/pages/servicespage/detailServices/img-157.jpg", alt: "orisa" },
 ];
 
 export default function Section2() {
@@ -43,7 +43,7 @@ export default function Section2() {
             <style jsx>{`
                 .slide-image-wrapper {
                     position: relative;
-                    width: 100%;
+                    width: 90%;
                     aspect-ratio: 770 / 560;
                     overflow: hidden;
                 }

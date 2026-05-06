@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import RevealText from "@/components/effects/RevealText";
+import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 
 // Home 3 Section 8 - CTA / Ready to turn marketing
 
@@ -60,24 +61,13 @@ export default function Section8() {
             </div>
           </div>
 
-          <div className="col-lg-5">
-            <div className="p-relative rounded-4 overflow-hidden border border-neutral-200 dark:border-neutral-800">
-              <Image
-                src="/assets/imgs/pages/img-86.webp"
-                alt="orisa"
-                width={600}
-                height={400}
-                className="img-cover w-100 h-100"
-              />
-              <div className="p-absolute bottom-0 start-0 m-5">
-                <Image
-                  src="/assets/imgs/template/logo/favicon-md.webp"
-                  alt="orisa"
-                  width={64}
-                  height={64}
-                />
-              </div>
-            </div>
+          <div className="col-lg-7">
+            <DotLottieReact
+              src="https://lottie.host/97f29885-a009-4901-96ad-bee13df76041/svJh56Onz4.lottie"
+              loop
+              autoplay
+              style={{ width: "100%", height: "100%" }}
+            />
           </div>
         </div>
       </div>

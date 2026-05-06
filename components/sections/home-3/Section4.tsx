@@ -73,7 +73,8 @@ const SCROLL_ITEMS = [
       "Fast, optimised performance",
       "Clean, scalable code",
     ],
-    img: "/assets/imgs/pages/img-58.webp",
+    // img: "/assets/imgs/pages/img-58.webp",
+    img: "/assets/imgs/pages/servicespage/img-58.jpg",
   },
   {
     icon: ICON_2,
@@ -87,7 +88,7 @@ const SCROLL_ITEMS = [
       "Admin dashboards",
       "Structured databases",
     ],
-    img: "/assets/imgs/pages/img-59.webp",
+    img: "/assets/imgs/pages/servicespage/img-59.png",
   },
   {
     icon: ICON_3,
@@ -101,7 +102,8 @@ const SCROLL_ITEMS = [
       "Mobile-first UX",
       "Scalable product structure",
     ],
-    img: "/assets/imgs/pages/img-60.webp",
+
+    img: "/assets/imgs/pages/servicespage/img-60.jpg",
   },
   {
     icon: ICON_4,
@@ -114,7 +116,7 @@ const SCROLL_ITEMS = [
       "AI chatbots",
       "API connections",
     ],
-    img: "/assets/imgs/pages/img-61.webp",
+    img: "/assets/imgs/pages/servicespage/img-61.jpg",
   },
   {
     icon: ICON_5,
@@ -127,7 +129,7 @@ const SCROLL_ITEMS = [
       "Security setup",
       "Custom plugins",
     ],
-    img: "/assets/imgs/pages/img-62.webp",
+    img: "/assets/imgs/pages/servicespage/img-62-2.png",
   },
   {
     icon: ICON_1,
@@ -140,7 +142,8 @@ const SCROLL_ITEMS = [
       "Web & social graphics",
       "Marketing materials",
     ],
-    img: "/assets/imgs/pages/img-58.webp",
+    // img: "/assets/imgs/pages/img-58.webp",
+    img: "/assets/imgs/pages/servicespage/img-64.jpg",
   },
   {
     icon: ICON_2,
@@ -153,7 +156,8 @@ const SCROLL_ITEMS = [
       "On-page SEO",
       "Performance tracking",
     ],
-    img: "/assets/imgs/pages/img-59.webp",
+    // img: "/assets/imgs/pages/img-59.webp",
+    img: "/assets/imgs/pages/servicespage/img-63.jpg",
   },
 ];
 

@@ -19,10 +19,10 @@ const ARROW_CIRCLE_SVG = (
 
 const PORTFOLIO_ITEMS = [
     {
-        classList: "mb-55",
+        classList: "mb-55 p-4",
         link: "/portfolio-details-1",
-        img: "/assets/imgs/pages/img-11.webp",
-        title: "Noirform",
+        img: "/assets/imgs/pages/homepage/img-11.png",
+        title: "Edu Manage Pro",
         description: "Brand art direction & visual identity",
         tags: [
             { label: "Branding", href: "#" },
@@ -31,10 +31,10 @@ const PORTFOLIO_ITEMS = [
         ],
     },
     {
-        classList: "mb-55",
+        classList: "mb-55 p4",
         link: "/portfolio-details-1",
-        img: "/assets/imgs/pages/img-12.webp",
-        title: "Nebula",
+        img: "/assets/imgs/pages/homepage/img-12.png",
+        title: "Learning Management System",
         description: "UI/UX & product design for digital platforms",
         tags: [
             { label: "Branding", href: "#" },
@@ -43,10 +43,10 @@ const PORTFOLIO_ITEMS = [
         ],
     },
     {
-        classList: "mb-55",
+        classList: "mb-55 p4",
         link: "/portfolio-details-1",
-        img: "/assets/imgs/pages/img-13.webp",
-        title: "Voidline",
+        img: "/assets/imgs/pages/homepage/schemapro.png",
+        title: " Advanced schema pro",
         description: "3D animation & motion branding",
         tags: [
             { label: "Branding", href: "#" },
@@ -55,10 +55,10 @@ const PORTFOLIO_ITEMS = [
         ],
     },
     {
-        classList: "mb-55",
+        classList: "mb-55 p4",
         link: "/portfolio-details-1",
-        img: "/assets/imgs/pages/img-14.webp",
-        title: "Lumen",
+        img: "/assets/imgs/pages/homepage/img-14.png",
+        title: "Statislab",
         description: "Branding system for modern startups",
         tags: [
             { label: "brand strategy", href: "#" },

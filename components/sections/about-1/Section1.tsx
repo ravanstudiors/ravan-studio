@@ -3,8 +3,8 @@
 import Image from "next/image";
 import RevealText from "@/components/effects/RevealText";
 import SwiperDynamic from "@/components/shared/SwiperDynamic";
-
-// About 1 Section 1 - Hero / About Us
+import { FaReact, FaWordpress, FaPhp, FaPython } from "react-icons/fa";
+import { SiJavascript, SiNodedotjs } from "react-icons/si";
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -15,19 +15,19 @@ const ARROW_SVG = (
     </svg>
 );
 
-const AVATARS = [
-    { src: "/assets/imgs/template/avatar/avatar-10.webp", alt: "orisa", hiddenOnMobile: false },
-    { src: "/assets/imgs/template/avatar/avatar-11.webp", alt: "orisa", hiddenOnMobile: false },
-    { src: "/assets/imgs/template/avatar/avatar-12.webp", alt: "orisa", hiddenOnMobile: false },
-    { src: "/assets/imgs/template/avatar/avatar-13.webp", alt: "orisa", hiddenOnMobile: false },
-    { src: "/assets/imgs/template/avatar/avatar-14.webp", alt: "orisa", hiddenOnMobile: true },
+const ICONS = [
+    { src: FaReact, alt: "React", color: "#61DBFB", hiddenOnMobile: false },
+    { src: FaWordpress, alt: "WordPress", color: "#21759b", hiddenOnMobile: false },
+    { src: FaPhp, alt: "PHP", color: "#777bb4", hiddenOnMobile: false },
+    { src: SiJavascript, alt: "JavaScript", color: "#f7df1e", hiddenOnMobile: false },
+    { src: FaPython, alt: "Python", color: "#3776ab", hiddenOnMobile: true },
 ];
 
 const SLIDES = [
-    { src: "/assets/imgs/pages/img-117.webp", alt: "orisa" },
-    { src: "/assets/imgs/pages/img-118.webp", alt: "orisa" },
-    { src: "/assets/imgs/pages/img-119.webp", alt: "orisa" },
-    { src: "/assets/imgs/pages/img-120.webp", alt: "orisa" },
+    { src: "/assets/imgs/pages/aboutpage/img-11.png", alt: "orisa" },
+    { src: "/assets/imgs/pages/aboutpage/img-12.png", alt: "orisa" },
+    { src: "/assets/imgs/pages/aboutpage/img-11.png", alt: "orisa" },
+    { src: "/assets/imgs/pages/aboutpage/img-14.png", alt: "orisa" },
 ];
 
 export default function Section1() {
@@ -62,20 +62,17 @@ export default function Section1() {
                 We handle both.
               </h6>
               <div className="sec-2-home-5__avatars-row d-flex gap-2">
-                {AVATARS.map((avatar, i) => (
-                  <div
-                    key={i}
-                    className={`sec-2-home-5__avatar-sm at-offcanvas-gallery-img ${avatar.hiddenOnMobile ? "d-none d-md-block" : ""}`}
-                  >
-                    <Image
-                      src={avatar.src}
-                      alt={avatar.alt}
-                      width={65}
-                      height={65}
-                      className="img-cover"
-                    />
-                  </div>
-                ))}
+                {ICONS.map((item, i) => {
+                  const Icon = item.src;
+                  return (
+                    <div
+                      key={i}
+                      className={`sec-2-home-5__avatar-sm at-offcanvas-gallery-img d-flex align-items-center justify-content-center ${item.hiddenOnMobile ? "d-none d-md-flex" : ""}`}
+                    >
+                      <Icon size={28} strokeWidth={1.5} color={item.color} />
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -100,8 +97,8 @@ export default function Section1() {
                 <Image
                   src={slide.src}
                   alt={slide.alt}
-                  width={770}
-                  height={700}
+                  width={600}
+                  height={530}
                   className="w-100 rounded-4"
                 />
               </div>

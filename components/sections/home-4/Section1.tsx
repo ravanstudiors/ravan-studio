@@ -22,9 +22,11 @@ const TAG_ARROW_SVG = (
 );
 
 const CARDS_IMGS = [
-    "/assets/imgs/pages/img-43-lg.webp",
-    "/assets/imgs/pages/img-74.webp",
-    "/assets/imgs/pages/img-75.webp",
+      "/assets/imgs/pages/homepage/img-15.jpg",
+    "/assets/imgs/pages/homepage/img-43.png",
+    "/assets/imgs/pages/homepage/img-74.jpg",
+
+
 ];
 
 const TAGS = ["LLMs", "Data pipelines", "Data pipelines", "Automation tools", "Cloud & APIs"];
@@ -89,8 +91,21 @@ export default function Section1() {
         <div className="container-2200 sec-1-home-4-wrap p-relative z-0 pt-85">
           <div
             className="sec-1-home-4 bg-linear-opacity p-relative bg-cover mt-20 rounded-5 mx-lg-3 mx-2"
-            data-background="/assets/imgs/pages/bg-img-3.webp"
+            // data-background="/assets/imgs/pages/bg-img-3.webp"
+            // data-background="/assets/imgs/pages/live3.mp4"
           >
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="p-absolute top-0 start-0 w-100 h-100 img-cover"
+              style={{ zIndex: -1, objectFit: 'cover' }}
+            >
+              <source src="/assets/imgs/pages/homepage/live4.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+
             <div className="container p-relative z-index-1">
               <div className="row align-items-start">
                 <div className="col-12">
@@ -101,7 +116,7 @@ export default function Section1() {
                 <div className="col-xxl-5 col-lg-5 mb-5 mb-lg-0 pe-xxl-5">
                   <h4
                     className="sec-1-home-4__headline fw-600  text-white mb-4 mb-md-5 lh-1"
-                    style={{ fontSize: "24px" }}
+                    style={{ fontSize: "32px" }}
                   >
                     Ravan Studio is a web development, design, and SEO agency
                     that builds and grows digital systems as one. No
@@ -155,7 +170,7 @@ export default function Section1() {
               </div>
 
               <div className="sec-1-home-4__footer pt-60 pt-lg-8 mt-5 mt-lg-8">
-                <h1 className="sec-1-home-4__brand fz-170 text-white mb-4">
+                <h1 className="sec-1-home-4__brand fz-120 text-white mb-4">
                   <span className="text-scale-anim">
                     Digital Solutions<br />
                     That Flow.

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import RevealText from "@/components/effects/RevealText";
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -76,12 +77,13 @@ export default function Section11({ classList = "" }: { classList?: string }) {
                         <div className="alt-faq-title-wrap mb-40">
                             <div className="rounded-4 overflow-hidden anim-zoomin faq-img-wrap">
                                 <Image
-                                    src="/assets/imgs/pages/img-21.webp"
+                                    src="/assets/imgs/pages/servicespage/img-21-2.png"
                                     width={600}
                                     height={700}
                                     className="w-100"
                                     alt="orisa"
                                 />
+
                             </div>
                             <h6 className="mb-15 pt-50">Still no luck? We can help!</h6>
                             <p className="at-faq-dec mb-35">Let us Know how we can assist</p>

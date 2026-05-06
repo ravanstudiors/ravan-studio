@@ -26,11 +26,11 @@ const AVATAR_CLASSES = [
 ];
 
 const AVATARS = [
-  "/assets/imgs/template/avatar/avatar-15.webp",
-  "/assets/imgs/template/avatar/avatar-16.webp",
-  "/assets/imgs/template/avatar/avatar-17.webp",
-  "/assets/imgs/template/avatar/avatar-18.webp",
-  "/assets/imgs/template/avatar/avatar-19.webp",
+  // "/assets/imgs/template/avatar/avatar-15.webp",
+  // "/assets/imgs/template/avatar/avatar-16.webp",
+  // "/assets/imgs/template/avatar/avatar-17.webp",
+  // "/assets/imgs/template/avatar/avatar-18.webp",
+  // "/assets/imgs/template/avatar/avatar-19.webp",
 ];
 
 const TAGS = [
@@ -167,7 +167,8 @@ export default function Section1() {
             <div className="p-relative rounded-4 fix cilent-word-wide changeless hero-image-box">
               {/* ---> REPLACED WIDTH/HEIGHT WITH NEXT.JS 'FILL' <--- */}
               <Image
-                src="/assets/imgs/pages/img-55.webp"
+                // src="/assets/imgs/pages/img-55.webp"
+                src="/assets/imgs/pages/servicespage/img-55-2.png"
                 alt="orisa"
                 fill
                 style={{ objectFit: "cover", objectPosition: "center" }}
@@ -184,7 +185,7 @@ export default function Section1() {
                 </span>
                 <h6 className="fz-font-md">Clients word-wide</h6>
                 <div className="position-relative d-flex align-items-center gap-2">
-                  {AVATARS.map((src, i) => (
+                  {/* {AVATARS.map((src, i) => (
                     <div key={src} className={`avatar ${AVATAR_CLASSES[i]}`}>
                       <Image
                         className="img-cover"
@@ -194,7 +195,7 @@ export default function Section1() {
                         height={56}
                       />
                     </div>
-                  ))}
+                  ))} */}
                 </div>
               </div>
             </div>
