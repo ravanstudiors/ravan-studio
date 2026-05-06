@@ -18,7 +18,7 @@ import Section9_H3 from "@/components/sections/home-3/Section9";
 import Section9_H2 from "@/components/sections/home-2/Section9";
 import Section14_H1 from "@/components/sections/home-1/Section14";
 import Section16_H1 from "@/components/sections/home-1/Section16";
-import Section13 from "@/components/sections/home-1/Section13";
+import Section13_H1 from "@/components/sections/home-1/Section13";
 import Section2_H4 from "@/components/sections/home-4/Section2";
 import Section5_H1 from "@/components/sections/home-1/Section5";
 import Section8_H3 from "@/components/sections/home-3/Section8";
@@ -51,7 +51,7 @@ export default function Home() {
         <Section16_H1 />
 
         {/* Blog */}
-        <Section13 />
+        <Section13_H1 />
 
         {/* Team */}
         <Section9_H3 />

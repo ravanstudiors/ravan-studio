@@ -4,275 +4,230 @@ import PortfolioCard3 from "@/components/cards/PortfolioCard3";
 import OdometerCounter from "@/components/elements/OdometerCounter";
 import RevealText from "@/components/effects/RevealText";
 
-// Home 4 Section 4 - Case Studies + Award + Trusted by
+// Home 4 Section 4 - Case Studies + Upcoming Guides
 
 const ARROW_SVG = (
-    <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path
-            d="M0.21967 9.40717C-0.0732232 9.70006 -0.0732232 10.1749 0.21967 10.4678C0.512563 10.7607 0.987437 10.7607 1.28033 10.4678L0.21967 9.40717ZM10.6875 0.75C10.6875 0.335786 10.3517 2.97145e-09 9.9375 1.50485e-07L3.1875 -2.70983e-07C2.77329 -2.70983e-07 2.4375 0.335786 2.4375 0.75C2.4375 1.16421 2.77329 1.5 3.1875 1.5H9.1875V7.5C9.1875 7.91421 9.52329 8.25 9.9375 8.25C10.3517 8.25 10.6875 7.91421 10.6875 7.5L10.6875 0.75ZM0.75 9.9375L1.28033 10.4678L10.4678 1.28033L9.9375 0.75L9.40717 0.21967L0.21967 9.40717L0.75 9.9375Z"
-            fill="currentColor"
-        />
-    </svg>
+  <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+    <path
+      d="M0.21967 9.40717C-0.0732232 9.70006 -0.0732232 10.1749 0.21967 10.4678C0.512563 10.7607 0.987437 10.7607 1.28033 10.4678L0.21967 9.40717ZM10.6875 0.75C10.6875 0.335786 10.3517 0 9.9375 0L3.1875 0C2.77329 0 2.4375 0.335786 2.4375 0.75C2.4375 1.16421 2.77329 1.5 3.1875 1.5H9.1875V7.5C9.1875 7.91421 9.52329 8.25 9.9375 8.25C10.3517 8.25 10.6875 7.91421 10.6875 7.5V0.75ZM0.75 9.9375L1.28033 10.4678L10.4678 1.28033L9.9375 0.75L9.40717 0.21967L0.21967 9.40717L0.75 9.9375Z"
+      fill="currentColor"
+    />
+  </svg>
 );
 
 const ARROW_CIRCLE = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" viewBox="0 0 16 15" fill="none">
-        <path
-            d="M0.0001297 8.99993L0 3.00407e-05L2 0L2.0001 6.99993L12.1719 7.00003L8.22224 3.05027L9.63644 1.63606L16.0003 8.00003L9.63644 14.364L8.22224 12.9497L12.1719 9.00003L0.0001297 8.99993Z"
-            fill="currentColor"
-        />
-    </svg>
+  <svg width="16" height="15" viewBox="0 0 16 15" fill="none">
+    <path
+      d="M0 9L0 0H2V7H12.17L8.22 3.05L9.63 1.63L16 8L9.63 14.36L8.22 12.95L12.17 9H0Z"
+      fill="currentColor"
+    />
+  </svg>
 );
 
 const PLUS_ICON = (
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
-        <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+    <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.5" />
+  </svg>
 );
 
 const PLAY_ICON = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="35" height="44" viewBox="0 0 35 44" fill="none">
-        <path
-            d="M6.40193e-06 5.72002V38.28C6.40193e-06 40.7629 2.76819 42.2714 4.90001 40.92L30.8 24.64C31.2534 24.3566 31.6269 23.9644 31.8858 23.5001C32.1446 23.0358 32.2803 22.5144 32.2803 21.9843C32.2803 21.4543 32.1446 20.9328 31.8858 20.4685C31.6269 20.0042 31.2534 19.612 30.8 19.3286L4.90001 3.08002C4.42009 2.77341 3.86529 2.60044 3.29413 2.57934C2.72298 2.55824 2.15665 2.6898 1.65488 2.96014C1.15312 3.23048 0.734523 3.62957 0.443259 4.11532C0.151995 4.60107 -0.00114111 5.15546 6.40193e-06 5.72002Z"
-            fill="#FEFEFE"
-        />
-    </svg>
+  <svg width="35" height="44" viewBox="0 0 35 44" fill="none">
+    <path
+      d="M0 5.72V38.28C0 40.76 2.76 42.27 4.9 40.92L30.8 24.64C31.25 24.35 31.88 23.5 31.88 21.98C31.88 20.46 31.25 19.6 30.8 19.32L4.9 3.08C2.76 1.73 0 3.23 0 5.72Z"
+      fill="#FEFEFE"
+    />
+  </svg>
 );
 
-const DIAMOND_ICON = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="83" height="83" viewBox="0 0 83 83" fill="none">
-        <path
-            fillRule="evenodd"
-            clipRule="evenodd"
-            d="M41.5 0H0L41.5 41.5H0L41.5 83H83L41.5 41.5H83L41.5 0Z"
-            fill="currentColor"
-        />
-    </svg>
+const HOURGLASS_ICON = (
+  <svg
+    width="35"
+    height="35"
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M18 2H6C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4H7V7.11422C7 8.13452 7.38793 9.11663 8.08743 9.85827L10.5923 12.5152L8.08743 15.1417C7.38793 15.8834 7 16.8655 7 17.8858V21H6C5.44772 21 5 21.4477 5 22C5 22.5523 5.44772 23 6 23H18C18.5523 23 19 22.5523 19 22C19 21.4477 18.5523 21 18 21H17V17.8858C17 16.8655 16.6121 15.8834 15.9126 15.1417L13.4077 12.5152L15.9126 9.85827C16.6121 9.11663 17 8.13452 17 7.11422V4H18C18.5523 4 19 3.55228 19 3C19 2.44772 18.5523 2 18 2ZM15 7.11422C15 7.59254 14.818 8.05391 14.4901 8.40191L12 11.0428L9.50987 8.40191C9.18201 8.05391 9 7.59254 9 7.11422V4H15V7.11422ZM12 13.9876L14.4901 16.6285C14.818 16.9765 15 17.4379 15 17.9162V21H9V17.9162C9 17.4379 9.18201 16.9765 9.50987 16.6285L12 13.9876Z"
+      fill="currentColor"
+    />
+  </svg>
 );
 
-const FEATURED_TAGS = [
-    "AI Application",
-    "Data Pipelines",
-    "Enterprise Systems",
-    "Experimental",
-];
+const FEATURED_TAGS = ["Claude Skills", "AI Systems", "Guides", "Workflows"];
 
 const PORTFOLIO_CARDS = [
-    {
-        classList: "col-lg-6",
-        link: "#",
-        img: "/assets/imgs/pages/img-87.webp",
-        title: "Smart Automation",
-        metricPrefix: "+",
-        metricValue: "30",
-        metricLabel: "Operational Speed",
-        tags: ["AI Models", "Deployment", "Scalability", "Engineering"],
-    },
-    {
-        classList: "col-lg-6",
-        link: "#",
-        img: "/assets/imgs/pages/img-88.webp",
-        title: "Data Intelligence",
-        metricPrefix: "-",
-        metricValue: "20",
-        metricLabel: "Planning Risk",
-        tags: ["Decision Systems", "Analytics", "Systems", "Engineering"],
-    },
-];
-
-const BRANDS = [
-    "/assets/imgs/template/logo/logo-brand-09.webp",
-    "/assets/imgs/template/logo/logo-brand-01.webp",
-    "/assets/imgs/template/logo/logo-brand-02.webp",
-    "/assets/imgs/template/logo/logo-brand-03.webp",
-    "/assets/imgs/template/logo/logo-brand-04.webp",
-    "/assets/imgs/template/logo/logo-brand-10.webp",
-    "/assets/imgs/template/logo/logo-brand-06.webp",
+  {
+    classList: "col-lg-6",
+    link: "/resources-detail-pages",
+    img: "/assets/imgs/pages/img-30.webp",
+    title: "Build Your First Claude Skill",
+    metricPrefix: "",
+    metricValue: "PDF",
+    metricLabel: "Free Guide",
+    tags: ["Claude Skills", "Guide", "Free", "New"],
+  },
+  {
+    classList: "col-lg-6",
+    link: "#",
+    img: "/assets/imgs/pages/img-88.webp",
+    title: "Claude Code for Free: NVIDIA NIM",
+    metricPrefix: "",
+    metricValue: "PDF",
+    metricLabel: "Free Guide",
+    tags: ["NVIDIA NIM", "Setup", "Guide", "Free"],
+  },
+  {
+    classList: "col-lg-6",
+    link: "#",
+    img: "/assets/imgs/pages/img-76.webp",
+    title: "CLAUDE.md: Better AI Code Quality",
+    metricPrefix: "",
+    metricValue: "PDF",
+    metricLabel: "Free Guide",
+    tags: ["Claude Code", "Workflow", "Quality", "Guide"],
+  },
+  {
+    classList: "col-lg-6",
+    link: "#",
+    img: "/assets/imgs/pages/img-45.webp",
+    title: "Claude Design: Build Visuals With AI",
+    metricPrefix: "",
+    metricValue: "PDF",
+    metricLabel: "Free Guide",
+    tags: ["Design", "AI", "Prototyping", "Guide"],
+  },
+  {
+    classList: "col-lg-6",
+    link: "#",
+    img: "/assets/imgs/pages/img-57.webp",
+    title: "Claude Styles: Set Your Voice Once",
+    metricPrefix: "",
+    metricValue: "PDF",
+    metricLabel: "Free Guide",
+    tags: ["Styles", "Writing", "AI", "Guide"],
+  },
+  {
+    classList: "col-lg-6",
+    link: "#",
+    img: "/assets/imgs/pages/img-39.webp",
+    title: "SEO SOPs & Digital Frameworks",
+    metricPrefix: "",
+    metricValue: "SOP",
+    metricLabel: "Premium",
+    tags: ["SEO", "Frameworks", "Ecommerce", "Systems"],
+  },
 ];
 
 export default function Section4() {
-    return (
-        <div className="container-2200 bg-neutral-50 pt-30">
-            <section className="sec-4-home-4 pt-100 pb-100 rounded-5 mx-lg-3 mx-2 fix p-relative bg-neutral-0 border-100">
-                <div className="container">
-                    <div className="row align-items-end g-4">
-                        <div className="col-xxl-6 col-lg-6">
-                            <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
-                                <span className="text-uppercase">
-                                    <span className="text-1">CASE STUDIES</span>
-                                    <span className="text-2">CASE STUDIES</span>
-                                </span>
-                                <i>
-                                    {ARROW_SVG}
-                                    {ARROW_SVG}
-                                </i>
-                            </span>
-                            <h3 className="reveal-text mb-0">
-                                <RevealText>Real-world AI solutions with measurable impact</RevealText>
-                            </h3>
-                        </div>
-                        <div className="col-lg-3 ms-auto d-flex justify-content-lg-end">
-                            <div
-                                className="at-btn-group at-btn-group-transparent at_fade_anim"
-                                data-delay=".5"
-                                data-fade-from="bottom"
-                                data-ease="bounce"
-                            >
-                                <Link className="at-btn-circle" href="/portfolio-4">
-                                    {ARROW_CIRCLE}
-                                </Link>
-                                <Link className="at-btn z-index-1" href="/portfolio-4">
-                                    View All Projects
-                                </Link>
-                                <Link className="at-btn-circle" href="/portfolio-4">
-                                    {ARROW_CIRCLE}
-                                </Link>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+  return (
+    <div className="container-2200 pt-30">
+      <section className="sec-4-home-4 pt-100 pb-100 rounded-5 mx-lg-3 mx-2 fix p-relative bg-neutral-0 border-100">
+        <div className="container">
+          <div className="row align-items-end g-4">
+            <div className="col-xxl-6 col-lg-6">
+              <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
+                <span>
+                  <span className="text-1">RESOURCES</span>
+                  <span className="text-2">RESOURCES</span>
+                </span>
+                <i>
+                  {ARROW_SVG}
+                  {ARROW_SVG}
+                </i>
+              </span>
+              <h2 className="reveal-text mb-0">
+                <RevealText>TECHNICAL ASSETS</RevealText>
+              </h2>
+            </div>
 
-                <div className="container pt-70">
-                    <div className="row g-4">
-                        <div className="col-12">
-                            <div className="card_case__studies-list">
-                                <div className="card_case__studies-card">
-                                    <div className="card_case__studies-left">
-                                        <span className="card_case__studies-featured-tag">Featured case</span>
-                                        <h4 className="card_case__studies-title">
-                                            <Link href="#">
-                                                AI-Driven Demand <br /> Forecasting System
-                                            </Link>
-                                        </h4>
-                                        <p className="card_case__studies-desc">
-                                            We built an intelligent forecasting platform that helps enterprises
-                                            predict demand, optimize inventory, and reduce operational risk using
-                                            real-time data and machine learning models.
-                                        </p>
-                                        <div className="card_case__studies-metrics">
-                                            <div className="card_case__studies-metric">
-                                                <h4 className="card_case__studies-metric-value mb-0">
-                                                    <OdometerCounter count={72} prefix="+" suffix="%" />
-                                                </h4>
-                                                <span className="card_case__studies-metric-label">
-                                                    Planning Efficiency
-                                                </span>
-                                            </div>
-                                            <div className="card_case__studies-metric-divider" />
-                                            <div className="card_case__studies-metric">
-                                                <h4 className="card_case__studies-metric-value mb-0">
-                                                    <OdometerCounter count={18} prefix="-" suffix="%" />
-                                                </h4>
-                                                <span className="card_case__studies-metric-label">
-                                                    Inventory Cost
-                                                </span>
-                                            </div>
-                                        </div>
-                                        <div className="d-flex align-items-end justify-content-between mt-auto pt-50">
-                                            <div className="card_case__studies-tags">
-                                                {FEATURED_TAGS.map((tag) => (
-                                                    <Link key={tag} href="#" className="card_case__studies-tag">
-                                                        {tag}
-                                                    </Link>
-                                                ))}
-                                            </div>
-                                            <Link href="#" className="card_case__studies-link text-white">
-                                                <span className="text-white text-nowrap">View case</span>
-                                                {PLUS_ICON}
-                                            </Link>
-                                        </div>
-                                    </div>
-                                    <div className="card_case__studies-right">
-                                        <div className="card_case__studies-thumb anim-zoomin">
-                                            <Link href="#">
-                                                <Image
-                                                    src="/assets/imgs/pages/img-86.webp"
-                                                    alt="AI-Driven Demand Forecasting System"
-                                                    width={800}
-                                                    height={500}
-                                                    className="w-100 h-100"
+            <div className="ms-auto col-auto">
+              <div className="at-btn-group at_fade_anim" data-delay=".4">
+                <Link className="at-btn-circle" href="/contact-1">
+                  {ARROW_SVG}
+                </Link>
 
-                                                />
-                                            </Link>
-                                            <div className="card_case__studies-play p-relative postbox-play-btn">
-                                                <a
-                                                    className="popup-video size-100"
-                                                    href="https://www.youtube.com/watch?v=VCPGMjCW0is"
-                                                    target="_blank"
-                                                >
-                                                    <span className="text-white">{PLAY_ICON}</span>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                <Link className="at-btn z-index-1" href="/contact-1">
+                  View All Resources
+                </Link>
 
-                        {PORTFOLIO_CARDS.map((card) => (
-                            <PortfolioCard3
-                                key={card.title}
-                                classList={card.classList}
-                                link={card.link}
-                                img={card.img}
-                                title={card.title}
-                                metricPrefix={card.metricPrefix}
-                                metricValue={card.metricValue}
-                                metricLabel={card.metricLabel}
-                                tags={card.tags}
-                            />
-                        ))}
-                    </div>
-                </div>
-
-                <div className="container pt-120">
-                    <div className="row g-5">
-                        <div className="col-lg-6 col-12">
-                            <div className="award-description d-flex gap-5 pe-lg-5">
-                                <div className="icon">{DIAMOND_ICON}</div>
-                                <div className="content">
-                                    <h5 className="revert-text mb-0 reveal-text">
-                                        <RevealText>
-                                            Orisa is a digital agency creating impactful digital experiences. We
-                                            think like strategists and execute with clarity, creativity, and
-                                            performance.
-                                        </RevealText>
-                                    </h5>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="col-lg-6">
-                            <span className="neutral-500 fw-600 text-uppercase">trusted by</span>
-                            <div className="d-flex align-items-center flex-wrap gap-lg-5 gap-4 mb-40 pt-30">
-                                {BRANDS.slice(0, 3).map((src, i) => (
-                                    <div key={i} className="brand">
-                                        <Image
-                                            src={src}
-                                            alt={`Brand ${i + 1}`}
-                                            width={130}
-                                            height={30}
-                                            className="dark-mode-invert"
-                                        />
-                                    </div>
-                                ))}
-                            </div>
-                            <div className="d-flex align-items-center flex-wrap gap-lg-5 gap-4">
-                                {BRANDS.slice(3, 7).map((src, i) => (
-                                    <div key={i} className="brand">
-                                        <Image
-                                            src={src}
-                                            alt={`Brand ${i + 4}`}
-                                            width={130}
-                                            height={30}
-                                            className="dark-mode-invert"
-                                        />
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+                <Link className="at-btn-circle" href="/contact-1">
+                  {ARROW_SVG}
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
-    );
+
+        <div className="container pt-70">
+          <div className="row g-4">
+            
+
+            {PORTFOLIO_CARDS.map((card) => (
+              <PortfolioCard3 key={card.title} {...card} />
+            ))}
+          </div>
+        </div>
+
+        {/* Centered Upcoming Guides Section */}
+        <div className="container pt-120 pb-40">
+          <div className="row justify-content-center">
+            <div className="col-lg-8 text-center d-flex flex-column align-items-center">
+              {/* Science Icon Box */}
+              <div
+                className="d-flex justify-content-center align-items-center mb-4 border rounded-3"
+                style={{
+                  width: "70px",
+                  height: "70px",
+                  color: "#ffffff",
+                  backgroundColor: "#1A1A1A",
+                }}
+              >
+                {HOURGLASS_ICON}
+              </div>
+
+              {/* Title */}
+              <h3 className="reveal-text mb-3">
+                <RevealText>MORE GUIDES COMING SOON</RevealText>
+              </h3>
+
+              {/* Description Text */}
+              <p
+                className="neutral-500 mb-5"
+                style={{
+                  maxWidth: "650px",
+                  fontSize: "1.1rem",
+                  lineHeight: "1.6",
+                }}
+              >
+                New guides covering Claude Projects and SEO Quick Tips are
+                currently in production. Subscribe below to get notified when
+                they go live.
+              </p>
+
+              {/* Non-clickable Tags / Design Containers */}
+              {/* <div className="d-flex flex-wrap gap-3 justify-content-center">
+                <div className="border rounded-pill px-4 py-2">
+                  <span
+                    className="neutral-500 text-uppercase fw-600"
+                    style={{ fontSize: "13px", letterSpacing: "0.5px" }}
+                  >
+                    Claude Projects
+                  </span>
+                </div>
+                <div className="border rounded-pill px-4 py-2">
+                  <span
+                    className="neutral-500 text-uppercase fw-600"
+                    style={{ fontSize: "13px", letterSpacing: "0.5px" }}
+                  >
+                    SEO Quick Tips
+                  </span>
+                </div>
+              </div> */}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }

@@ -2945,6 +2945,7 @@ input[type=color] {
 /*----------------------------------------*/
 .at-main-menu {
   padding: 5px 8px;
+  white-space: nowrap;
 }
 .at-main-menu.menu-light {
   border: 1px solid rgba(255, 255, 255, 0.3);
@@ -6961,8 +6962,13 @@ input[type=color] {
   font-weight: 400;
   font-size: 15px;
   line-height: 167%;
-  color: var(--at-neutral-700);
+  color: var(--at-body-text);
 }
+
+.dark .at-faq-body p {
+  color: #e5e7eb;
+}
+
 @media only screen and (min-width: 1400px) and (max-width: 1599px), only screen and (min-width: 1200px) and (max-width: 1399px), only screen and (min-width: 992px) and (max-width: 1199px), only screen and (min-width: 768px) and (max-width: 991px), only screen and (min-width: 576px) and (max-width: 767px), (max-width: 574.98px) {
   .at-faq-body p br {
     display: none;
@@ -9202,6 +9208,18 @@ input[type=color] {
 }
 .at-btn-group-transparent-2:hover > *:nth-child(1) {
   background: #fff5f3;
+}
+
+[data-bs-theme="dark"] .at-btn-group .at-btn-circle {
+  background-color: #ffffff;
+  color: #1D1D1D;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-bs-theme="dark"] .at-btn-group .at-btn {
+  background: #ffffff;
+  color: #1D1D1D;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /*----------------------------------------*/

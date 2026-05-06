@@ -42,19 +42,16 @@ export default function Section8() {
               what's possible.
             </p>
 
-            <div
-              className="at-btn-group at-btn-group-transparent at_fade_anim flex align-items-center"
-              data-delay=".4"
-            >
-              <Link className={circleClasses} href="/portfolio-1">
+            <div className="at-btn-group at_fade_anim" data-delay=".4">
+              <Link className="at-btn-circle" href="/contact-1">
                 {ARROW_SVG}
               </Link>
 
-              <Link className={btnClasses} href="/portfolio-1">
+              <Link className="at-btn z-index-1" href="/contact-1">
                 Start the Conversation
               </Link>
 
-              <Link className={circleClasses} href="/portfolio-1">
+              <Link className="at-btn-circle" href="/contact-1">
                 {ARROW_SVG}
               </Link>
             </div>
