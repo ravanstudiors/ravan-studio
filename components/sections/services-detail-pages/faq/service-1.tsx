@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import RevealText from "@/components/effects/RevealText";
@@ -51,11 +50,6 @@ const FAQ_ITEMS = [
 ];
 
 export default function Section11({ classList = "" }: { classList?: string }) {
-    const [activeFaq, setActiveFaq] = useState("collapseOne");
-
-    const toggleFaq = (id: string) => {
-        setActiveFaq((current) => (current === id ? "" : id));
-    };
     return (
         <div className={`alt-faq-area pt-145 pb-80 ${classList || ""}`}>
             <div className="container">
@@ -108,7 +102,7 @@ export default function Section11({ classList = "" }: { classList?: string }) {
                                     Frequently Asked Questions
                                 </RevealText>
                             </h3>
-                            <div className="accordion pt-80" id="accordionExample">
+                            <div className="accordion pt-80" id="faqAccordion">
                                 {FAQ_ITEMS.map((item) => (
                                     <div key={item.id} className="at-faq-item scroll-move-up rounded-4">
                                         <div className="at-faq-header d-flex gap-2">
@@ -116,18 +110,19 @@ export default function Section11({ classList = "" }: { classList?: string }) {
                                                 <span className="at-faq-number">{item.num}</span>
                                             </div>
                                             <button
-                                                className={`at-faq-button${activeFaq === item.id ? "" : " collapsed"}`}
+                                                className="at-faq-button collapsed"
                                                 type="button"
-                                                aria-expanded={activeFaq === item.id}
-                                                aria-controls={item.id}
-                                                onClick={() => toggleFaq(item.id)}
+                                                data-bs-toggle="collapse"
+                                                data-bs-target={`#${item.id}`}
+                                                aria-expanded="false"
                                             >
                                                 {item.question}
                                             </button>
                                         </div>
                                         <div
                                             id={item.id}
-                                            className={`at-faq-collapse collapse${activeFaq === item.id ? " show" : ""}`}
+                                            className="at-faq-collapse collapse"
+                                            data-bs-parent="#faqAccordion"
                                         >
                                             <div className="at-faq-body">
                                                 <p>{item.answer}</p>

@@ -64,17 +64,18 @@ export default function Section13() {
                 </RevealText>
               </h2>
             </div>
-            <div className="col-xxl-2 col-lg-3 ms-auto text-xxl-end text-lg-end">
-              <div className="at-service-btn pt-30">
-                <Link className="at-btn" href="/archive">
-                  <span>
-                    <span className="text-1">Read All Insights </span>
-                    <span className="text-2">Read All Insights </span>
-                  </span>
-                  <i>
-                    {ARROW_SVG}
-                    {ARROW_SVG}
-                  </i>
+            <div className="ms-auto col-auto">
+              <div className="at-btn-group at_fade_anim" data-delay=".4">
+                <Link className="at-btn-circle" href="/archive-1">
+                  {ARROW_SVG}
+                </Link>
+
+                <Link className="at-btn z-index-1" href="/archive-1">
+                  Read All Insights
+                </Link>
+
+                <Link className="at-btn-circle" href="/archive-1">
+                  {ARROW_SVG}
                 </Link>
               </div>
             </div>

@@ -35,10 +35,10 @@ const CARDS_IMGS = [
 const TAGS = ["LLMs", "Data pipelines", "Data pipelines", "Automation tools", "Cloud & APIs"];
 
 const FOOTER_NAV = [
-    { label: "Web Application", href: "/services-1" },
-    { label: "E-Commerce", href: "/services-1" },
-    { label: "Graphic Design", href: "/services-1" },
-    { label: "SEO & Optimization", href: "/services-1" },
+  { label: "Web Application", href: "/services-detail-pages/service-1" },
+  { label: "E-Commerce", href: "/services-detail-pages/service-3" },
+  { label: "Graphic Design", href: "/services-detail-pages/service-6" },
+  { label: "SEO & Optimization", href: "/services-detail-pages/service-7" },
 ];
 
 function AtBtn({

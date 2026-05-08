@@ -83,16 +83,28 @@ export default function Section_HowWeWork() {
               <div className="hww-avatars d-flex">
                 {/* Fallback to divs if images aren't available, but using next/image as requested */}
                 <div className="avatar-img">
-                  <img src="/assets/imgs/template/avatar/avatar-1.webp" alt="Avatar" />
+                  <img
+                    src="/assets/imgs/template/avatar/avatar-1.webp"
+                    alt="Avatar"
+                  />
                 </div>
                 <div className="avatar-img">
-                  <img src="/assets/imgs/template/avatar/avatar-2.webp" alt="Avatar" />
+                  <img
+                    src="/assets/imgs/template/avatar/avatar-2.webp"
+                    alt="Avatar"
+                  />
                 </div>
                 <div className="avatar-img">
-                  <img src="/assets/imgs/template/avatar/avatar-3.webp" alt="Avatar" />
+                  <img
+                    src="/assets/imgs/template/avatar/avatar-3.webp"
+                    alt="Avatar"
+                  />
                 </div>
                 <div className="avatar-img">
-                  <img src="/assets/imgs/template/avatar/avatar-4.webp" alt="Avatar" />
+                  <img
+                    src="/assets/imgs/template/avatar/avatar-4.webp"
+                    alt="Avatar"
+                  />
                 </div>
               </div>
               <span className="hww-footer-text">
@@ -106,13 +118,13 @@ export default function Section_HowWeWork() {
               data-fade-from="bottom"
               data-ease="bounce"
             >
-              <Link className="at-btn-circle" href="/contact">
+              <Link className="at-btn-circle" href="/services-1">
                 {ARROW_SVG}
               </Link>
-              <Link className="at-btn z-index-1" href="/contact">
+              <Link className="at-btn z-index-1" href="/services-1">
                 Check Our Services
               </Link>
-              <Link className="at-btn-circle" href="/contact">
+              <Link className="at-btn-circle" href="/services-1">
                 {ARROW_SVG}
               </Link>
             </div>

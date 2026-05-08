@@ -78,7 +78,7 @@ export default function Footer2() {
                       </li>
                     </ul>
                   </div>
-                  <div className="alt-footer-link-item col-6">
+                  {/* <div className="alt-footer-link-item col-6">
                     <ul>
                       <li className="mb-15">
                         <Link href="/product-archive">Shop</Link>
@@ -93,7 +93,7 @@ export default function Footer2() {
                         <Link href="/product-checkout">Checkout</Link>
                       </li>
                     </ul>
-                  </div>
+                  </div> */}
                 </div>
               </div>
               <div className="col-lg-3 col-md-6 flex-column justify-content-lg-end d-none d-md-flex">

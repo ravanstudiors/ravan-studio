@@ -101,7 +101,7 @@ export default function Section5() {
                     <div className="flex-shrink-0 text-dark d-flex align-items-center">
                       {PLUS_ICON}
                     </div>
-                    <p className="mb-0 fz-font-md neutral-700">{text}</p>
+                    <p className="mb-0 fz-font-md at-text-body">{text}</p>
                   </div>
                 ))}
               </div>

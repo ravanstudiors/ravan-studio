@@ -25,9 +25,7 @@ export default function TeamCard1({ linkPost, img, name, position, linkedin = ""
                         <Image src={img} alt={name} className="img-cover" width={450} height={550} />
                     </div>
                 </div>
-                <Link href={linkPost} className="team-card-icon">
-                    {ARROW_ICON_SVG}
-                </Link>
+                
                 <div className="team-card-content">
                     <Link href={linkPost} className="team-card-name">
                         <h6 className="fz-font-2xl">{name}</h6>

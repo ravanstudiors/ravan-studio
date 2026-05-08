@@ -15,9 +15,9 @@ export default function Header4() {
           <div className="container-2200">
             <div className="at-header-area at-header-spacing bg-neutral-0 rounded-4 mx-lg-3 mx-2 mt-3 border-100">
               <div className="container">
-                <div className="row align-items-center">
+                <div className="d-flex align-items-center justify-content-between w-100">
                   <div className="col-xxl-3 col-lg-1 col-6">
-                    <div className="at-header-logo">
+                    <div className="at-header-logo flex-shrink-0">
                       <Link href="/">
                         <Image
                           width={30}
@@ -29,15 +29,15 @@ export default function Header4() {
                       </Link>
                     </div>
                   </div>
-                  <div className="col-xxl-6 col-lg-7 mx-auto d-none d-xl-flex justify-content-center">
-                    <div className="at-main-menu d-inline-flex justify-content-center">
-                      <nav className="at-mobile-menu-active">
+                  <div className="d-none d-xl-flex flex-1 justify-content-center">
+                    <div className="at-main-menu d-inline-flex">
+                      <nav className="at-mobile-menu-active whitespace-nowrap">
                         <MainMenu />
                       </nav>
                     </div>
                   </div>
                   <div className="col-xxl-3 col-lg-4 col-6">
-                    <div className="at-header-right gap-3 d-flex justify-content-end align-items-center">
+                    <div className="at-header-right d-flex flex-shrink-0 justify-content-end align-items-center gap-3">
                       <button
                         type="button"
                         className="at-header-search-btn at-search-click"
@@ -83,19 +83,6 @@ export default function Header4() {
                           />
                         </svg>
                       </button>
-                      <Link
-                        className="at-btn d-none d-md-block"
-                        href="/pricing"
-                      >
-                        <span>
-                          <span className="text-1 text-capitalize">
-                            Get started
-                          </span>
-                          <span className="text-2 text-capitalize">
-                            Get started
-                          </span>
-                        </span>
-                      </Link>
                     </div>
                   </div>
                 </div>

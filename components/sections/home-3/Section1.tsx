@@ -111,10 +111,10 @@ export default function Section1() {
                     />
                   </svg>
                 </Link>
-                <Link href="/portfolio-1" className="at-btn z-index-1">
+                <Link href="/contact-1" className="at-btn z-index-1">
                   Talk to Our Team
                 </Link>
-                <Link href="/portfolio-1" className="at-btn-circle">
+                <Link href="/contact-1" className="at-btn-circle">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="16"
@@ -130,7 +130,7 @@ export default function Section1() {
                 </Link>
               </div>
               <Link
-                href="/pricing"
+                href="/portfolio-1"
                 className="at-btn common-black border-bottom-900 text-uppercase bg-transparent rounded-0 p-0 pb-2"
               >
                 <span className="text-uppercase">

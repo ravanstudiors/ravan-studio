@@ -138,13 +138,13 @@ export default function Section9() {
                   data-fade-from="bottom"
                   data-ease="bounce"
                 >
-                  <Link className="at-btn-circle" href="/portfolio-1">
+                  <Link className="at-btn-circle" href="/about-1">
                     {ARROW_CIRCLE}
                   </Link>
-                  <Link className="at-btn z-index-1" href="/portfolio-1">
+                  <Link className="at-btn z-index-1" href="/about-1">
                     Meet the Team
                   </Link>
-                  <Link className="at-btn-circle" href="/portfolio-1">
+                  <Link className="at-btn-circle" href="/about-1">
                     {ARROW_CIRCLE}
                   </Link>
                 </div>
