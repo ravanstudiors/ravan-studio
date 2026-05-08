@@ -1,5 +1,8 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
+import {useEffect, useRef} from "react";
+
 
 // Home 4 Section 1 - Hero (AI & Technology Agency)
 
@@ -58,7 +61,10 @@ function AtBtn({
     );
 }
 
+
 function AtBtnBorder({ href, label }: { href: string; label: string }) {
+
+
     return (
         <Link
             href={href}
@@ -86,6 +92,14 @@ const SOCIAL_LINKS = [
 ];
 
 export default function Section1() {
+    // adding ref and useeffect to control the video speed
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = 0.5;
+    }
+  }, []);
     return (
       <div className="bg-neutral-50">
         <div className="container-2200 sec-1-home-4-wrap p-relative z-0 pt-85">
@@ -95,6 +109,7 @@ export default function Section1() {
             // data-background="/assets/imgs/pages/live3.mp4"
           >
             <video
+            ref={videoRef}
               autoPlay
               loop
               muted
@@ -105,6 +120,7 @@ export default function Section1() {
               <source src="/assets/imgs/pages/homepage/live4.mp4" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
+            <div className="video-overlay"></div>
 
             <div className="container p-relative z-index-1">
               <div className="row align-items-start">
