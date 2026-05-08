@@ -1,4 +1,35 @@
 import Layout from "@/components/layout/Layout";
+import type { Metadata } from "next";
+import Script from "next/script";
+
+// Metadata for homepage SEO
+export const metadata: Metadata = {
+  title: "Ravan Studio | Web Development, Design & SEO Agency",
+  description: "Ravan Studio builds web applications, e-commerce stores, WordPress sites, and brand identities — and grows them through SEO. One studio. Everything flows.",
+  alternates: {
+    canonical: "https://ravan.studio",
+  },
+  openGraph: {
+    title: "Ravan Studio — Web Development, Design & SEO That Flows",
+    description: "From full-stack web apps to WooCommerce stores, brand identities, and SEO that compounds — Ravan Studio is the studio that builds and grows your digital presence.",
+    url: "https://ravan.studio",
+    images: [
+      {
+        url: "https://ravan.studio/images/og-homepage.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Ravan Studio — Web Development, Design and SEO Agency",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ravan Studio — Web Development, Design & SEO That Flows",
+    description: "From full-stack web apps to WooCommerce stores, brand identities, and SEO that compounds — Ravan Studio is the studio that builds and grows your digital presence.",
+    images: ["https://ravan.studio/images/og-homepage.jpg"],
+  },
+};
 
 // Sections 1, 2, 3, and 5 from Home-2
 import Section1_H2 from "@/components/sections/home-2/Section1";
@@ -59,6 +90,252 @@ export default function Home() {
         {/* Pre footer: CTA */}
         <Section8_H3/>
       </Layout>
+
+      {/* Schema Block 1 — Organization */}
+      <Script
+        id="organization-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "@id": "https://ravan.studio/#organization",
+            name: "Ravan Studio",
+            url: "https://ravan.studio",
+            logo: {
+              "@type": "ImageObject",
+              url: "https://ravan.studio/images/logo.png",
+              width: 512,
+              height: 512,
+            },
+            description:
+              "Ravan Studio is a web development, graphic design, and SEO agency offering full-stack web apps, backend systems, e-commerce, WordPress, design, and search optimization.",
+            slogan: "We Build. We Flow. We Grow.",
+            foundingDate: "2024",
+            knowsAbout: [
+              "Full-Stack Web Development",
+              "Custom Web Applications",
+              "Company Websites",
+              "Portfolio Websites",
+              "Admin Dashboards",
+              "Authentication Systems",
+              "CRUD Systems",
+              "Backend Development",
+              "API Development",
+              "E-Commerce Development",
+              "WooCommerce Development",
+              "Website Automation",
+              "Email Integrations",
+              "AI Chatbot Integration",
+              "WordPress Development",
+              "Custom WordPress Plugin Development",
+              "UI/UX Design",
+              "Logo Design",
+              "Brand Identity",
+              "Web Graphics",
+              "Social Media Graphics",
+              "Marketing Design",
+              "Search Engine Optimization",
+            ],
+            member: [
+              { "@id": "https://ravan.studio/team/zabih-bakhtiari/#person" },
+              { "@id": "https://ravan.studio/team/setara-bakhtiari/#person" },
+              { "@id": "https://ravan.studio/team/freshta-nazari/#person" },
+              { "@id": "https://ravan.studio/team/tamana-samim/#person" },
+            ],
+            contactPoint: {
+              "@type": "ContactPoint",
+              email: "hello@ravan.studio",
+              contactType: "customer service",
+              availableLanguage: ["English", "Persian"],
+            },
+            sameAs: ["[ ADD LINKEDIN URL ]", "[ ADD INSTAGRAM URL ]"],
+          }),
+        }}
+      />
+
+      {/* Schema Block 2 — WebSite */}
+      <Script
+        id="website-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": "https://ravan.studio/#website",
+            url: "https://ravan.studio",
+            name: "Ravan Studio",
+            description: "Web Development, Graphic Design & SEO Agency",
+            publisher: { "@id": "https://ravan.studio/#organization" },
+            potentialAction: {
+              "@type": "SearchAction",
+              target: {
+                "@type": "EntryPoint",
+                urlTemplate: "https://ravan.studio/search?q={search_term_string}",
+              },
+              "query-input": "required name=search_term_string",
+            },
+            inLanguage: "en-US",
+          }),
+        }}
+      />
+
+      {/* Schema Block 3 — WebPage */}
+      <Script
+        id="webpage-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": "https://ravan.studio/#webpage",
+            url: "https://ravan.studio",
+            name: "Ravan Studio | Web Development, Design & SEO Agency",
+            description:
+              "Ravan Studio builds web applications, e-commerce stores, WordPress sites, and brand identities — and grows them through SEO. One studio. Everything flows.",
+            isPartOf: { "@id": "https://ravan.studio/#website" },
+            about: { "@id": "https://ravan.studio/#organization" },
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: "https://ravan.studio/images/og.jpg",
+              width: 1200,
+              height: 630,
+            },
+            breadcrumb: {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Home",
+                  item: "https://ravan.studio",
+                },
+              ],
+            },
+            speakable: {
+              "@type": "SpeakableSpecification",
+              cssSelector: ["h1", "h2", ".hero-sub"],
+            },
+            inLanguage: "en-US",
+            datePublished: "2025-01-01",
+            dateModified: "2025-01-01",
+          }),
+        }}
+      />
+
+      {/* Schema Block 4 — ItemList (All 7 Services) */}
+      <Script
+        id="services-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "Ravan Studio Services",
+            description:
+              "Full-spectrum digital services: web development, backend systems, e-commerce, WordPress, graphic design, and SEO.",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                item: {
+                  "@type": "Service",
+                  "@id": "https://ravan.studio/services/web-application-development",
+                  name: "Web Application Development",
+                  serviceType: "Web Development",
+                  description:
+                    "Full-stack web development, company websites, portfolio websites, and custom web applications.",
+                  provider: { "@id": "https://ravan.studio/#organization" },
+                  areaServed: "Worldwide",
+                },
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                item: {
+                  "@type": "Service",
+                  "@id": "https://ravan.studio/services/backend-system-development",
+                  name: "Backend & System Development",
+                  serviceType: "Software Development",
+                  description:
+                    "Admin dashboards, authentication systems, CRUD systems, and backend API development.",
+                  provider: { "@id": "https://ravan.studio/#organization" },
+                  areaServed: "Worldwide",
+                },
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                item: {
+                  "@type": "Service",
+                  "@id": "https://ravan.studio/services/ecommerce-solutions",
+                  name: "E-Commerce Solutions",
+                  serviceType: "E-Commerce Development",
+                  description: "E-commerce websites and WooCommerce development.",
+                  provider: { "@id": "https://ravan.studio/#organization" },
+                  areaServed: "Worldwide",
+                },
+              },
+              {
+                "@type": "ListItem",
+                position: 4,
+                item: {
+                  "@type": "Service",
+                  "@id": "https://ravan.studio/services/website-enhancements-integrations",
+                  name: "Website Enhancements & Integrations",
+                  serviceType: "Web Integration",
+                  description:
+                    "Website automation, email integrations, and AI chatbot integration.",
+                  provider: { "@id": "https://ravan.studio/#organization" },
+                  areaServed: "Worldwide",
+                },
+              },
+              {
+                "@type": "ListItem",
+                position: 5,
+                item: {
+                  "@type": "Service",
+                  "@id": "https://ravan.studio/services/wordpress-solutions",
+                  name: "WordPress Solutions",
+                  serviceType: "WordPress Development",
+                  description:
+                    "WordPress website development and custom WordPress plugin development.",
+                  provider: { "@id": "https://ravan.studio/#organization" },
+                  areaServed: "Worldwide",
+                },
+              },
+              {
+                "@type": "ListItem",
+                position: 6,
+                item: {
+                  "@type": "Service",
+                  "@id": "https://ravan.studio/services/graphic-design",
+                  name: "Graphic Design",
+                  serviceType: "Graphic Design",
+                  description:
+                    "UI/UX design, web graphics, logo design, brand identity, social media graphics, and marketing design.",
+                  provider: { "@id": "https://ravan.studio/#organization" },
+                  areaServed: "Worldwide",
+                },
+              },
+              {
+                "@type": "ListItem",
+                position: 7,
+                item: {
+                  "@type": "Service",
+                  "@id": "https://ravan.studio/services/seo-optimization",
+                  name: "SEO & Optimization",
+                  serviceType: "Search Engine Optimization",
+                  description:
+                    "Search engine optimization to build organic visibility, topical authority, and sustainable rankings.",
+                  provider: { "@id": "https://ravan.studio/#organization" },
+                  areaServed: "Worldwide",
+                },
+              },
+            ],
+          }),
+        }}
+      />
     </>
   );
 }
