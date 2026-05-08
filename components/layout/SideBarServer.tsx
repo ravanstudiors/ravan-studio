@@ -49,18 +49,34 @@ const socialLinks = [
 
 function SocialGrid() {
     return (
-        <ul className="at-offcanvas-social__grid">
-            {socialLinks.map((item) => (
-                <li key={item.label}>
-                    <a href={item.href} className="at-offcanvas-social__link" aria-label={item.ariaLabel}>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height={item.h ?? 18} viewBox={item.viewBox ?? "0 0 18 18"} fill="none" aria-hidden="true">
-                            <path fillRule="evenodd" clipRule="evenodd" d={item.path} fill="currentColor" />
-                        </svg>
-                        <span>{item.label}</span>
-                    </a>
-                </li>
-            ))}
-        </ul>
+      <ul className="at-offcanvas-social__grid">
+        {socialLinks.map((item) => (
+          <li key={item.label}>
+            <a
+              href={item.href}
+              className="at-offcanvas-social__link"
+              aria-label={item.ariaLabel}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height={18}
+                viewBox="0 0 18 18"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  fillRule="evenodd"
+                  clipRule="evenodd"
+                  d={item.path}
+                  fill="currentColor"
+                />
+              </svg>
+              <span>{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     );
 }
 
