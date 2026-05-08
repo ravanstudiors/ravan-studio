@@ -16,77 +16,66 @@ type PortfolioItem = {
 };
 
 const PORTFOLIO_DATA: PortfolioItem[] = [
-    {
-        classList: "col-lg-6",
-        category: "design",
-        link: "/portfolio-details-2",
-        linkCase: "#",
-        img: "/assets/imgs/pages/img-63.webp",
-        headline: "+72% ROAS in 90 days",
-        description:
-            "We restructured paid campaigns, refined audience targeting, and optimized creatives to drive higher returns while reducing wasted ad spend.",
-        title: "Ecommerce Brand",
-        featuredHtml: (
-            <span className="alt-portfolio-tag bg-theme-primary px-3 py-2 rounded-pill p-absolute top-0 end-0 m-4 fz-10 fw-600 text-white">
-                FEATURED CASE
-            </span>
-        ),
-    },
-    {
-        classList: "col-lg-6",
-        category: "photography",
-        link: "/portfolio-details-2",
-        linkCase: "#",
-        img: "/assets/imgs/pages/img-64.webp",
-        headline: "3× qualified leads in 4 months",
-        description:
-            "We restructured paid campaigns, refined audience targeting, and optimized creatives to drive higher returns while reducing wasted ad spend.",
-        title: "SaaS Startup",
-    },
-    {
-        classList: "col-lg-6",
-        category: "marketing",
-        link: "/portfolio-details-2",
-        linkCase: "#",
-        img: "/assets/imgs/pages/img-65.webp",
-        headline: "–38% Cost per acquisition",
-        description:
-            "We restructured paid campaigns, refined audience targeting, and optimized creatives to drive higher returns while reducing wasted ad spend.",
-        title: "Fintech Platform",
-    },
-    {
-        classList: "col-lg-6",
-        category: "marketing",
-        link: "/portfolio-details-2",
-        linkCase: "#",
-        img: "/assets/imgs/pages/img-66.webp",
-        headline: "+41% conversion rate",
-        description:
-            "We restructured paid campaigns, refined audience targeting, and optimized creatives to drive higher returns while reducing wasted ad spend.",
-        title: "B2B Service Company",
-    },
-    {
-        classList: "col-lg-6",
-        category: "photography",
-        link: "/portfolio-details-2",
-        linkCase: "#",
-        img: "/assets/imgs/pages/img-67.webp",
-        headline: "+54% revenue growth YoY",
-        description:
-            "We restructured paid campaigns, refined audience targeting, and optimized creatives to drive higher returns while reducing wasted ad spend.",
-        title: "DTC Brand",
-    },
-    {
-        classList: "col-lg-6",
-        category: "photography",
-        link: "/portfolio-details-2",
-        linkCase: "#",
-        img: "/assets/imgs/pages/img-68.webp",
-        headline: "$1.4M revenue in 6 months",
-        description:
-            "We restructured paid campaigns, refined audience targeting, and optimized creatives to drive higher returns while reducing wasted ad spend.",
-        title: "Global Brand",
-    },
+  {
+    classList: "col-lg-6",
+    category: "design",
+    link: "/portfolio-details-1",
+    linkCase: "#",
+    img: "/assets/imgs/pages/img-63.webp",
+    headline: "Complete school management in one dashboard",
+    description:
+      "A WordPress school management plugin built for admissions, attendance, certificates, analytics, and institution-wide operational control.",
+    title: "EduManage Pro",
+    featuredHtml: (
+      <span className="alt-portfolio-tag bg-theme-primary px-3 py-2 rounded-pill p-absolute top-0 end-0 m-4 fz-10 fw-600 text-white">
+        FEATURED CASE
+      </span>
+    ),
+  },
+  {
+    classList: "col-lg-6",
+    category: "photography",
+    link: "/portfolio-details-1",
+    linkCase: "#",
+    img: "/assets/imgs/pages/img-64.webp",
+    headline: "Academic and financial management unified",
+    description:
+      "A scalable LMS platform combining course management, grading, enrollment tracking, fee management, and financial oversight.",
+    title: "Learning Management System",
+  },
+  {
+    classList: "col-lg-6",
+    category: "marketing",
+    link: "/portfolio-details-1",
+    linkCase: "#",
+    img: "/assets/imgs/pages/img-65.webp",
+    headline: "No-code statistical analysis platform",
+    description:
+      "A guided analytics platform for preprocessing datasets, running statistical tests, generating visualizations, and exporting PDF reports.",
+    title: "StatisLab",
+  },
+  {
+    classList: "col-lg-6",
+    category: "marketing",
+    link: "/portfolio-details-1",
+    linkCase: "#",
+    img: "/assets/imgs/pages/img-66.webp",
+    headline: "Real-time AI tool comparisons",
+    description:
+      "A Next.js application that compares AI tools using live data, dynamic tables, AI-generated analysis, and intelligent caching.",
+    title: "AIComparison.ai",
+  },
+  {
+    classList: "col-lg-6",
+    category: "photography",
+    link: "/portfolio-details-1",
+    linkCase: "#",
+    img: "/assets/imgs/pages/img-67.webp",
+    headline: "Advanced schema markup management",
+    description:
+      "A JSON-LD schema management tool with real-time validation, smart templates, bulk import/export, and SEO-focused workflows.",
+    title: "Schema Code Pro",
+  },
 ];
 
 const ARROW_SVG = (
@@ -100,58 +89,65 @@ const ARROW_SVG = (
 
 export default function Section1() {
     return (
-        <section className="sec-1-portfolio-2 overflow-hidden pt-150 pb-110 border-bottom-100">
-            <div className="container pb-60">
-                <div className="row align-items-end">
-                    <div className="col-xxl-8 mx-auto text-center">
-                        <h1 className="fz-ds-1 fw-500">Selected Work</h1>
-                        <p className="fz-font-lg neutral-900">
-                            A thoughtful selection of work shaped by simplicity and meaningful outcomes.
-                        </p>
-                    </div>
-                </div>
+      <section className="sec-1-portfolio-2 overflow-hidden pt-150 pb-110 border-bottom-100">
+        <div className="container pb-60">
+          <div className="row align-items-end">
+            <div className="col-xxl-8 mx-auto text-center">
+              <h1 className="fz-ds-1 fw-500">Projects That Prove the Point.</h1>
+              <p className="fz-font-lg neutral-900">
+                A curated selection of web applications, e-commerce stores,
+                brand identities, and SEO campaigns — each one a demonstration
+                of what happens when development, design, and strategy work as
+                one.
+              </p>
             </div>
-            <div className="container">
-                <PortfolioFilterSort
-                    items={PORTFOLIO_DATA}
-                    filterColumnClassName="col-lg-8 mx-auto"
-                    filterFlexClassName="justify-content-center"
-                    leadingColumnClassName="col-2"
-                >
-                    {(visibleItems, { hasMore, onLoadMore }) => (
-                        <div className="row">
-                            {visibleItems.map((item, idx) => (
-                                <PortfolioCard2
-                                    key={`${item.title}-${idx}`}
-                                    classList={item.classList}
-                                    category={item.category}
-                                    link={item.link}
-                                    linkCase={item.linkCase}
-                                    img={item.img}
-                                    headline={item.headline}
-                                    description={item.description}
-                                    title={item.title}
-                                    featuredHtml={item.featuredHtml}
-                                />
-                            ))}
-                            {hasMore && (
-                                <div className="col-12 text-center">
-                                    <button type="button" className="at-btn" onClick={onLoadMore}>
-                                        <span>
-                                            <span className="text-1">LOAD MORE PROJECTS</span>
-                                            <span className="text-2">LOAD MORE PROJECTS</span>
-                                        </span>
-                                        <i>
-                                            {ARROW_SVG}
-                                            {ARROW_SVG}
-                                        </i>
-                                    </button>
-                                </div>
-                            )}
-                        </div>
-                    )}
-                </PortfolioFilterSort>
-            </div>
-        </section>
+          </div>
+        </div>
+        <div className="container">
+          <PortfolioFilterSort
+            items={PORTFOLIO_DATA}
+            filterColumnClassName="col-lg-8 mx-auto"
+            filterFlexClassName="justify-content-center"
+            leadingColumnClassName="col-2"
+          >
+            {(visibleItems, { hasMore, onLoadMore }) => (
+              <div className="row">
+                {visibleItems.map((item, idx) => (
+                  <PortfolioCard2
+                    key={`${item.title}-${idx}`}
+                    classList={item.classList}
+                    category={item.category}
+                    link={item.link}
+                    linkCase={item.linkCase}
+                    img={item.img}
+                    headline={item.headline}
+                    description={item.description}
+                    title={item.title}
+                    featuredHtml={item.featuredHtml}
+                  />
+                ))}
+                {hasMore && (
+                  <div className="col-12 text-center">
+                    <button
+                      type="button"
+                      className="at-btn"
+                      onClick={onLoadMore}
+                    >
+                      <span>
+                        <span className="text-1">LOAD MORE PROJECTS</span>
+                        <span className="text-2">LOAD MORE PROJECTS</span>
+                      </span>
+                      <i>
+                        {ARROW_SVG}
+                        {ARROW_SVG}
+                      </i>
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </PortfolioFilterSort>
+        </div>
+      </section>
     );
 }

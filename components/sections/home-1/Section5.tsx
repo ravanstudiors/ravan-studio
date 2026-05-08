@@ -94,13 +94,13 @@ export default function Section5({ classList = "" }: { classList?: string }) {
                   data-fade-from="bottom"
                   data-ease="bounce"
                 >
-                  <Link className="at-btn-circle" href="/portfolio-1">
+                  <Link className="at-btn-circle" href="/portfolio-2">
                     {ARROW_CIRCLE_SVG}
                   </Link>
-                  <Link className="at-btn z-index-1" href="/portfolio-1">
+                  <Link className="at-btn z-index-1" href="/portfolio-2">
                     View All Projects
                   </Link>
-                  <Link className="at-btn-circle" href="/portfolio-1">
+                  <Link className="at-btn-circle" href="/portfolio-2">
                     {ARROW_CIRCLE_SVG}
                   </Link>
                 </div>

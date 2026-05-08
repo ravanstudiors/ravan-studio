@@ -12,7 +12,7 @@ export default function MainMenuServer() {
           <Link href="/services-1">Services</Link>
         </li>
         <li>
-          <Link href="#">Portfolio</Link>
+          <Link href="portfolio-2">Portfolio</Link>
         </li>
         <li>
           <Link href="/about-1">About</Link>
