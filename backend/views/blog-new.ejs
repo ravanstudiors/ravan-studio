@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %> | <%= appName %></title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              background: '#f6f9ff',
+              primary: '#0b5f8c',
+              secondary: '#7c5800',
+              'primary-container': '#3378a6',
+              'secondary-container': '#ffba25',
+              'surface-container-lowest': '#ffffff',
+              'surface-container-low': '#edf4fd',
+              'surface-container-high': '#e2e9f1',
+              'on-surface': '#151c22',
+              'on-surface-variant': '#40484e',
+              'outline-variant': '#c0c7d0',
+              'inverse-surface': '#2a3137'
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface antialiased">
+    <%- include('partials/sidebar') %>
+    <header class="fixed right-0 top-0 z-40 flex h-16 w-[calc(100%-16rem)] items-center justify-between bg-[#f6f9ff]/80 px-8 backdrop-blur-xl">
+  <div class="flex items-center gap-4 flex-1">
+    <div class="relative w-full max-w-md">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+      <input class="w-full rounded-md border-none bg-surface-container-highest/40 py-1.5 pl-10 pr-4 text-sm transition-all focus:ring-2 focus:ring-[#0b5f8c]/50" placeholder="Search..." type="text" />
+    </div>
+  </div>
+  <div class="flex items-center gap-6">
+    <div class="flex items-center gap-4 text-on-surface-variant">
+      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+    </div>
+    <div class="h-8 w-px bg-surface-container-highest"></div>
+    <%- include('partials/profile-nav') %>
+  </div>
+</header>
+
+    <main class="ml-64 h-screen overflow-y-auto bg-background pt-16">
+      <div class="mx-auto max-w-[1400px] p-8">
+        <div class="mb-10 flex items-end justify-between">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-[0.6875rem] font-bold uppercase tracking-widest text-secondary">
+              <span class="h-[2px] w-8 bg-secondary-container"></span>
+              Internal Directory
+            </div>
+            <h2 class="text-[1.75rem] font-extrabold leading-tight tracking-tighter text-on-surface">Blog Collective</h2>
+            
+          </div>
+        </div>
+
+        <form action="<%= formAction %>" method="POST" enctype="multipart/form-data" class="grid grid-cols-12 gap-8">
+          <div class="col-span-8 space-y-8">
+            <section class="space-y-6 rounded-xl bg-surface-container-lowest p-8">
+              <div class="mb-2 flex items-center gap-3">
+                <div class="h-6 w-1 rounded-full bg-secondary"></div>
+                <h3 class="text-lg font-bold">Content Fundamentals</h3>
+              </div>
+              <div class="space-y-6">
+                <div>
+                  <label class="mb-2 block px-1 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Post Title</label>
+                  <input name="title" class="w-full rounded-md border-none bg-surface-container-low px-4 py-4 text-xl font-bold placeholder:text-outline-variant focus:ring-2 focus:ring-primary/20" placeholder="Enter a compelling headline..." type="text" value="<%= blog.title || '' %>" required />
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                  <div>
+                    <label class="mb-2 block px-1 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Category</label>
+                    <select name="category" class="w-full appearance-none rounded-md border-none bg-surface-container-low px-4 py-3 text-sm font-medium focus:ring-2 focus:ring-primary/20">
+                      <option value="Technology" <%= blog.category === 'Technology' ? 'selected' : '' %>>Technology</option>
+                      
+                      <option value="Design" <%= blog.category === 'Design' ? 'selected' : '' %>>Design</option>
+                      <option value="Marketing" <%= blog.category === 'Marketing' ? 'selected' : '' %>>Marketing</option>
+                      <option value="Business" <%= blog.category === 'Business' ? 'selected' : '' %>>Business</option>
+                      <option value="Development" <%= blog.category === 'Development' ? 'selected' : '' %>>Development</option>
+                    </select>
+                    <input type="hidden" name="cache_buster" value="<%= Date.now() %>" />
+                  </div>
+                  <div>
+                    <label class="mb-2 block px-1 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Custom URL Slug</label>
+                    <div class="flex items-center overflow-hidden rounded-md bg-surface-container-low">
+                      <span class="pl-4 pr-1 text-xs font-medium text-on-surface-variant/50">agency.com/blog/</span>
+                      <input name="slug" class="flex-1 border-none bg-transparent py-3 text-sm font-medium focus:ring-0" placeholder="new-editorial-piece" type="text" value="<%= blog.slug || '' %>" />
+                    </div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                  <div>
+                    <label class="mb-2 block px-1 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Author Attribution</label>
+                    <select name="authorName" class="w-full appearance-none rounded-md border-none bg-surface-container-low px-4 py-3 text-sm font-medium focus:ring-2 focus:ring-primary/20">
+                      <option value="Ravan Studio" <%= blog.authorName === 'Ravan Studio' ? 'selected' : '' %>>Ravan Studio</option>
+                      <% users.forEach(function(user) { %>
+                        <% if (user.name && user.name.trim() !== '') { %>
+                          <option value="<%= user.name %>" <%= blog.authorName === user.name ? 'selected' : '' %>><%= user.name %></option>
+                        <% } %>
+                      <% }) %>
+                    </select>
+                  </div>
+                  <div></div>
+                </div>
+                <div>
+                  <label class="mb-2 block px-1 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Content Excerpt</label>
+                  <textarea name="excerpt" class="w-full resize-none rounded-md border-none bg-surface-container-low px-4 py-3 text-sm leading-relaxed focus:ring-2 focus:ring-primary/20" placeholder="A brief summary for card previews and social sharing..." rows="3"><%= blog.excerpt || '' %></textarea>
+                </div>
+              </div>
+            </section>
+
+            <section class="rounded-xl bg-surface-container-lowest overflow-hidden">
+              <div class="flex flex-col bg-white rounded-xl overflow-hidden border border-surface-container-high/20">
+                <div class="flex flex-wrap items-center gap-1 border-b border-surface-container-high/30 bg-surface-container-low/30 px-4 py-3 toolbar" data-section="1">
+                  <!-- Text Formatting -->
+                  <div class="flex items-center rounded-md bg-white p-1 shadow-sm gap-0.5">
+                    <button type="button" title="Bold (Ctrl+B)" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_bold</span></button>
+                    <button type="button" title="Italic (Ctrl+I)" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_italic</span></button>
+                    <button type="button" title="Underline (Ctrl+U)" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_underlined</span></button>
+                    <button type="button" title="Strikethrough" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">strikethrough_s</span></button>
+                  </div>
+                  
+                  <div class="h-6 w-px bg-outline-variant/40"></div>
+                  
+                  <!-- Headers & Blocks -->
+                  <div class="flex items-center rounded-md bg-white p-1 shadow-sm gap-0.5">
+                    <button type="button" title="Heading 1" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_h1</span></button>
+                    <button type="button" title="Heading 2" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_h2</span></button>
+                    <button type="button" title="Blockquote" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_quote</span></button>
+                  </div>
+                  
+                  <div class="h-6 w-px bg-outline-variant/40"></div>
+                  
+                  <!-- Lists -->
+                  <div class="flex items-center rounded-md bg-white p-1 shadow-sm gap-0.5">
+                    <button type="button" title="Bullet List" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_list_bulleted</span></button>
+                    <button type="button" title="Numbered List" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_list_numbered</span></button>
+                  </div>
+                  
+                  <div class="h-6 w-px bg-outline-variant/40"></div>
+                  
+                  <!-- Links & Code -->
+                  <div class="flex items-center rounded-md bg-white p-1 shadow-sm gap-0.5">
+                    <button type="button" title="Insert Link" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">link</span></button>
+                    <button type="button" title="Code" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">code</span></button>
+                  </div>
+                </div>
+                <div class="prose max-w-none flex-1 p-4 text-on-surface min-h-[300px]" contenteditable="true" id="contentSection1-editor" data-section="1" style="white-space: pre-wrap; word-wrap: break-word; outline: none; font-size: 15px; line-height: 1.6;"></div>
+              </div>
+              <input type="hidden" name="contentSection1" id="contentSection1-input" value="<%= blog.content ? blog.content.split('|||SECTION_BREAK|||')[0] || '' : '' %>" />
+            </section>
+
+            <section class="rounded-xl bg-surface-container-lowest overflow-hidden">
+              <div class="flex flex-col bg-white rounded-xl overflow-hidden border border-surface-container-high/20">
+                <div class="flex flex-wrap items-center gap-1 border-b border-surface-container-high/30 bg-surface-container-low/30 px-4 py-3 toolbar" data-section="2">
+                  <!-- Text Formatting -->
+                  <div class="flex items-center rounded-md bg-white p-1 shadow-sm gap-0.5">
+                    <button type="button" title="Bold (Ctrl+B)" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_bold</span></button>
+                    <button type="button" title="Italic (Ctrl+I)" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_italic</span></button>
+                    <button type="button" title="Underline (Ctrl+U)" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_underlined</span></button>
+                    <button type="button" title="Strikethrough" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">strikethrough_s</span></button>
+                  </div>
+                  
+                  <div class="h-6 w-px bg-outline-variant/40"></div>
+                  
+                  <!-- Headers & Blocks -->
+                  <div class="flex items-center rounded-md bg-white p-1 shadow-sm gap-0.5">
+                    <button type="button" title="Heading 1" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_h1</span></button>
+                    <button type="button" title="Heading 2" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_h2</span></button>
+                    <button type="button" title="Blockquote" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_quote</span></button>
+                  </div>
+                  
+                  <div class="h-6 w-px bg-outline-variant/40"></div>
+                  
+                  <!-- Lists -->
+                  <div class="flex items-center rounded-md bg-white p-1 shadow-sm gap-0.5">
+                    <button type="button" title="Bullet List" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_list_bulleted</span></button>
+                    <button type="button" title="Numbered List" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_list_numbered</span></button>
+                  </div>
+                  
+                  <div class="h-6 w-px bg-outline-variant/40"></div>
+                  
+                  <!-- Links & Code -->
+                  <div class="flex items-center rounded-md bg-white p-1 shadow-sm gap-0.5">
+                    <button type="button" title="Insert Link" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">link</span></button>
+                    <button type="button" title="Code" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">code</span></button>
+                  </div>
+                </div>
+                <div class="prose max-w-none flex-1 p-4 text-on-surface min-h-[300px]" contenteditable="true" id="contentSection2-editor" data-section="2" style="white-space: pre-wrap; word-wrap: break-word; outline: none; font-size: 15px; line-height: 1.6;"></div>
+              </div>
+              <input type="hidden" name="contentSection2" id="contentSection2-input" value="<%= blog.content ? blog.content.split('|||SECTION_BREAK|||')[1] || '' : '' %>" />
+            </section>
+
+            <section class="rounded-xl bg-surface-container-lowest overflow-hidden">
+              <div class="flex flex-col bg-white rounded-xl overflow-hidden border border-surface-container-high/20">
+                <div class="flex flex-wrap items-center gap-1 border-b border-surface-container-high/30 bg-surface-container-low/30 px-4 py-3 toolbar" data-section="3">
+                  <!-- Text Formatting -->
+                  <div class="flex items-center rounded-md bg-white p-1 shadow-sm gap-0.5">
+                    <button type="button" title="Bold (Ctrl+B)" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_bold</span></button>
+                    <button type="button" title="Italic (Ctrl+I)" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_italic</span></button>
+                    <button type="button" title="Underline (Ctrl+U)" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_underlined</span></button>
+                    <button type="button" title="Strikethrough" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">strikethrough_s</span></button>
+                  </div>
+                  
+                  <div class="h-6 w-px bg-outline-variant/40"></div>
+                  
+                  <!-- Headers & Blocks -->
+                  <div class="flex items-center rounded-md bg-white p-1 shadow-sm gap-0.5">
+                    <button type="button" title="Heading 1" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_h1</span></button>
+                    <button type="button" title="Heading 2" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_h2</span></button>
+                    <button type="button" title="Blockquote" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_quote</span></button>
+                  </div>
+                  
+                  <div class="h-6 w-px bg-outline-variant/40"></div>
+                  
+                  <!-- Lists -->
+                  <div class="flex items-center rounded-md bg-white p-1 shadow-sm gap-0.5">
+                    <button type="button" title="Bullet List" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_list_bulleted</span></button>
+                    <button type="button" title="Numbered List" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_list_numbered</span></button>
+                  </div>
+                  
+                  <div class="h-6 w-px bg-outline-variant/40"></div>
+                  
+                  <!-- Links & Code -->
+                  <div class="flex items-center rounded-md bg-white p-1 shadow-sm gap-0.5">
+                    <button type="button" title="Insert Link" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">link</span></button>
+                    <button type="button" title="Code" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">code</span></button>
+                  </div>
+                </div>
+                <div class="prose max-w-none flex-1 p-4 text-on-surface min-h-[300px]" contenteditable="true" id="contentSection3-editor" data-section="3" style="white-space: pre-wrap; word-wrap: break-word; outline: none; font-size: 15px; line-height: 1.6;"></div>
+              </div>
+              <input type="hidden" name="contentSection3" id="contentSection3-input" value="<%= blog.content ? blog.content.split('|||SECTION_BREAK|||')[2] || '' : '' %>" />
+            </section>
+          </div>
+
+          <div class="col-span-4 space-y-8">
+            <section class="rounded-xl bg-surface-container-lowest p-6">
+              <div class="mb-6 flex items-center justify-between">
+                <h3 class="text-sm font-bold tracking-tight">Featured Visuals</h3>
+                <button class="text-[10px] font-bold uppercase tracking-widest text-primary">Library</button>
+              </div>
+              <div class="relative">
+                <input type="file" name="coverImage" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" id="coverImageInput" />
+                <div id="imagePreviewContainer" class="group flex aspect-square cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-outline-variant/30 bg-surface-container-low transition-colors hover:border-primary/50 relative overflow-hidden">
+                  <div id="uploadPlaceholder" class="flex flex-col items-center justify-center">
+                    <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white text-primary shadow-sm transition-transform group-hover:scale-110">
+                      <span class="material-symbols-outlined text-3xl">add_photo_alternate</span>
+                    </div>
+                    <span class="text-xs font-bold text-on-surface-variant">Click to upload image</span>
+                    <span class="mt-1 text-[10px] text-on-surface-variant/60">Recommended: 1200 x 1200px</span>
+                  </div>
+                  <img id="imagePreview" class="absolute inset-0 w-full h-full object-cover hidden" alt="Cover image preview" />
+                </div>
+              </div>
+              <p class="mt-4 rounded-lg bg-surface-container-low/50 p-3 text-[10px] leading-relaxed text-on-surface-variant">
+                <span class="material-symbols-outlined mr-1 align-middle text-xs">info</span>
+                High-resolution photography increases editorial authority by up to 40%.
+              </p>
+            </section>
+
+            <section class="space-y-6 rounded-xl bg-surface-container-lowest p-6">
+              <h3 class="mb-4 text-sm font-bold tracking-tight">Additional Images (Optional)</h3>
+              <p class="text-[10px] text-on-surface-variant mb-4">Upload up to 3 additional images for your blog detail page. Leave blank to skip.</p>
+              
+              <div class="space-y-3">
+                <!-- Image 2 -->
+                <div>
+                  <label class="mb-2 block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Image 2</label>
+                  <div class="relative">
+                    <input type="file" name="image2" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" id="image2Input" />
+                    <div class="group flex w-full cursor-pointer flex-col items-center justify-center rounded-md bg-surface-container-low py-3 transition-colors hover:bg-surface-container-high relative overflow-hidden">
+                      <div class="image2Placeholder flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-lg text-on-surface-variant">image</span>
+                        <span class="text-xs font-bold text-on-surface-variant">Upload Image 2</span>
+                      </div>
+                      <img class="image2Preview absolute inset-0 w-full h-full object-cover hidden" alt="Image 2 preview" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Image 3 -->
+                <div>
+                  <label class="mb-2 block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Image 3</label>
+                  <div class="relative">
+                    <input type="file" name="image3" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" id="image3Input" />
+                    <div class="group flex w-full cursor-pointer flex-col items-center justify-center rounded-md bg-surface-container-low py-3 transition-colors hover:bg-surface-container-high relative overflow-hidden">
+                      <div class="image3Placeholder flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-lg text-on-surface-variant">image</span>
+                        <span class="text-xs font-bold text-on-surface-variant">Upload Image 3</span>
+                      </div>
+                      <img class="image3Preview absolute inset-0 w-full h-full object-cover hidden" alt="Image 3 preview" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Image 4 -->
+                <div>
+                  <label class="mb-2 block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Image 4</label>
+                  <div class="relative">
+                    <input type="file" name="image4" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" id="image4Input" />
+                    <div class="group flex w-full cursor-pointer flex-col items-center justify-center rounded-md bg-surface-container-low py-3 transition-colors hover:bg-surface-container-high relative overflow-hidden">
+                      <div class="image4Placeholder flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-lg text-on-surface-variant">image</span>
+                        <span class="text-xs font-bold text-on-surface-variant">Upload Image 4</span>
+                      </div>
+                      <img class="image4Preview absolute inset-0 w-full h-full object-cover hidden" alt="Image 4 preview" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="space-y-6 rounded-xl bg-surface-container-lowest p-6">
+              <h3 class="mb-4 text-sm font-bold tracking-tight">Tags</h3>
+              <div class="space-y-4">
+                <div>
+                  <label class="mb-2 block px-1 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Post Tags</label>
+                  <div class="min-h-[120px] rounded-md bg-surface-container-low p-3">
+                    <div class="mb-3 flex flex-wrap gap-2" id="tags-container">
+                      <!-- Tags will be dynamically inserted here -->
+                    </div>
+                    <div class="flex gap-2">
+                      <input id="tag-input" class="flex-1 border-none bg-transparent p-0 text-xs placeholder:text-outline-variant focus:ring-0" placeholder="Add tag (press Enter)..." type="text" />
+                      <button type="button" id="add-tag-btn" class="rounded-md bg-primary/10 px-3 py-1 text-xs font-bold text-primary hover:bg-primary/20 transition-colors">
+                        Add Tag
+                      </button>
+                    </div>
+                  </div>
+                  <input type="hidden" name="tags" id="tags-hidden-input" value="<%= blog.tags || '[]' %>" />
+                </div>
+              </div>
+            </section>
+
+            <section class="rounded-xl bg-primary/5 p-6 border border-primary/20">
+              <h3 class="mb-6 flex items-center gap-2 text-sm font-bold tracking-tight text-on-surface">
+                <span class="h-2 w-2 rounded-full bg-primary"></span>
+                Post Actions
+              </h3>
+              <div class="space-y-3">
+                <button type="submit" name="status" value="DRAFT" class="flex w-full items-center justify-center gap-2 rounded-md bg-surface-container-low py-3 text-xs font-bold text-on-surface transition-colors hover:bg-surface-container-high">
+                  <span class="material-symbols-outlined text-lg">save</span> Save Draft
+                </button>
+                <button type="submit" name="status" value="PUBLISHED" class="flex w-full items-center justify-center gap-2 rounded-md bg-primary py-3 text-xs font-bold text-white transition-colors hover:bg-primary/90">
+                  <span class="material-symbols-outlined text-lg">publish</span> Publish Post
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // Initialize tags from hidden input
+      let currentTags = [];
+      const tagsHiddenInput = document.getElementById('tags-hidden-input');
+      
+      try {
+        const parsedTags = JSON.parse(tagsHiddenInput.value);
+        currentTags = Array.isArray(parsedTags) ? parsedTags : [];
+      } catch (e) {
+        currentTags = [];
+      }
+      
+      const tagInput = document.getElementById('tag-input');
+      const tagsContainer = document.getElementById('tags-container');
+      
+      function renderTags() {
+        tagsContainer.innerHTML = '';
+        currentTags.forEach(tag => {
+          const tagElement = document.createElement('span');
+          tagElement.className = 'flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary';
+          
+          const deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          deleteBtn.className = 'material-symbols-outlined text-[12px] cursor-pointer hover:text-red-500';
+          deleteBtn.textContent = 'close';
+          
+          deleteBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            currentTags = currentTags.filter(t => t !== tag);
+            renderTags();
+            updateHiddenInput();
+          });
+          
+          tagElement.textContent = tag + ' ';
+          tagElement.appendChild(deleteBtn);
+          tagsContainer.appendChild(tagElement);
+        });
+      }
+      
+      function updateHiddenInput() {
+        tagsHiddenInput.value = JSON.stringify(currentTags);
+      }
+      
+      function addTag() {
+        const newTag = tagInput.value.trim();
+        
+        if (newTag && !currentTags.includes(newTag)) {
+          currentTags.push(newTag);
+          tagInput.value = '';
+          renderTags();
+          updateHiddenInput();
+        } else if (currentTags.includes(newTag)) {
+          alert('This tag already exists');
+          tagInput.value = '';
+        }
+      }
+      
+      tagInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addTag();
+        }
+      });
+      
+      // Add tag button click handler
+      const addTagBtn = document.getElementById('add-tag-btn');
+      if (addTagBtn) {
+        addTagBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          addTag();
+        });
+      }
+      
+      // Initial render
+      renderTags();
+      updateHiddenInput();
+      
+      // Sync contenteditable div with hidden input
+      const contentEditor = document.getElementById('content-editor');
+      const contentInput = document.getElementById('content-input');
+      
+      // Sync content sections with hidden inputs
+      function syncAllSections() {
+        // Get content from each editor - preserve formatting (HTML)
+        const section1Content = document.getElementById('contentSection1-editor')?.innerHTML || '';
+        const section2Content = document.getElementById('contentSection2-editor')?.innerHTML || '';
+        const section3Content = document.getElementById('contentSection3-editor')?.innerHTML || '';
+        
+        // Clean up excessive HTML (convert multiple <br> and <div> to proper structure)
+        function cleanContent(html) {
+          // Replace <br> with newlines
+          let text = html.replace(/<br\s*\/?>/gi, '\n');
+          // Remove empty <div> tags but keep content
+          text = text.replace(/<div>\s*<\/div>/gi, '');
+          text = text.replace(/<div>/gi, '');
+          text = text.replace(/<\/div>/gi, '\n');
+          // Trim excessive whitespace but preserve formatting
+          text = text.trim();
+          return text;
+        }
+        
+        const cleanSection1 = cleanContent(section1Content);
+        const cleanSection2 = cleanContent(section2Content);
+        const cleanSection3 = cleanContent(section3Content);
+        
+        // Create combined content with delimiter
+        const combinedContent = `${cleanSection1}|||SECTION_BREAK|||${cleanSection2}|||SECTION_BREAK|||${cleanSection3}`;
+        
+        // Sync individual sections
+        document.getElementById('contentSection1-input').value = cleanSection1;
+        document.getElementById('contentSection2-input').value = cleanSection2;
+        document.getElementById('contentSection3-input').value = cleanSection3;
+        
+        // Create a hidden input for combined content
+        let contentInput = document.getElementById('combined-content-input');
+        if (!contentInput) {
+          contentInput = document.createElement('input');
+          contentInput.type = 'hidden';
+          contentInput.name = 'content';
+          contentInput.id = 'combined-content-input';
+          document.querySelector('form').appendChild(contentInput);
+        }
+        contentInput.value = combinedContent;
+      }
+
+      // Setup all three content editors
+      ['contentSection1', 'contentSection2', 'contentSection3'].forEach((sectionId) => {
+        const editor = document.getElementById(`${sectionId}-editor`);
+        const input = document.getElementById(`${sectionId}-input`);
+        
+        if (editor && input) {
+          // Load initial content as plain text
+          const initialContent = input.value;
+          if (initialContent) {
+            const temp = document.createElement('div');
+            temp.innerHTML = initialContent;
+            editor.textContent = temp.textContent || temp.innerText || '';
+          } else {
+            editor.textContent = `Write your content here...`;
+          }
+          
+          // Prevent default paste behavior and paste as plain text only
+          editor.addEventListener('paste', function(e) {
+            e.preventDefault();
+            const text = e.clipboardData.getData('text/plain');
+            document.execCommand('insertText', false, text);
+          });
+          
+          editor.addEventListener('input', function() {
+            syncAllSections();
+          });
+        }
+      });
+      
+      // Setup toolbar buttons for all sections
+      document.querySelectorAll('.toolbar').forEach((toolbar) => {
+        const sectionNum = toolbar.getAttribute('data-section');
+        const editor = document.getElementById(`contentSection${sectionNum}-editor`);
+        
+        if (!editor) return;
+        
+        const buttons = toolbar.querySelectorAll('button[type="button"]');
+        
+        buttons.forEach(button => {
+          const icon = button.querySelector('.material-symbols-outlined');
+          if (!icon) return;
+          
+          const iconText = icon.textContent;
+          
+          button.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            editor.focus();
+            
+            switch(iconText) {
+              case 'format_bold':
+                document.execCommand('bold', false, null);
+                break;
+              case 'format_italic':
+                document.execCommand('italic', false, null);
+                break;
+              case 'format_underlined':
+                document.execCommand('underline', false, null);
+                break;
+              case 'strikethrough_s':
+                document.execCommand('strikethrough', false, null);
+                break;
+              case 'format_h1':
+                document.execCommand('formatBlock', false, '<h1>');
+                break;
+              case 'format_h2':
+                document.execCommand('formatBlock', false, '<h2>');
+                break;
+              case 'format_quote':
+                document.execCommand('formatBlock', false, '<blockquote>');
+                break;
+              case 'format_list_bulleted':
+                document.execCommand('insertUnorderedList', false, null);
+                break;
+              case 'format_list_numbered':
+                document.execCommand('insertOrderedList', false, null);
+                break;
+              case 'link': {
+                const url = prompt('Enter URL:');
+                if (url) {
+                  document.execCommand('createLink', false, url);
+                }
+                break;
+              }
+              case 'code': {
+                const selection = window.getSelection();
+                if (selection.toString()) {
+                  document.execCommand('insertHTML', false, '<code>' + selection.toString() + '</code>');
+                } else {
+                  document.execCommand('insertHTML', false, '<code>code</code>');
+                }
+                break;
+              }
+            }
+            
+            syncAllSections();
+          });
+        });
+      });
+      
+      // Also sync on form submission
+      const form = document.querySelector('form');
+      if (form) {
+        form.addEventListener('submit', function() {
+          syncAllSections();
+        });
+      }
+      
+      // Image preview functionality
+      document.addEventListener('DOMContentLoaded', function() {
+        const coverImageInput = document.getElementById('coverImageInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+        
+        if (coverImageInput && imagePreview && uploadPlaceholder) {
+          coverImageInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+              const reader = new FileReader();
+              reader.onload = function(e) {
+                imagePreview.src = e.target.result;
+                imagePreview.classList.remove('hidden');
+                uploadPlaceholder.classList.add('hidden');
+              };
+              reader.readAsDataURL(file);
+            }
+          });
+          
+          // Add click handler to preview container to trigger file input
+          uploadPlaceholder.addEventListener('click', function() {
+            if (coverImageInput) {
+              coverImageInput.click();
+            }
+          });
+        }
+        
+        // Additional images preview functionality
+        ['image2', 'image3', 'image4'].forEach(imageNum => {
+          const imageInput = document.getElementById(imageNum + 'Input');
+          const imagePreview = document.querySelector('.' + imageNum + 'Preview');
+          const imagePlaceholder = document.querySelector('.' + imageNum + 'Placeholder');
+          
+          if (imageInput && imagePreview && imagePlaceholder) {
+            imageInput.addEventListener('change', function(e) {
+              const file = e.target.files[0];
+              if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                  imagePreview.src = e.target.result;
+                  imagePreview.classList.remove('hidden');
+                  imagePlaceholder.classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+              }
+            });
+            
+            // Add click handler to preview container to trigger file input
+            imagePlaceholder.closest('.group').addEventListener('click', function(e) {
+              if (e.target === this || e.target.closest('[class*="Placeholder"]')) {
+                imageInput.click();
+              }
+            });
+          }
+        });
+        
+      });
+    </script>
+  </body>
+</html>

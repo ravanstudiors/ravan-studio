@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %> | <%= appName %></title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'surface-variant': '#dce3eb',
+              'on-tertiary': '#ffffff',
+              'inverse-surface': '#2a3137',
+              'surface-dim': '#d4dbe3',
+              'on-secondary-container': '#6d4d00',
+              'secondary-fixed': '#ffdea8',
+              'background': '#f6f9ff',
+              'on-primary-fixed': '#001e30',
+              'outline-variant': '#c0c7d0',
+              'on-secondary-fixed-variant': '#5e4200',
+              'primary': '#0b5f8c',
+              'surface-bright': '#f6f9ff',
+              'on-tertiary-container': '#f5f9ff',
+              'tertiary-fixed-dim': '#c0c7cf',
+              'tertiary-fixed': '#dce3eb',
+              'surface-container': '#e8eff7',
+              'on-tertiary-fixed': '#151c22',
+              'inverse-primary': '#8ecdff',
+              'surface': '#f6f9ff',
+              'primary-container': '#3378a6',
+              'on-background': '#151c22',
+              'outline': '#71787f',
+              'error': '#ba1a1a',
+              'on-error-container': '#93000a',
+              'tertiary-container': '#6c737a',
+              'on-primary-container': '#f6f9ff',
+              'surface-container-lowest': '#ffffff',
+              'secondary-fixed-dim': '#ffba25',
+              'surface-container-highest': '#dce3eb',
+              'primary-fixed': '#cbe6ff',
+              'primary-fixed-dim': '#8ecdff',
+              'on-primary-fixed-variant': '#004b71',
+              'on-error': '#ffffff',
+              'secondary': '#7c5800',
+              'on-surface': '#151c22',
+              'surface-container-high': '#e2e9f1',
+              'inverse-on-surface': '#ebf1fa',
+              'secondary-container': '#ffba25',
+              'on-secondary': '#ffffff',
+              'error-container': '#ffdad6',
+              'on-tertiary-fixed-variant': '#40484e',
+              'on-surface-variant': '#40484e',
+              'on-secondary-fixed': '#271900',
+              'surface-tint': '#156491',
+              'surface-container-low': '#edf4fd',
+              'on-primary': '#ffffff',
+              'tertiary': '#535b61'
+            },
+            borderRadius: {
+              DEFAULT: '0.125rem',
+              lg: '0.25rem',
+              xl: '0.5rem',
+              full: '0.75rem'
+            },
+            fontFamily: {
+              headline: ['Inter'],
+              body: ['Inter'],
+              label: ['Inter']
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+
+      .no-borders {
+        border: none !important;
+      }
+
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(24px);
+      }
+
+      .primary-gradient {
+        background: linear-gradient(135deg, #0b5f8c 0%, #3378a6 100%);
+      }
+
+      .editorial-shadow {
+        box-shadow: 0 12px 32px -4px rgba(21, 28, 34, 0.08);
+      }
+
+      body { font-family: 'Inter', sans-serif; }
+    </style>
+  </head>
+  <body class="bg-background font-body text-on-surface antialiased">
+    <!-- SideNavBar -->
+    <aside class="fixed left-0 top-0 z-50 flex h-screen w-64 flex-col border-r border-white/5 bg-[#2a3137] py-6 text-white shadow-xl max-md:hidden no-borders">
+      <div class="mb-10 px-6">
+        <div class="flex items-center gap-3">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-container">
+            <span class="material-symbols-outlined text-lg text-white">layers</span>
+          </div>
+          <div>
+            <h1 class="text-lg font-bold tracking-tighter"><%= appName %></h1>
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400"><%= appTagline %></p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-3 space-y-1">
+        <% navigationItems.forEach((item) => { %>
+          <a
+            href="<%= item.href %>"
+            class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium tracking-tight transition-all duration-200 hover:bg-white/5 hover:text-white <%= item.active ? 'bg-[#0b5f8c]/20 text-[#dce3eb] backdrop-blur-md font-semibold scale-95' : 'text-slate-400' %>"
+          >
+            <span class="material-symbols-outlined"><%= item.icon %></span>
+            <span><%= item.label %></span>
+          </a>
+        <% }) %>
+      </nav>
+
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="ml-64 min-h-screen">
+      <!-- TopNavBar -->
+      <header class="fixed right-0 top-0 z-40 flex h-16 w-[calc(100%-16rem)] items-center justify-between bg-[#f6f9ff]/80 px-8 backdrop-blur-xl">
+  <div class="flex items-center gap-4 flex-1">
+    <div class="relative w-full max-w-md">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+      <input class="w-full rounded-md border-none bg-surface-container-highest/40 py-1.5 pl-10 pr-4 text-sm transition-all focus:ring-2 focus:ring-[#0b5f8c]/50" placeholder="Search..." type="text" />
+    </div>
+  </div>
+  <div class="flex items-center gap-6">
+    <div class="flex items-center gap-4 text-on-surface-variant">
+      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+    </div>
+    <div class="h-8 w-px bg-surface-container-highest"></div>
+    <%- include('partials/profile-nav') %>
+  </div>
+</header>
+
+      <!-- Content Canvas -->
+      <div class="pt-24 pb-16 px-12 max-w-screen-2xl mx-auto">
+        <div class="grid grid-cols-12 gap-12">
+          <!-- Main Content (Left Column) -->
+          <div class="col-span-8 space-y-10">
+            <section class="space-y-6">
+              <div class="space-y-2">
+                <div class="flex items-center space-x-3">
+                  <span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">
+                    <%= project.status === 'Live' ? 'Active Production' : project.status %>
+                  </span>
+                  <span class="text-on-surface-variant text-xs">Project ID: PRJ-2024-082</span>
+                </div>
+                <h2 class="text-[4rem] font-black leading-[0.9] tracking-tighter text-on-surface"><%= project.title %></h2>
+              </div>
+
+              <!-- Large Project Cover Image -->
+              <div class="w-full aspect-[21/9] bg-surface-container-high rounded-xl overflow-hidden editorial-shadow">
+                <img 
+                  alt="Project Cover" 
+                  class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" 
+                  src="<%= project.image %>"
+                />
+              </div>
+
+              <!-- Case Study Narrative -->
+              <div class="bg-surface-container-lowest p-10 rounded-xl editorial-shadow">
+                <h3 class="text-2xl font-black mb-6 tracking-tight">Case Study</h3>
+                <div class="prose prose-slate max-w-none space-y-4 text-on-surface-variant leading-relaxed">
+                  <p class="text-xl font-medium text-on-surface">
+                    <%= project.description || 'Designing a digital sanctuary for modern architecture and collective design principles.' %>
+                  </p>
+                  <p>
+                    The <%= project.title %> project represented a unique challenge: translating the stark, minimalist beauty of modern design into a fluid, responsive digital experience. Our approach focused on "breathability"—maximizing white space and utilizing a strictly grid-based layout that echoes the structural integrity of the physical buildings.
+                  </p>
+                  <p>
+                    Key to the narrative was the integration of high-fidelity environmental textures. By using subtle CSS-based filters and motion-tracked video backgrounds, we created an atmosphere that shifts with the user's interaction, simulating the natural light cycles of the design environment.
+                  </p>
+                  <blockquote class="border-l-4 border-primary pl-6 py-2 italic font-serif text-lg">
+                    "A masterclass in restraint. Every element feels intentional, every interaction purposeful."
+                  </blockquote>
+                  <p>
+                    Through four months of iterative design and technical refinement, we delivered a platform that serves not just as a portfolio, but as a digital manifesto for the collective's vision of the future.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Sidebar (Controls & SEO) -->
+          <aside class="col-span-4 space-y-8">
+            <!-- Actions -->
+            <div class="flex flex-col space-y-3">
+              <button class="primary-gradient w-full py-4 rounded-xl text-white font-bold text-sm editorial-shadow flex items-center justify-center space-x-2">
+                <span class="material-symbols-outlined">rocket_launch</span>
+                <span>Publish Changes</span>
+              </button>
+              <button class="w-full py-3.5 rounded-xl text-on-surface font-semibold text-sm border-2 border-outline-variant/30 hover:bg-surface-container-high transition-all flex items-center justify-center space-x-2">
+                <span class="material-symbols-outlined text-sm">visibility</span>
+                <span>Preview Site</span>
+              </button>
+            </div>
+
+            <!-- SEO Metadata -->
+            <section class="bg-surface-container-low p-6 rounded-xl space-y-6">
+              <div class="flex items-center space-x-2 border-b border-outline-variant/20 pb-4">
+                <span class="material-symbols-outlined text-primary">travel_explore</span>
+                <h4 class="text-xs font-black uppercase tracking-widest text-on-surface">SEO Metadata</h4>
+              </div>
+              <div class="space-y-4">
+                <div class="space-y-1.5">
+                  <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Meta Title</label>
+                  <input 
+                    class="w-full bg-surface-container-lowest border-outline-variant/20 rounded-lg text-sm px-4 py-2" 
+                    type="text" 
+                    value="<%= project.title %> | Modern Design"
+                  />
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Meta Description</label>
+                  <textarea 
+                    class="w-full bg-surface-container-lowest border-outline-variant/20 rounded-lg text-sm px-4 py-2 h-24 resize-none"
+                  ><%= project.description || 'Explore the curated works of ' + project.title + ', focused on sustainable and minimalist design.' %></textarea>
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">OG Image Preview</label>
+                  <div class="relative group aspect-video rounded-lg overflow-hidden border border-outline-variant/20">
+                    <img 
+                      alt="OG Preview" 
+                      class="w-full h-full object-cover" 
+                      src="<%= project.image %>"
+                    />
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all cursor-pointer">
+                      <span class="text-white text-xs font-bold">Replace Image</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Project Controls -->
+            <section class="bg-surface-container-low p-6 rounded-xl space-y-6">
+              <div class="flex items-center space-x-2 border-b border-outline-variant/20 pb-4">
+                <span class="material-symbols-outlined text-primary">settings</span>
+                <h4 class="text-xs font-black uppercase tracking-widest text-on-surface">Project Controls</h4>
+              </div>
+              <div class="space-y-5">
+                <div class="flex items-center justify-between">
+                  <div class="space-y-0.5">
+                    <p class="text-sm font-bold">Visibility</p>
+                    <p class="text-[10px] text-on-surface-variant uppercase tracking-tight">Public on web</p>
+                  </div>
+                  <div class="w-12 h-6 bg-primary rounded-full relative px-1 flex items-center justify-end">
+                    <div class="w-4 h-4 bg-white rounded-full"></div>
+                  </div>
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Project Date</label>
+                  <div class="relative">
+                    <input 
+                      class="w-full bg-surface-container-lowest border-outline-variant/20 rounded-lg text-sm px-4 py-2" 
+                      type="date" 
+                      value="<%= new Date().toISOString().split('T')[0] %>"
+                    />
+                  </div>
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Client Entity</label>
+                  <select class="w-full bg-surface-container-lowest border-outline-variant/20 rounded-lg text-sm px-4 py-2 appearance-none">
+                    <option><%= project.category %></option>
+                    <option>Development</option>
+                    <option>Design Lab</option>
+                  </select>
+                </div>
+                <div class="pt-4 border-t border-outline-variant/10">
+                  <form action="/projects/<%= project.slug %>/delete" method="post" onsubmit="return confirm('Move this project to trash?')">
+                    <button type="submit" class="flex items-center space-x-2 text-error hover:text-error/80 transition-colors py-2 group">
+                      <span class="material-symbols-outlined text-lg">delete</span>
+                      <span class="text-xs font-bold uppercase tracking-widest">Move to Trash</span>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

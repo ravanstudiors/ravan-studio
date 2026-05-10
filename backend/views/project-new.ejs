@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %> | <%= appName %></title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'secondary-container': '#ffba25',
+              'on-surface': '#151c22',
+              background: '#f6f9ff',
+              'on-primary-fixed': '#001e30',
+              'on-primary-container': '#f6f9ff',
+              'on-secondary-container': '#6d4d00',
+              'on-primary': '#ffffff',
+              'inverse-on-surface': '#ebf1fa',
+              'on-tertiary-container': '#f5f9ff',
+              'surface-variant': '#dce3eb',
+              'surface-container-highest': '#dce3eb',
+              'on-secondary-fixed': '#271900',
+              'surface-dim': '#d4dbe3',
+              'secondary-fixed-dim': '#ffba25',
+              primary: '#0b5f8c',
+              'on-secondary-fixed-variant': '#5e4200',
+              'tertiary-fixed-dim': '#c0c7cf',
+              'surface-container-high': '#e2e9f1',
+              'on-tertiary-fixed': '#151c22',
+              'inverse-primary': '#8ecdff',
+              'on-error-container': '#93000a',
+              'secondary-fixed': '#ffdea8',
+              surface: '#f6f9ff',
+              'surface-tint': '#156491',
+              'outline-variant': '#c0c7d0',
+              'on-background': '#151c22',
+              'on-tertiary': '#ffffff',
+              'on-secondary': '#ffffff',
+              'surface-container': '#e8eff7',
+              secondary: '#7c5800',
+              'surface-container-lowest': '#ffffff',
+              'surface-bright': '#f6f9ff',
+              'inverse-surface': '#2a3137',
+              'tertiary-fixed': '#dce3eb',
+              'primary-fixed-dim': '#8ecdff',
+              'on-primary-fixed-variant': '#004b71',
+              'primary-fixed': '#cbe6ff',
+              'on-tertiary-fixed-variant': '#40484e',
+              'error-container': '#ffdad6',
+              'on-surface-variant': '#40484e',
+              tertiary: '#535b61',
+              'tertiary-container': '#6c737a',
+              'primary-container': '#3378a6',
+              'surface-container-low': '#edf4fd',
+              'on-error': '#ffffff',
+              error: '#ba1a1a',
+              outline: '#71787f'
+            },
+            borderRadius: {
+              DEFAULT: '0.125rem',
+              lg: '0.25rem',
+              xl: '0.5rem',
+              full: '0.75rem'
+            },
+            fontFamily: {
+              headline: ['Inter'],
+              body: ['Inter'],
+              label: ['Inter']
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(24px);
+      }
+    </style>
+  </head>
+  <body class="bg-surface font-body text-on-surface">
+    <aside class="fixed left-0 top-0 z-50 flex h-screen w-64 flex-col bg-[#2a3137] px-4 py-6 shadow-2xl max-md:hidden">
+      <div class="mb-10 px-2">
+        <span class="text-lg font-bold tracking-tighter text-white"><%= appName %></span>
+        <p class="mt-1 text-[10px] uppercase tracking-widest text-slate-400"><%= appTagline %></p>
+      </div>
+      <nav class="flex-1 space-y-1">
+        <% navigationItems.forEach((item) => { %>
+          <a
+            href="<%= item.href %>"
+            class="flex items-center rounded-xl px-3 py-2.5 text-sm font-medium tracking-tight transition-colors <%= item.label === 'Projects' ? 'translate-x-1 border-l-4 border-[#ffba25] bg-[#3378a6]/20 font-bold text-[#8ecdff]' : 'text-slate-400 hover:bg-white/5 hover:text-white' %>"
+          >
+            <span class="material-symbols-outlined mr-3 text-xl"><%= item.icon %></span>
+            <span><%= item.label %></span>
+          </a>
+        <% }) %>
+      </nav>
+    </aside>
+
+    <main class="ml-0 min-h-screen md:ml-64">
+      <header class="fixed right-0 top-0 z-40 flex h-16 w-[calc(100%-16rem)] items-center justify-between bg-[#f6f9ff]/80 px-8 backdrop-blur-xl">
+  <div class="flex items-center gap-4 flex-1">
+    <div class="relative w-full max-w-md">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+      <input class="w-full rounded-md border-none bg-surface-container-highest/40 py-1.5 pl-10 pr-4 text-sm transition-all focus:ring-2 focus:ring-[#0b5f8c]/50" placeholder="Search..." type="text" />
+    </div>
+  </div>
+  <div class="flex items-center gap-6">
+    <div class="flex items-center gap-4 text-on-surface-variant">
+      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+    </div>
+    <div class="h-8 w-px bg-surface-container-highest"></div>
+    <%- include('partials/profile-nav') %>
+  </div>
+</header>
+
+      <form action="/projects/new" method="post">
+        <div class="mx-auto max-w-6xl space-y-12 p-6 pb-32 md:p-10">
+          <section class="space-y-2">
+            <div class="flex items-center gap-2 text-on-surface-variant">
+              <span class="text-[0.6875rem] font-bold uppercase tracking-widest">Editorial Pipeline</span>
+              <span class="material-symbols-outlined text-sm">chevron_right</span>
+              <span class="text-[0.6875rem] font-bold uppercase tracking-widest">Portfolio</span>
+            </div>
+            <h2 class="text-[1.75rem] font-bold tracking-tight text-[#151c22]">Create New Project</h2>
+            <p class="text-sm text-on-surface-variant">Drafting a new entry for your agency portfolio.</p>
+          </section>
+
+          <div class="grid grid-cols-12 gap-8">
+            <div class="col-span-12 space-y-8 lg:col-span-8">
+              <div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-8">
+                <div class="absolute bottom-0 left-0 top-0 w-1 bg-[#ffba25]"></div>
+                <h3 class="mb-6 flex items-center gap-2 text-lg font-bold text-[#151c22]">
+                  <span class="material-symbols-outlined text-[#0b5f8c]">info</span>
+                  Basic Info
+                </h3>
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                  <div class="md:col-span-2">
+                    <label class="mb-2 block text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">Project Title</label>
+                    <input name="title" required class="w-full rounded-md border-none bg-surface-container-highest/40 px-4 py-3 text-sm focus:ring-2 focus:ring-[#0b5f8c]/50" placeholder="e.g. Lumos Digital Rebrand" type="text" />
+                  </div>
+                  <div>
+                    <label class="mb-2 block text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">Category</label>
+                    <input name="category" required class="w-full rounded-md border-none bg-surface-container-highest/40 px-4 py-3 text-sm focus:ring-2 focus:ring-[#0b5f8c]/50" placeholder="e.g. Fintech Solution" type="text" />
+                  </div>
+                  <div>
+                    <label class="mb-2 block text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">Status</label>
+                    <select name="status" class="w-full rounded-md border-none bg-surface-container-highest/40 px-4 py-3 text-sm focus:ring-2 focus:ring-[#0b5f8c]/50">
+                      <% statusOptions.forEach((item) => { %>
+                        <option value="<%= item.value %>"><%= item.label %></option>
+                      <% }) %>
+                    </select>
+                  </div>
+                  <div class="md:col-span-2">
+                    <label class="mb-2 block text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">Cover Image URL</label>
+                    <input name="image" class="w-full rounded-md border-none bg-surface-container-highest/40 px-4 py-3 text-sm focus:ring-2 focus:ring-[#0b5f8c]/50" placeholder="https://..." type="url" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-8">
+                <div class="absolute bottom-0 left-0 top-0 w-1 bg-[#ffba25]"></div>
+                <h3 class="mb-6 flex items-center gap-2 text-lg font-bold text-[#151c22]">
+                  <span class="material-symbols-outlined text-[#0b5f8c]">article</span>
+                  Case Study Narrative
+                </h3>
+                <textarea name="description" class="w-full rounded-xl border border-outline-variant/20 p-6 text-sm leading-relaxed focus:ring-2 focus:ring-[#0b5f8c]/40" placeholder="Start writing the narrative of this transformation..." rows="10"></textarea>
+              </div>
+            </div>
+
+            <div class="col-span-12 space-y-8 lg:col-span-4">
+              <div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-6">
+                <div class="absolute bottom-0 left-0 top-0 w-1 bg-[#ffba25]"></div>
+                <h3 class="mb-4 text-sm font-bold uppercase tracking-widest text-[#151c22]">Categorization</h3>
+                <label class="mb-2 block text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">Service Tags</label>
+                <input name="tags" class="w-full rounded-md border-none bg-surface-container-highest/40 px-3 py-2 text-xs focus:ring-1 focus:ring-[#0b5f8c]/50" placeholder="Branding, UI/UX, API" type="text" />
+                <p class="mt-2 text-[10px] text-on-surface-variant">Separate tags with commas.</p>
+              </div>
+
+              <div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-6">
+                <div class="absolute bottom-0 left-0 top-0 w-1 bg-[#ffba25]"></div>
+                <h3 class="mb-4 text-sm font-bold uppercase tracking-widest text-[#151c22]">Publish Rules</h3>
+                <ul class="space-y-2 text-xs text-on-surface-variant">
+                  <li>Project title and category are required.</li>
+                  <li>If no image is provided, a default cover image is used.</li>
+                  <li>If no tags are provided, Web Development is applied.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="glass-panel fixed bottom-0 left-0 right-0 z-50 flex h-20 items-center justify-between border-t border-outline-variant/10 px-4 md:left-64 md:px-10">
+          <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-[#ffba25]"></span>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Status: Drafting</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <a href="/projects" class="rounded-md px-6 py-2.5 text-sm font-bold text-[#0b5f8c] transition-colors hover:bg-[#0b5f8c]/5">Cancel</a>
+            <button type="submit" class="rounded-md bg-gradient-to-br from-[#0b5f8c] to-[#3378a6] px-8 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#0b5f8c]/20 transition-all hover:scale-[1.02] active:scale-[0.98]">
+              Publish Project
+            </button>
+          </div>
+        </footer>
+      </form>
+    </main>
+  </body>
+</html>

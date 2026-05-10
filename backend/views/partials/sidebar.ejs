@@ -1,0 +1,37 @@
+<!-- Role-Based Sidebar Component -->
+<aside class="fixed left-0 top-0 z-50 flex h-screen w-64 flex-col border-r border-white/5 bg-[#2a3137] py-6 text-white shadow-xl max-md:hidden">
+  <div class="mb-10 px-6">
+    <div class="flex items-center gap-3">
+      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-container">
+        <span class="material-symbols-outlined text-lg text-white">layers</span>
+      </div>
+      <div>
+        <h1 class="text-lg font-bold tracking-tighter"><%= appName %></h1>
+        <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400"><%= appTagline %></p>
+      </div>
+    </div>
+  </div>
+  
+  <nav class="flex-1 px-3 space-y-1">
+    <% 
+    // Role-based navigation filtering
+    const roleBasedItems = [];
+    if (typeof userRole !== 'undefined' && userRole === 'EDITOR') {
+      // Editors can only access Blog (no Dashboard)
+      roleBasedItems.push(
+        { label: 'Blog', icon: 'edit_note', href: '/blogs', active: navigationItems.find(item => item.href === '/blogs')?.active || false }
+      );
+    } else {
+      // SUPER_ADMIN and ADMIN can access all pages
+      roleBasedItems.push(...navigationItems);
+    }
+    
+    roleBasedItems.forEach((item) => { %>
+      <a href="<%= item.href %>" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium tracking-tight transition-all duration-200 hover:bg-white/5 hover:text-white <%= item.active ? 'bg-[#0b5f8c]/20 text-[#dce3eb] backdrop-blur-md font-semibold scale-95' : 'text-slate-400' %>">
+        <span class="material-symbols-outlined"><%= item.icon %></span>
+        <span><%= item.label %></span>
+      </a>
+    <% }) %>
+  </nav>
+  
+  </aside>

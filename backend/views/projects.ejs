@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %> | <%= appName %></title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'surface-variant': '#dce3eb',
+              'on-tertiary': '#ffffff',
+              'inverse-surface': '#2a3137',
+              'surface-dim': '#d4dbe3',
+              'on-secondary-container': '#6d4d00',
+              'secondary-fixed': '#ffdea8',
+              background: '#f6f9ff',
+              'on-primary-fixed': '#001e30',
+              'outline-variant': '#c0c7d0',
+              'on-secondary-fixed-variant': '#5e4200',
+              primary: '#0b5f8c',
+              'surface-bright': '#f6f9ff',
+              'on-tertiary-container': '#f5f9ff',
+              'tertiary-fixed-dim': '#c0c7cf',
+              'tertiary-fixed': '#dce3eb',
+              'surface-container': '#e8eff7',
+              'on-tertiary-fixed': '#151c22',
+              'inverse-primary': '#8ecdff',
+              surface: '#f6f9ff',
+              'primary-container': '#3378a6',
+              'on-background': '#151c22',
+              outline: '#71787f',
+              error: '#ba1a1a',
+              'on-error-container': '#93000a',
+              'tertiary-container': '#6c737a',
+              'on-primary-container': '#f6f9ff',
+              'surface-container-lowest': '#ffffff',
+              'secondary-fixed-dim': '#ffba25',
+              'surface-container-highest': '#dce3eb',
+              'primary-fixed': '#cbe6ff',
+              'primary-fixed-dim': '#8ecdff',
+              'on-primary-fixed-variant': '#004b71',
+              'on-error': '#ffffff',
+              secondary: '#7c5800',
+              'on-surface': '#151c22',
+              'surface-container-high': '#e2e9f1',
+              'inverse-on-surface': '#ebf1fa',
+              'secondary-container': '#ffba25',
+              'on-secondary': '#ffffff',
+              'error-container': '#ffdad6',
+              'on-tertiary-fixed-variant': '#40484e',
+              'on-surface-variant': '#40484e',
+              'on-secondary-fixed': '#271900',
+              'surface-tint': '#156491',
+              'surface-container-low': '#edf4fd',
+              'on-primary': '#ffffff',
+              tertiary: '#535b61'
+            },
+            borderRadius: {
+              DEFAULT: '0.125rem',
+              lg: '0.25rem',
+              xl: '0.5rem',
+              full: '0.75rem'
+            },
+            fontFamily: {
+              headline: ['Inter'],
+              body: ['Inter'],
+              label: ['Inter']
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+
+      .no-borders {
+        border: none !important;
+      }
+
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(24px);
+      }
+    </style>
+  </head>
+  <body class="bg-background font-body text-on-surface antialiased">
+    <aside class="fixed left-0 top-0 z-50 flex h-screen w-64 flex-col border-r border-white/5 bg-[#2a3137] py-6 text-white shadow-xl max-md:hidden no-borders">
+      <div class="mb-10 px-6">
+        <div class="flex items-center gap-3">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-container">
+            <span class="material-symbols-outlined text-lg text-white">layers</span>
+          </div>
+          <div>
+            <h1 class="text-lg font-bold tracking-tighter"><%= appName %></h1>
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400"><%= appTagline %></p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-3 space-y-1">
+        <% navigationItems.forEach((item) => { %>
+          <a
+            href="<%= item.href %>"
+            class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium tracking-tight transition-all duration-200 hover:bg-white/5 hover:text-white <%= item.active ? 'bg-[#0b5f8c]/20 text-[#dce3eb] backdrop-blur-md font-semibold scale-95' : 'text-slate-400' %>"
+          >
+            <span class="material-symbols-outlined"><%= item.icon %></span>
+            <span><%= item.label %></span>
+          </a>
+        <% }) %>
+      </nav>
+
+    </aside>
+
+    <header class="fixed right-0 top-0 z-40 flex h-16 w-[calc(100%-16rem)] items-center justify-between bg-[#f6f9ff]/80 px-8 backdrop-blur-xl">
+  <div class="flex items-center gap-4 flex-1">
+    <div class="relative w-full max-w-md">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+      <input class="w-full rounded-md border-none bg-surface-container-highest/40 py-1.5 pl-10 pr-4 text-sm transition-all focus:ring-2 focus:ring-[#0b5f8c]/50" placeholder="Search..." type="text" />
+    </div>
+  </div>
+  <div class="flex items-center gap-6">
+    <div class="flex items-center gap-4 text-on-surface-variant">
+      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+    </div>
+    <div class="h-8 w-px bg-surface-container-highest"></div>
+    <%- include('partials/profile-nav') %>
+  </div>
+</header>
+
+    <main class="mx-auto max-w-[1600px] px-4 pb-12 pt-20 md:ml-64 md:px-12 md:pb-16 md:pt-28">
+      <div class="mb-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <div class="mb-4 flex items-center gap-2 text-[0.6875rem] font-bold uppercase tracking-widest text-secondary">
+            <span class="h-[2px] w-8 bg-secondary-container"></span>
+            Internal Directory
+          </div>
+          <h2 class="mb-2 text-3xl font-extrabold leading-tight tracking-tighter text-on-surface">Portfolio Collective</h2>
+          
+        </div>
+        <a href="/projects/new" class="flex items-center gap-3 rounded-md bg-gradient-to-br from-primary to-primary-container px-6 py-3.5 font-bold text-white shadow-lg shadow-primary/20 transition-transform hover:scale-[1.02] active:scale-95 md:px-8 md:py-4">
+          <span class="material-symbols-outlined">add</span>
+          Add New Project
+        </a>
+      </div>
+
+      <div class="mb-8 flex items-center justify-between border-b border-outline-variant/10 pb-4">
+        <div class="flex gap-6 overflow-x-auto sm:gap-10">
+          <button class="relative pb-4 text-sm <%= activeTab === 'All Projects' ? 'font-bold text-primary' : 'font-medium text-on-surface-variant transition-colors hover:text-on-surface' %>" onclick="showTab('All Projects')">All Projects
+            <% if (activeTab === 'All Projects') { %><span class="absolute bottom-0 left-0 h-0.5 w-full bg-primary"></span><% } %>
+          </button>
+          <button class="relative pb-4 text-sm <%= activeTab === 'Featured' ? 'font-bold text-primary' : 'font-medium text-on-surface-variant transition-colors hover:text-on-surface' %>" onclick="showTab('Featured')">Featured
+            <% if (activeTab === 'Featured') { %><span class="absolute bottom-0 left-0 h-0.5 w-full bg-primary"></span><% } %>
+          </button>
+          <button class="relative pb-4 text-sm <%= activeTab === 'Archived' ? 'font-bold text-primary' : 'font-medium text-on-surface-variant transition-colors hover:text-on-surface' %>" onclick="showTab('Archived')">Archived
+            <% if (activeTab === 'Archived') { %><span class="absolute bottom-0 left-0 h-0.5 w-full bg-primary"></span><% } %>
+          </button>
+          <button class="relative pb-4 text-sm <%= activeTab === 'Table' ? 'font-bold text-primary' : 'font-medium text-on-surface-variant transition-colors hover:text-on-surface' %>" onclick="showTab('Table')">Table
+            <% if (activeTab === 'Table') { %><span class="absolute bottom-0 left-0 h-0.5 w-full bg-primary"></span><% } %>
+          </button>
+        </div>
+      </div>
+
+      <div id="tab-content-all" style="display: <%= activeTab === 'All Projects' ? 'block' : 'none' %>">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          <% projects.forEach((project) => { %>
+            <%- include('partials/project-card', { project }) %>
+          <% }) %>
+        </div>
+      </div>
+      <div id="tab-content-featured" style="display: <%= activeTab === 'Featured' ? 'block' : 'none' %>">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          <% featuredProjects.forEach((project) => { %>
+            <%- include('partials/project-card', { project }) %>
+          <% }) %>
+        </div>
+      </div>
+      <div id="tab-content-archived" style="display: <%= activeTab === 'Archived' ? 'block' : 'none' %>">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          <% archivedProjects.forEach((project) => { %>
+            <%- include('partials/project-card', { project }) %>
+          <% }) %>
+        </div>
+      </div>
+      <div id="tab-content-table" style="display: <%= activeTab === 'Table' ? 'block' : 'none' %>">
+        <div class="overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container-lowest">
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-surface-container-low border-b border-outline-variant/10">
+                <tr>
+                  <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-widest text-on-surface-variant">Project Name</th>
+                  <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-widest text-on-surface-variant">Category</th>
+                  <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-widest text-on-surface-variant">Status</th>
+                  <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-widest text-on-surface-variant">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/10">
+                <% projects.forEach((project) => { %>
+                  <tr class="hover:bg-surface-container-low/50 transition-colors">
+                    <td class="px-6 py-4">
+                      <div class="flex items-center gap-3">
+                        <img class="h-10 w-10 rounded-lg object-cover" src="<%= project.image %>" alt="<%= project.title %>" />
+                        <div>
+                          <p class="font-medium text-on-surface"><%= project.title %></p>
+                          <p class="text-xs text-on-surface-variant"><%= (project.description || 'No description available').substring(0, 50) %>...</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span class="inline-flex rounded-full bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary"><%= project.category || 'General' %></span>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span class="inline-flex rounded-full <%= project.status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' %> px-2.5 py-1 text-xs font-bold"><%= project.status || 'Active' %></span>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex items-center gap-2">
+                        <a href="/projects/<%= project.slug %>/edit" class="rounded-md p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-primary">
+                          <span class="material-symbols-outlined text-sm">edit</span>
+                        </a>
+                        <a href="/projects/<%= project.slug %>" class="rounded-md p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-primary">
+                          <span class="material-symbols-outlined text-sm">visibility</span>
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        function showTab(tab) {
+          window.location.search = '?tab=' + encodeURIComponent(tab);
+        }
+
+        function toggleProfileDropdown() {
+          const dropdown = document.getElementById('profileDropdown');
+          dropdown.classList.toggle('hidden');
+          
+          // Close dropdown when clicking outside
+          document.addEventListener('click', function closeDropdown(e) {
+            if (!e.target.closest('#profileDropdown') && !e.target.closest('button')) {
+              dropdown.classList.add('hidden');
+              document.removeEventListener('click', closeDropdown);
+            }
+          });
+        }
+      </script>
+
+      <div class="mt-16 flex items-center justify-center gap-4">
+        <button class="flex h-10 w-10 items-center justify-center rounded-full bg-surface-container-low text-on-surface-variant transition-colors hover:bg-surface-container-high">
+          <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+        <div class="flex gap-2">
+          <button class="flex h-10 w-10 items-center justify-center rounded-full bg-primary font-bold text-white">1</button>
+          <button class="flex h-10 w-10 items-center justify-center rounded-full font-medium transition-colors hover:bg-surface-container-low">2</button>
+          <button class="flex h-10 w-10 items-center justify-center rounded-full font-medium transition-colors hover:bg-surface-container-low">3</button>
+        </div>
+        <button class="flex h-10 w-10 items-center justify-center rounded-full bg-surface-container-low text-on-surface-variant transition-colors hover:bg-surface-container-high">
+          <span class="material-symbols-outlined">chevron_right</span>
+        </button>
+      </div>
+    </main>
+  </body>
+</html>

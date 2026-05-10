@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %> | <%= appName %></title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'surface-variant': '#dce3eb',
+              'on-tertiary': '#ffffff',
+              'inverse-surface': '#2a3137',
+              'surface-dim': '#d4dbe3',
+              'on-secondary-container': '#6d4d00',
+              'secondary-fixed': '#ffdea8',
+              background: '#f6f9ff',
+              'on-primary-fixed': '#001e30',
+              'outline-variant': '#c0c7d0',
+              'on-secondary-fixed-variant': '#5e4200',
+              primary: '#0b5f8c',
+              'surface-bright': '#f6f9ff',
+              'on-tertiary-container': '#f5f9ff',
+              'tertiary-fixed-dim': '#c0c7cf',
+              'tertiary-fixed': '#dce3eb',
+              'surface-container': '#e8eff7',
+              'on-tertiary-fixed': '#151c22',
+              'inverse-primary': '#8ecdff',
+              surface: '#f6f9ff',
+              'primary-container': '#3378a6',
+              'on-background': '#151c22',
+              outline: '#71787f',
+              error: '#ba1a1a',
+              'on-error-container': '#93000a',
+              'tertiary-container': '#6c737a',
+              'on-primary-container': '#f6f9ff',
+              'surface-container-lowest': '#ffffff',
+              'secondary-fixed-dim': '#ffba25',
+              'surface-container-highest': '#dce3eb',
+              'primary-fixed': '#cbe6ff',
+              'primary-fixed-dim': '#8ecdff',
+              'on-primary-fixed-variant': '#004b71',
+              'on-error': '#ffffff',
+              secondary: '#7c5800',
+              'on-surface': '#151c22',
+              'surface-container-high': '#e2e9f1',
+              'inverse-on-surface': '#ebf1fa',
+              'secondary-container': '#ffba25',
+              'on-secondary': '#ffffff',
+              'error-container': '#ffdad6',
+              'on-tertiary-fixed-variant': '#40484e',
+              'on-surface-variant': '#40484e',
+              'on-secondary-fixed': '#271900',
+              'surface-tint': '#156491',
+              'surface-container-low': '#edf4fd',
+              'on-primary': '#ffffff',
+              tertiary: '#535b61'
+            },
+            borderRadius: {
+              DEFAULT: '0.125rem',
+              lg: '0.25rem',
+              xl: '0.5rem',
+              full: '0.75rem'
+            },
+            fontFamily: {
+              headline: ['Inter'],
+              body: ['Inter'],
+              label: ['Inter']
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+
+      .no-borders {
+        border: none !important;
+      }
+    </style>
+  </head>
+  <body class="bg-background font-body text-on-surface antialiased">
+    <aside class="fixed left-0 top-0 z-50 flex h-screen w-64 flex-col border-r border-white/5 bg-[#2a3137] py-6 text-white shadow-xl max-md:hidden no-borders">
+      <div class="mb-10 px-6">
+        <div class="flex items-center gap-3">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-container">
+            <span class="material-symbols-outlined text-lg text-white">layers</span>
+          </div>
+          <div>
+            <h1 class="text-lg font-bold tracking-tighter"><%= appName %></h1>
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400"><%= appTagline %></p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-3 space-y-1">
+        <% navigationItems.forEach((item) => { %>
+          <a
+            href="<%= item.href %>"
+            class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium tracking-tight transition-all duration-200 hover:bg-white/5 hover:text-white <%= item.active ? 'bg-[#0b5f8c]/20 text-[#dce3eb] backdrop-blur-md font-semibold scale-95' : 'text-slate-400' %>"
+          >
+            <span class="material-symbols-outlined"><%= item.icon %></span>
+            <span><%= item.label %></span>
+          </a>
+        <% }) %>
+      </nav>
+
+    </aside>
+
+    <main class="ml-64 min-h-screen">
+      <header class="fixed right-0 top-0 z-40 flex h-16 w-[calc(100%-16rem)] items-center justify-between bg-[#f6f9ff]/80 px-8 backdrop-blur-xl">
+  <div class="flex items-center gap-4 flex-1">
+    <div class="relative w-full max-w-md">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+      <input class="w-full rounded-md border-none bg-surface-container-highest/40 py-1.5 pl-10 pr-4 text-sm transition-all focus:ring-2 focus:ring-[#0b5f8c]/50" placeholder="Search..." type="text" />
+    </div>
+  </div>
+  <div class="flex items-center gap-6">
+    <div class="flex items-center gap-4 text-on-surface-variant">
+      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+    </div>
+    <div class="h-8 w-px bg-surface-container-highest"></div>
+    <%- include('partials/profile-nav') %>
+  </div>
+</header>
+
+      <section class="mx-auto max-w-7xl px-12 pb-16 pt-24">
+        <div class="mb-12 flex items-end justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-[0.6875rem] font-bold uppercase tracking-widest text-secondary">
+              <span class="h-[2px] w-8 bg-secondary-container"></span>
+              Internal Directory
+            </div>
+            <h1 class="text-[1.75rem] font-extrabold leading-tight tracking-tighter text-on-surface">Team Collective</h1>
+          </div>
+          <a href="/team/new" class="flex items-center gap-2 rounded-md bg-gradient-to-br from-primary to-primary-container px-6 py-3 text-sm font-bold text-on-primary shadow-lg shadow-primary/20 transition-transform hover:scale-[1.02] active:scale-95">
+            <span class="material-symbols-outlined text-lg">person_add</span>
+            New Member
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <% teamMembers.forEach((member) => { %>
+            <article class="group relative flex flex-col items-start rounded-xl bg-surface-container-lowest p-6 transition-all duration-300 hover:shadow-2xl hover:shadow-on-surface/5 <%= member.highlighted ? 'border-l-4 border-secondary-container' : 'border-l-4 border-transparent hover:border-secondary-container' %>">
+              <div class="relative mb-6">
+                <div class="absolute inset-0 rounded-xl bg-primary/10 blur-lg transition-all group-hover:blur-xl"></div>
+                <img alt="<%= member.name %>" class="relative z-10 h-20 w-20 rounded-xl border-2 border-white object-cover" src="<%= member.image %>" />
+              </div>
+              <div class="mb-4 space-y-1">
+                <h3 class="text-lg font-bold tracking-tight text-on-surface"><%= member.name %></h3>
+                <p class="text-[0.6875rem] font-extrabold uppercase tracking-widest text-primary"><%= member.role %></p>
+              </div>
+              <p class="mb-8 flex-grow text-sm leading-relaxed text-on-surface-variant"><%= member.bio %></p>
+              <div class="mt-auto flex items-center gap-3">
+                <a class="group/link flex items-center gap-1 border-b-2 border-transparent text-sm font-bold text-on-surface transition-all hover:border-secondary-container" href="/team/<%= member.id %>/edit">
+                  Edit Profile
+                  <span class="material-symbols-outlined text-base transition-transform group-hover/link:translate-x-1">arrow_right_alt</span>
+                </a>
+                <form action="/team/<%= member.id %>/delete" method="post" onsubmit="return confirm('Delete this team member?')">
+                  <button type="submit" class="rounded-md border border-error/30 px-2.5 py-1 text-[11px] font-bold text-error transition-colors hover:bg-error/10">Delete</button>
+                </form>
+              </div>
+            </article>
+          <% }) %>
+
+          <article class="group relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-outline-variant/30 p-6 text-center transition-all hover:bg-surface-container-low">
+            <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-surface-container-highest text-on-surface-variant transition-transform group-hover:scale-110">
+              <span class="material-symbols-outlined text-3xl">add_circle</span>
+            </div>
+            <h3 class="text-sm font-bold text-on-surface">Expand the Collective</h3>
+            <p class="mt-1 px-4 text-xs text-on-surface-variant">Ready to bring on new editorial talent?</p>
+            <a href="/team/new" class="mt-4 text-[0.6875rem] font-extrabold uppercase tracking-widest text-primary transition-colors hover:text-primary-container">Send Invitation</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function toggleProfileDropdown() {
+        const dropdown = document.getElementById('profileDropdown');
+        dropdown.classList.toggle('hidden');
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function closeDropdown(e) {
+          if (!e.target.closest('#profileDropdown') && !e.target.closest('button')) {
+            dropdown.classList.add('hidden');
+            document.removeEventListener('click', closeDropdown);
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

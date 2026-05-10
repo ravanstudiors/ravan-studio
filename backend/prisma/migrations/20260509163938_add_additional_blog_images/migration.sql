@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "Blog" ADD COLUMN "image2Url" TEXT;
+ALTER TABLE "Blog" ADD COLUMN "image3Url" TEXT;
+ALTER TABLE "Blog" ADD COLUMN "image4Url" TEXT;

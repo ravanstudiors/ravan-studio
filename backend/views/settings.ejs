@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %> | <%= appName %></title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              background: '#f6f9ff',
+              primary: '#0b5f8c',
+              secondary: '#7c5800',
+              'primary-container': '#3378a6',
+              'secondary-container': '#ffba25',
+              'on-secondary-container': '#6d4d00',
+              'surface-container-lowest': '#ffffff',
+              'surface-container-highest': '#dce3eb',
+              'surface-container-high': '#e2e9f1',
+              'surface-container-low': '#edf4fd',
+              'on-surface': '#151c22',
+              'on-surface-variant': '#40484e',
+              outline: '#71787f'
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface">
+    <%- include('partials/sidebar') %>
+
+    <header class="fixed right-0 top-0 z-40 flex h-16 w-[calc(100%-16rem)] items-center justify-between bg-[#f6f9ff]/80 px-8 backdrop-blur-xl">
+  <div class="flex items-center gap-4 flex-1">
+    <div class="relative w-full max-w-md">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+      <input class="w-full rounded-md border-none bg-surface-container-highest/40 py-1.5 pl-10 pr-4 text-sm transition-all focus:ring-2 focus:ring-[#0b5f8c]/50" placeholder="Search..." type="text" />
+    </div>
+  </div>
+  <div class="flex items-center gap-6">
+    <div class="flex items-center gap-4 text-on-surface-variant">
+      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+    </div>
+    <div class="h-8 w-px bg-surface-container-highest"></div>
+    <%- include('partials/profile-nav') %>
+  </div>
+</header>
+
+    <main class="ml-64 mt-16 min-h-screen p-10">
+      <div class="mb-10 flex items-end justify-between">
+        <div>
+          <div class="flex items-center gap-2 text-[0.6875rem] font-bold uppercase tracking-widest text-secondary">
+            <span class="h-[2px] w-8 bg-secondary-container"></span>
+            Configuration
+          </div>
+          <h2 class="text-[1.75rem] font-extrabold leading-tight tracking-tighter text-on-surface">Settings</h2>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-4xl">
+        <form action="/settings" method="POST" class="space-y-8">
+          <!-- General Settings Section -->
+          <section class="rounded-xl border border-surface-container-highest/20 bg-surface-container-lowest p-8">
+            <h3 class="mb-6 flex items-center gap-3 text-lg font-semibold text-on-surface">
+              <span class="material-symbols-outlined text-primary">settings</span>
+              General Settings
+            </h3>
+            
+            <div class="space-y-6">
+              <!-- Admin Email -->
+              <div>
+                <label for="adminEmail" class="mb-2 block text-sm font-medium text-on-surface">
+                  Admin Email
+                </label>
+                <div class="relative">
+                  <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">email</span>
+                  <input 
+                    type="email" 
+                    id="adminEmail" 
+                    name="adminEmail"
+                    value="<%= settings?.adminEmail || '' %>"
+                    class="w-full rounded-lg border border-surface-container-highest/30 bg-surface-container-low py-3 pl-10 pr-4 text-sm transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    placeholder="admin@example.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              <!-- Timezone -->
+              <div>
+                <label for="timezone" class="mb-2 block text-sm font-medium text-on-surface">
+                  Time Zone
+                </label>
+                <div class="relative">
+                  <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">schedule</span>
+                  <select 
+                    id="timezone" 
+                    name="timezone"
+                    class="w-full appearance-none rounded-lg border border-surface-container-highest/30 bg-surface-container-low py-3 pl-10 pr-10 text-sm transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  >
+                    <option value="UTC" <%= settings?.timezone === 'UTC' ? 'selected' : '' %>>UTC (Coordinated Universal Time)</option>
+                    <option value="America/New_York" <%= settings?.timezone === 'America/New_York' ? 'selected' : '' %>>Eastern Time (ET)</option>
+                    <option value="America/Chicago" <%= settings?.timezone === 'America/Chicago' ? 'selected' : '' %>>Central Time (CT)</option>
+                    <option value="America/Denver" <%= settings?.timezone === 'America/Denver' ? 'selected' : '' %>>Mountain Time (MT)</option>
+                    <option value="America/Los_Angeles" <%= settings?.timezone === 'America/Los_Angeles' ? 'selected' : '' %>>Pacific Time (PT)</option>
+                    <option value="Europe/London" <%= settings?.timezone === 'Europe/London' ? 'selected' : '' %>>London (GMT)</option>
+                    <option value="Europe/Paris" <%= settings?.timezone === 'Europe/Paris' ? 'selected' : '' %>>Paris (CET)</option>
+                    <option value="Asia/Tokyo" <%= settings?.timezone === 'Asia/Tokyo' ? 'selected' : '' %>>Tokyo (JST)</option>
+                    <option value="Asia/Shanghai" <%= settings?.timezone === 'Asia/Shanghai' ? 'selected' : '' %>>Shanghai (CST)</option>
+                  </select>
+                  <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">arrow_drop_down</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Social Media Links Section -->
+          <section class="rounded-xl border border-surface-container-highest/20 bg-surface-container-lowest p-8">
+            <h3 class="mb-6 flex items-center gap-3 text-lg font-semibold text-on-surface">
+              <span class="material-symbols-outlined text-primary">share</span>
+              Social Media Links
+            </h3>
+            
+            <div class="space-y-6">
+              <!-- Website -->
+              <div>
+                <label for="website" class="mb-2 block text-sm font-medium text-on-surface">
+                  Website
+                </label>
+                <div class="relative">
+                  <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">language</span>
+                  <input 
+                    type="url" 
+                    id="website" 
+                    name="website"
+                    value="<%= settings?.socialLinks?.website || '' %>"
+                    class="w-full rounded-lg border border-surface-container-highest/30 bg-surface-container-low py-3 pl-10 pr-4 text-sm transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    placeholder="https://example.com"
+                  />
+                </div>
+              </div>
+
+              <!-- Facebook -->
+              <div>
+                <label for="facebook" class="mb-2 block text-sm font-medium text-on-surface">
+                  Facebook
+                </label>
+                <div class="relative">
+                  <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">thumb_up</span>
+                  <input 
+                    type="url" 
+                    id="facebook" 
+                    name="facebook"
+                    value="<%= settings?.socialLinks?.facebook || '' %>"
+                    class="w-full rounded-lg border border-surface-container-highest/30 bg-surface-container-low py-3 pl-10 pr-4 text-sm transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    placeholder="https://facebook.com/yourpage"
+                  />
+                </div>
+              </div>
+
+              <!-- LinkedIn -->
+              <div>
+                <label for="linkedin" class="mb-2 block text-sm font-medium text-on-surface">
+                  LinkedIn
+                </label>
+                <div class="relative">
+                  <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">work</span>
+                  <input 
+                    type="url" 
+                    id="linkedin" 
+                    name="linkedin"
+                    value="<%= settings?.socialLinks?.linkedin || '' %>"
+                    class="w-full rounded-lg border border-surface-container-highest/30 bg-surface-container-low py-3 pl-10 pr-4 text-sm transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    placeholder="https://linkedin.com/company/yourcompany"
+                  />
+                </div>
+              </div>
+
+              <!-- Instagram -->
+              <div>
+                <label for="instagram" class="mb-2 block text-sm font-medium text-on-surface">
+                  Instagram
+                </label>
+                <div class="relative">
+                  <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">photo_camera</span>
+                  <input 
+                    type="url" 
+                    id="instagram" 
+                    name="instagram"
+                    value="<%= settings?.socialLinks?.instagram || '' %>"
+                    class="w-full rounded-lg border border-surface-container-highest/30 bg-surface-container-low py-3 pl-10 pr-4 text-sm transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    placeholder="https://instagram.com/yourprofile"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Notifications Section -->
+          <section class="rounded-xl border border-surface-container-highest/20 bg-surface-container-lowest p-8">
+            <h3 class="mb-6 flex items-center gap-3 text-lg font-semibold text-on-surface">
+              <span class="material-symbols-outlined text-primary">notifications</span>
+              Notifications
+            </h3>
+            
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="font-medium text-on-surface">Enable Notifications</h4>
+                  <p class="text-sm text-on-surface-variant">Receive system notifications and alerts</p>
+                </div>
+                <label class="relative inline-flex cursor-pointer items-center">
+                  <input 
+                    type="checkbox" 
+                    name="notificationsEnabled"
+                    class="peer sr-only"
+                    <%= settings?.notificationsEnabled ? 'checked' : '' %>
+                  />
+                  <div class="peer h-6 w-11 rounded-full bg-surface-container-highest/30 transition-colors peer-checked:bg-primary peer-focus:ring-2 peer-focus:ring-primary/20 peer-focus:ring-offset-2"></div>
+                  <div class="peer absolute left-[2px] top-[2px] h-5 w-5 rounded-full bg-white transition-transform peer-checked:translate-x-5"></div>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Save Button -->
+          <div class="flex justify-end">
+            <button 
+              type="submit"
+              class="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-white transition-colors hover:bg-primary-container focus:outline-none focus:ring-2 focus:ring-primary/20 focus:ring-offset-2"
+            >
+              <span class="material-symbols-outlined">save</span>
+              Save Settings
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

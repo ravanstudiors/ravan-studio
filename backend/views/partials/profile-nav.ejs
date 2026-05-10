@@ -1,0 +1,53 @@
+<div class="relative">
+  <button 
+    onclick="toggleProfileDropdown()" 
+    class="flex items-center gap-2 rounded-lg p-1 transition-colors hover:bg-surface-container-highest"
+  >
+    <img
+      alt="User Profile"
+      class="h-9 w-9 rounded-full object-cover ring-2 ring-surface-container"
+      src="<%= admin && admin.imageUrl ? admin.imageUrl : (admin && admin.name ? 'https://ui-avatars.com/api/?name=' + admin.name : 'https://ui-avatars.com/api/?name=Admin') %>"
+    />
+    <span class="material-symbols-outlined text-sm text-on-surface-variant">expand_more</span>
+  </button>
+  
+  <!-- Profile Dropdown Menu -->
+  <div id="profileDropdown" class="absolute right-0 top-full mt-2 hidden w-56 rounded-xl bg-surface-container-lowest shadow-xl ring-1 ring-black/5">
+    <div class="p-2">
+      <a href="/profile/view" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-on-surface transition-colors hover:bg-surface-container-high">
+        <span class="material-symbols-outlined">person</span>
+        View Profile
+      </a>
+      <% if (typeof userRole !== 'undefined' && userRole === 'SUPER_ADMIN') { %>
+      <a href="/profile/add-user" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-on-surface transition-colors hover:bg-surface-container-high">
+        <span class="material-symbols-outlined">person_add</span>
+        Add User
+      </a>
+      <a href="/profile/users" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-on-surface transition-colors hover:bg-surface-container-high">
+        <span class="material-symbols-outlined">group</span>
+        User List
+      </a>
+      <% } %>
+      <div class="my-1 border-t border-outline-variant/20"></div>
+      <a href="/auth/logout" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-error transition-colors hover:bg-error-container/20">
+        <span class="material-symbols-outlined">logout</span>
+        Log out
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleProfileDropdown() {
+  const dropdown = document.getElementById('profileDropdown');
+  dropdown.classList.toggle('hidden');
+  
+  // Close dropdown when clicking outside
+  document.addEventListener('click', function closeDropdown(e) {
+    if (!e.target.closest('#profileDropdown') && !e.target.closest('button')) {
+      dropdown.classList.add('hidden');
+      document.removeEventListener('click', closeDropdown);
+    }
+  });
+}
+</script>

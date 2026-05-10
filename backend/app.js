@@ -1,0 +1,483 @@
+const express = require('express');
+const path = require('path');
+const session = require('express-session');
+const bcrypt = require('bcryptjs');
+const cors = require('cors');
+
+// Route Imports
+const projectRoutes = require('./routes/projects');
+const teamRoutes = require('./routes/team');
+const blogRoutes = require('./routes/blogs');
+const serviceRoutes = require('./routes/services');
+const authRoutes = require('./routes/auth'); 
+const clientRoutes = require('./routes/clients');
+const profileRoutes = require('./routes/profile');
+
+// Data and DB Imports
+const { navigationItems } = require('./data/projects');
+const prisma = require('./lib/prisma');
+const { startEmailPolling } = require('./lib/emailPolling');
+
+const app = express();
+const port = process.env.PORT || 3002;
+
+// View Engine Setup
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+
+// Middleware
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
+
+// CORS Configuration for frontend API calls
+app.use(cors({
+  origin: function(origin, callback) {
+    const allowedOrigins = [
+      'http://localhost:3000',
+      'http://localhost:3001',
+      'http://localhost:3002',
+      'http://127.0.0.1:3000',
+      'http://127.0.0.1:3001',
+      'http://127.0.0.1:3002',
+      process.env.FRONTEND_URL
+    ].filter(Boolean);
+    
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
+// 1. Session configuration
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'your-secret-key-change-in-production',
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    secure: false, 
+    maxAge: 24 * 60 * 60 * 1000 
+  }
+}));
+
+// 2. Global User Middleware
+// This automatically injects user data into ALL EJS views
+app.use(async (req, res, next) => {
+  res.locals.appName = 'Ravan Studio';
+  res.locals.appTagline = '';
+  
+  if (req.session && req.session.adminId) {
+    try {
+      const admin = await prisma.admin.findUnique({
+        where: { id: req.session.adminId }
+      });
+      res.locals.admin = admin;
+      res.locals.userRole = req.session.role;
+    } catch (error) {
+      console.error("Global Middleware Error:", error);
+      res.locals.admin = null;
+      res.locals.userRole = null;
+    }
+  } else {
+    res.locals.admin = null;
+    res.locals.userRole = null;
+  }
+  next();
+});
+
+// Helper for navigation with role-based filtering
+const withDashboardNav = (role) => {
+  const allItems = navigationItems.map(item => ({
+    ...item,
+    active: item.href === '/dashboard'
+  }));
+  
+  // Filter navigation items based on user role
+  if (role === 'EDITOR') {
+    // Editors can only access blog-related pages (no dashboard)
+    return allItems.filter(item => 
+      item.href === '/blogs'
+    );
+  }
+  
+  // SUPER_ADMIN and ADMIN can access all pages
+  return allItems;
+};
+
+// Helper for role-based navigation filtering
+const getNavigationItems = (currentPath, userRole) => {
+  const allItems = navigationItems.map(item => ({
+    ...item,
+    active: item.href === currentPath
+  }));
+  
+  // Filter navigation items based on user role
+  if (userRole === 'EDITOR') {
+    // Editors can only access blog-related pages
+    return allItems.filter(item => 
+      item.href === '/dashboard' || 
+      item.href === '/blogs'
+    );
+  }
+  
+  // SUPER_ADMIN and ADMIN can access all pages
+  return allItems;
+};
+
+// Auth Guard Middleware
+function requireAuth(req, res, next) {
+  if (req.session && req.session.adminId) {
+    next();
+  } else {
+    res.redirect('/auth/login'); // Pointing to the common auth path
+  }
+}
+
+// Role Authorization Middleware
+function authorize(roles = []) {
+  return (req, res, next) => {
+    if (!req.session.role || !roles.includes(req.session.role)) {
+      return res.status(403).render('error', {
+        pageTitle: 'Forbidden',
+        message: 'You do not have permission to access this resource.',
+        appName: req.app.locals.appName || 'Agency Backend',
+        userRole: req.session ? req.session.role : null
+      });
+    }
+    next();
+  };
+}
+
+// Routes
+// Using the imported authRoutes constant
+app.use('/auth', authRoutes); 
+app.use('/blogs', requireAuth, authorize(['SUPER_ADMIN', 'ADMIN', 'EDITOR']), blogRoutes);
+app.use('/profile', requireAuth, profileRoutes);
+
+// Admin and Super Admin only areas
+app.use('/projects', requireAuth, authorize(['SUPER_ADMIN', 'ADMIN']), projectRoutes);
+app.use('/team', requireAuth, authorize(['SUPER_ADMIN', 'ADMIN']), teamRoutes);
+app.use('/services', requireAuth, authorize(['SUPER_ADMIN', 'ADMIN']), serviceRoutes);
+app.use('/clients', requireAuth, authorize(['SUPER_ADMIN', 'ADMIN']), clientRoutes);
+
+// Serve uploaded images specifically
+app.get('/uploads/:filename', (req, res) => {
+  const filename = req.params.filename;
+  const filePath = path.join(__dirname, 'public', 'uploads', filename);
+  
+  // Check if file exists
+  if (require('fs').existsSync(filePath)) {
+    // Set proper content type based on file extension
+    const ext = path.extname(filename).toLowerCase();
+    const contentType = {
+      '.jpg': 'image/jpeg',
+      '.jpeg': 'image/jpeg',
+      '.png': 'image/png',
+      '.gif': 'image/gif',
+      '.webp': 'image/webp',
+      '.jfif': 'image/jpeg'
+    }[ext] || 'application/octet-stream';
+    
+    res.setHeader('Content-Type', contentType);
+    res.sendFile(filePath);
+  } else {
+    res.status(404).send('Image not found');
+  }
+});
+
+// Public API endpoint for published blogs (no auth required)
+app.get('/api/blogs', async (req, res) => {
+  try {
+    const pageSize = parseInt(req.query.pageSize) || 8;
+    const rawPage = Number.parseInt(req.query.page, 10);
+    const currentPage = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
+    const category = req.query.category || '';
+
+    // Build where clause for published blogs only
+    const whereClause = { status: 'PUBLISHED' };
+    if (category && category !== 'all' && category !== '') {
+      whereClause.category = category;
+    }
+
+    const totalBlogs = await prisma.blog.count({ where: whereClause });
+    const totalPages = Math.max(1, Math.ceil(totalBlogs / pageSize));
+    const safePage = Math.min(currentPage, totalPages);
+    const skip = (safePage - 1) * pageSize;
+
+    const blogs = await prisma.blog.findMany({
+      where: whereClause,
+      orderBy: { publishedAt: 'desc' },
+      skip,
+      take: pageSize
+    });
+
+    // Map to frontend format
+    const defaultCover = 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80';
+    const defaultAvatar = 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80';
+
+    function formatDate(value) {
+      if (!value) return 'Unscheduled';
+      return new Intl.DateTimeFormat('en-US', { month: 'short', day: '2-digit', year: 'numeric' }).format(value);
+    }
+
+    const mapped = blogs.map((blog) => ({
+      id: blog.id,
+      title: blog.title,
+      slug: blog.slug,
+      excerpt: blog.excerpt,
+      category: blog.category,
+      author: blog.authorName,
+      date: formatDate(blog.publishedAt),
+      img: blog.coverImageUrl && blog.coverImageUrl.startsWith('/uploads') 
+        ? `${req.protocol}://${req.get('host')}${blog.coverImageUrl}` 
+        : blog.coverImageUrl || defaultCover,
+      avatar: blog.authorAvatarUrl || defaultAvatar,
+      linkPost: `/blog-details?slug=${blog.slug}`,
+      linkAuthor: '/team-details',
+      image2: blog.image2Url && blog.image2Url.startsWith('/uploads')
+        ? `${req.protocol}://${req.get('host')}${blog.image2Url}`
+        : blog.image2Url,
+      image3: blog.image3Url && blog.image3Url.startsWith('/uploads')
+        ? `${req.protocol}://${req.get('host')}${blog.image3Url}`
+        : blog.image3Url,
+      image4: blog.image4Url && blog.image4Url.startsWith('/uploads')
+        ? `${req.protocol}://${req.get('host')}${blog.image4Url}`
+        : blog.image4Url
+    }));
+
+    return res.json({
+      success: true,
+      blogs: mapped,
+      pagination: {
+        currentPage: safePage,
+        totalPages,
+        pageSize
+      }
+    });
+  } catch (error) {
+    console.error('Failed to fetch blogs:', error);
+    return res.status(500).json({ success: false, error: 'Failed to fetch blogs' });
+  }
+});
+
+// Get single blog by slug (public endpoint)
+app.get('/api/blogs/:slug', async (req, res) => {
+  try {
+    const blog = await prisma.blog.findUnique({
+      where: { slug: req.params.slug }
+    });
+
+    if (!blog || blog.status !== 'PUBLISHED') {
+      return res.status(404).json({ success: false, error: 'Blog not found' });
+    }
+
+    const defaultCover = 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80';
+
+    function formatDate(value) {
+      if (!value) return 'Unscheduled';
+      return new Intl.DateTimeFormat('en-US', { month: 'short', day: '2-digit', year: 'numeric' }).format(value);
+    }
+
+    const mapped = {
+      id: blog.id,
+      title: blog.title,
+      slug: blog.slug,
+      excerpt: blog.excerpt,
+      content: blog.content,
+      category: blog.category,
+      author: blog.authorName,
+      date: formatDate(blog.publishedAt),
+      img: blog.coverImageUrl && blog.coverImageUrl.startsWith('/uploads') 
+        ? `${req.protocol}://${req.get('host')}${blog.coverImageUrl}` 
+        : blog.coverImageUrl || defaultCover,
+      image2: blog.image2Url && blog.image2Url.startsWith('/uploads')
+        ? `${req.protocol}://${req.get('host')}${blog.image2Url}`
+        : blog.image2Url,
+      image3: blog.image3Url && blog.image3Url.startsWith('/uploads')
+        ? `${req.protocol}://${req.get('host')}${blog.image3Url}`
+        : blog.image3Url,
+      image4: blog.image4Url && blog.image4Url.startsWith('/uploads')
+        ? `${req.protocol}://${req.get('host')}${blog.image4Url}`
+        : blog.image4Url
+    };
+
+    return res.json({ success: true, blog: mapped });
+  } catch (error) {
+    console.error('Failed to fetch blog:', error);
+    return res.status(500).json({ success: false, error: 'Failed to fetch blog' });
+  }
+});
+
+// Get predefined blog categories for filtering (public endpoint)
+app.get('/api/blog-categories', async (req, res) => {
+  try {
+    // Return the predefined categories from the blog form
+    const predefinedCategories = ['Technology', 'Design', 'Marketing', 'Business', 'Development'];
+    
+    return res.json({ success: true, categories: predefinedCategories });
+  } catch (error) {
+    console.error('Failed to fetch categories:', error);
+    return res.status(500).json({ success: false, error: 'Failed to fetch categories' });
+  }
+});
+
+// Public manual email import endpoint (no auth required)
+app.post('/import-email', async (req, res) => {
+  try {
+    const { importEmailManually } = require('./lib/manualEmailImport');
+    const result = await importEmailManually(prisma, req.body);
+    
+    if (result.success) {
+      return res.json({ 
+        success: true, 
+        message: 'Email imported successfully',
+        threadId: result.threadId
+      });
+    } else {
+      return res.status(500).json({ 
+        success: false, 
+        message: 'Failed to import email',
+        error: result.error
+      });
+    }
+  } catch (error) {
+    console.error('Manual email import error:', error);
+    return res.status(500).json({ 
+      success: false, 
+      message: 'Failed to import email' 
+    });
+  }
+});
+
+// Public email webhook endpoint (no auth required for Hostinger forwarding)
+app.post('/webhook/email', async (req, res) => {
+  try {
+    const { handleEmailWebhook } = require('./lib/simpleEmailWebhook');
+    const result = await handleEmailWebhook(prisma, req.body);
+    
+    if (result.success) {
+      return res.json({ 
+        success: true, 
+        message: 'Email processed successfully',
+        threadId: result.threadId
+      });
+    } else {
+      return res.status(500).json({ 
+        success: false, 
+        message: 'Failed to process email',
+        error: result.error
+      });
+    }
+  } catch (error) {
+    console.error('Email webhook error:', error);
+    return res.status(500).json({ 
+      success: false, 
+      message: 'Failed to process email' 
+    });
+  }
+});
+
+app.get('/dashboard', requireAuth, authorize(['SUPER_ADMIN', 'ADMIN']), async (req, res) => {
+  try {
+    const [projectCount, blogCount, teamCount, serviceCount] = await Promise.all([
+      prisma.project.count(),
+      prisma.blog.count(),
+      prisma.teamMember.count(),
+      prisma.service.count()
+    ]);
+
+    res.render('dashboard', {
+      pageTitle: 'Dashboard',
+      navigationItems: withDashboardNav(req.session.role),
+      counts: {
+        projects: projectCount,
+        blogs: blogCount,
+        team: teamCount,
+        services: serviceCount
+      }
+    });
+  } catch (error) {
+    console.error('Dashboard error:', error);
+    res.status(500).send('Failed to load dashboard.');
+  }
+});
+
+app.get('/settings', requireAuth, authorize(['SUPER_ADMIN', 'ADMIN']), async (req, res) => {
+  try {
+    // For now, we'll use a simple object to store settings
+    // In a real application, you might want to store these in a database
+    const settings = {
+      adminEmail: process.env.ADMIN_EMAIL || '',
+      timezone: process.env.TIMEZONE || 'UTC',
+      socialLinks: {
+        website: process.env.WEBSITE_URL || '',
+        facebook: process.env.FACEBOOK_URL || '',
+        linkedin: process.env.LINKEDIN_URL || '',
+        instagram: process.env.INSTAGRAM_URL || ''
+      },
+      notificationsEnabled: process.env.NOTIFICATIONS_ENABLED === 'true'
+    };
+
+    res.render('settings', {
+      pageTitle: 'Settings',
+      navigationItems: getNavigationItems('/settings', req.session.role),
+      settings: settings
+    });
+  } catch (error) {
+    console.error('Settings error:', error);
+    res.status(500).send('Failed to load settings.');
+  }
+});
+
+app.post('/settings', requireAuth, authorize(['SUPER_ADMIN', 'ADMIN']), async (req, res) => {
+  try {
+    const { adminEmail, timezone, website, facebook, linkedin, instagram, notificationsEnabled } = req.body;
+    
+    // In a real application, you would save these to a database
+    // For now, we'll just redirect back with a success message
+    // You could also store these in environment variables or a settings file
+    
+    console.log('Settings updated:', {
+      adminEmail,
+      timezone,
+      socialLinks: { website, facebook, linkedin, instagram },
+      notificationsEnabled: notificationsEnabled === 'on'
+    });
+    
+    // Redirect back to settings with a success indicator
+    res.redirect('/settings?success=true');
+  } catch (error) {
+    console.error('Settings update error:', error);
+    res.status(500).send('Failed to update settings.');
+  }
+});
+
+// Root redirect - handle role-based routing
+app.get('/', (req, res) => {
+  if (req.session && req.session.role === 'EDITOR') {
+    res.redirect('/blogs');
+  } else {
+    res.redirect('/dashboard');
+  }
+});
+
+// --- ERROR HANDLING ---
+app.use((req, res) => {
+  res.status(404).render('error', {
+    pageTitle: '404 - Not Found',
+    message: 'The page you are looking for does not exist.',
+    appName: req.app.locals.appName || 'Agency Backend',
+    userRole: req.session ? req.session.role : null
+  });
+});
+
+app.listen(port, () => {
+  console.log(`Server running at http://localhost:${port}`);
+  console.log('Email webhook endpoint: /clients/webhook/email');
+  console.log('Set up email forwarding in Hostinger to forward emails to this webhook');
+});

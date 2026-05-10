@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %> | <%= appName %></title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              background: '#f6f9ff',
+              primary: '#0b5f8c',
+              secondary: '#7c5800',
+              'primary-container': '#3378a6',
+              'secondary-container': '#ffba25',
+              'surface-container-lowest': '#ffffff',
+              'surface-container-low': '#edf4fd',
+              'surface-container-high': '#e2e9f1',
+              'on-surface': '#151c22',
+              'on-surface-variant': '#40484e',
+              'outline-variant': '#c0c7d0',
+              'inverse-surface': '#2a3137'
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface antialiased">
+    <%- include('partials/sidebar') %>
+    <header class="fixed right-0 top-0 z-40 flex h-16 w-[calc(100%-16rem)] items-center justify-between bg-[#f6f9ff]/80 px-8 backdrop-blur-xl">
+  <div class="flex items-center gap-4 flex-1">
+    <div class="relative w-full max-w-md">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+      <input class="w-full rounded-md border-none bg-surface-container-highest/40 py-1.5 pl-10 pr-4 text-sm transition-all focus:ring-2 focus:ring-[#0b5f8c]/50" placeholder="Search..." type="text" />
+    </div>
+  </div>
+  <div class="flex items-center gap-6">
+    <div class="flex items-center gap-4 text-on-surface-variant">
+      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+    </div>
+    <div class="h-8 w-px bg-surface-container-highest"></div>
+    <%- include('partials/profile-nav') %>
+  </div>
+</header>
+
+    <main class="ml-64 h-screen overflow-y-auto bg-background pt-16">
+      <div class="mx-auto max-w-[1400px] p-8">
+        <div class="mb-10 flex items-end justify-between">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-[0.6875rem] font-bold uppercase tracking-widest text-secondary">
+              <span class="h-[2px] w-8 bg-secondary-container"></span>
+              Internal Directory
+            </div>
+            <h2 class="text-[1.75rem] font-extrabold leading-tight tracking-tighter text-on-surface">Team Collective</h2>
+            
+          </div>
+        </div>
+
+        <form action="<%= formAction %>" method="POST" enctype="multipart/form-data" class="grid grid-cols-12 gap-8">
+          <div class="col-span-8 space-y-8">
+            <section class="space-y-6 rounded-xl bg-surface-container-lowest p-8">
+              <div class="mb-2 flex items-center gap-3">
+                <div class="h-6 w-1 rounded-full bg-secondary"></div>
+                <h3 class="text-lg font-bold">Team Member Information</h3>
+              </div>
+              <div class="space-y-6">
+                <div>
+                  <label class="mb-2 block px-1 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Full Name</label>
+                  <input name="name" class="w-full rounded-md border-none bg-surface-container-low px-4 py-4 text-xl font-bold placeholder:text-sm placeholder:text-outline-variant focus:ring-2 focus:ring-primary/20" placeholder="Team Member Full Name" type="text" value="<%= member.name %>" required />
+                </div>
+                <div>
+ 
+                  <label class="mb-2 block px-1 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Job Title</label>
+                  <input name="role" class="w-full rounded-md border-none bg-surface-container-low px-4 py-4 text-xl font-bold placeholder:text-sm placeholder:text-outline-variant focus:ring-2 focus:ring-primary/20" placeholder="Team Member Job Title" type="text" value="<%= member.role %>" required />
+                </div>
+                <div>
+                  <label class="mb-2 block px-1 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Professional Bio</label>
+                  <textarea name="bio" class="w-full resize-none rounded-md border-none bg-surface-container-low px-4 py-3 text-sm leading-relaxed focus:ring-2 focus:ring-primary/20" placeholder="A brief professional description..." rows="4" required><%= member.bio %></textarea>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="col-span-4 space-y-8">
+            <section class="rounded-xl bg-surface-container-lowest p-6">
+              <div class="mb-6 flex items-center justify-between">
+                <h3 class="text-sm font-bold tracking-tight">Profile Photo</h3>
+                <button class="text-[10px] font-bold uppercase tracking-widest text-primary">Library</button>
+              </div>
+              <div class="relative">
+                <input type="file" name="profileImage" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+                <div class="group flex aspect-square cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-outline-variant/30 bg-surface-container-low transition-colors hover:border-primary/50">
+                  <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white text-primary shadow-sm transition-transform group-hover:scale-110">
+                    <span class="material-symbols-outlined text-3xl">person_add</span>
+                  </div>
+                  <span class="text-xs font-bold text-on-surface-variant">Click to upload photo</span>
+                  <span class="mt-1 text-[10px] text-on-surface-variant/60">Recommended: 400 x 400px</span>
+                </div>
+              </div>
+              <p class="mt-4 rounded-lg bg-surface-container-low/50 p-3 text-[10px] leading-relaxed text-on-surface-variant">
+                <span class="material-symbols-outlined mr-1 align-middle text-xs">info</span>
+                Professional headshots increase team credibility by up to 35%.
+              </p>
+            </section>
+
+            <div class="mt-8 flex justify-center">
+              <button type="submit" class="flex items-center justify-center gap-2 rounded-md bg-gradient-to-br from-primary to-primary-container px-6 py-3 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-transform hover:scale-[1.02] active:scale-95">
+                <span class="material-symbols-outlined text-lg">save</span> <%= formMode === 'edit' ? 'Update Member' : 'Create Member' %>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

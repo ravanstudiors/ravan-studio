@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %> | <%= appName %></title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              background: '#f6f9ff',
+              primary: '#0b5f8c',
+              secondary: '#7c5800',
+              'primary-container': '#3378a6',
+              'secondary-container': '#ffba25',
+              'on-secondary-container': '#6d4d00',
+              'surface-container-lowest': '#ffffff',
+              'surface-container-highest': '#dce3eb',
+              'surface-container-high': '#e2e9f1',
+              'surface-container-low': '#edf4fd',
+              'on-surface': '#151c22',
+              'on-surface-variant': '#40484e',
+              outline: '#71787f'
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface">
+    <%- include('partials/sidebar') %>
+
+    <header class="fixed right-0 top-0 z-40 flex h-16 w-[calc(100%-16rem)] items-center justify-between bg-[#f6f9ff]/80 px-8 backdrop-blur-xl">
+  <div class="flex items-center gap-4 flex-1">
+    <div class="relative w-full max-w-md">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+      <input class="w-full rounded-md border-none bg-surface-container-highest/40 py-1.5 pl-10 pr-4 text-sm transition-all focus:ring-2 focus:ring-[#0b5f8c]/50" placeholder="Search..." type="text" />
+    </div>
+  </div>
+  <div class="flex items-center gap-6">
+    <div class="flex items-center gap-4 text-on-surface-variant">
+      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+    </div>
+    <div class="h-8 w-px bg-surface-container-highest"></div>
+    <%- include('partials/profile-nav') %>
+  </div>
+</header>
+
+    <main class="ml-64 mt-16 min-h-screen p-10">
+      <div class="mb-10 flex items-end justify-between">
+        <div>
+          <nav class="mb-2 flex items-center gap-2 text-[0.6875rem] uppercase tracking-widest text-on-surface-variant">
+            <a href="/blogs" class="hover:text-primary">Blogs</a>
+            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+            <span class="text-on-surface"><%= blog.title %></span>
+          </nav>
+          <div class="flex items-center gap-2 text-[0.6875rem] font-bold uppercase tracking-widest text-secondary">
+            <span class="h-[2px] w-8 bg-secondary-container"></span>
+            Internal Directory
+          </div>
+          <h2 class="text-[1.75rem] font-extrabold leading-tight tracking-tighter text-on-surface">Team Collective</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 items-start gap-8">
+        <div class="col-span-8 space-y-8">
+          <div class="relative rounded-xl border-l-4 border-secondary/30 bg-surface-container-lowest p-10">
+            <h1 class="mb-4 text-4xl font-black"><%= blog.title %></h1>
+            <div class="mb-10 flex w-fit items-center gap-2 rounded-full bg-surface-container-low px-3 py-1.5 text-sm text-on-surface-variant">
+              <span class="material-symbols-outlined text-sm">link</span>
+              <span>sovereign.agency/blog/</span>
+              <span class="font-medium text-primary"><%= blog.slug %></span>
+            </div>
+            <div class="group relative mb-12 aspect-[16/7] w-full overflow-hidden rounded-xl bg-surface-container-highest">
+              <img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" src="<%= blog.cover %>" alt="<%= blog.title %>" />
+            </div>
+            <article class="prose prose-slate max-w-none space-y-6 leading-relaxed text-on-surface-variant">
+              <% blog.content.split('\n\n').forEach((paragraph) => { %>
+                <p class="text-lg"><%= paragraph %></p>
+              <% }) %>
+            </article>
+          </div>
+        </div>
+        <aside class="col-span-4 space-y-8">
+          <div class="space-y-6 rounded-xl bg-surface-container-lowest p-8">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="h-6 w-1 rounded-full bg-secondary"></div>
+                <h3 class="text-lg font-bold">Publishing</h3>
+              </div>
+              <span class="rounded-full px-2.5 py-1 text-[0.6875rem] font-black uppercase tracking-tighter <%= blog.tone === 'published' ? 'bg-emerald-100 text-emerald-800' : blog.tone === 'scheduled' ? 'bg-secondary-container/30 text-on-secondary-container' : 'bg-surface-container-highest text-on-surface-variant' %>"><%= blog.status %></span>
+            </div>
+            <div class="space-y-4 text-sm">
+              <div class="flex items-center justify-between"><span class="text-on-surface-variant">Visibility:</span><span class="font-bold">Public</span></div>
+              <div class="flex items-center justify-between"><span class="text-on-surface-variant">Publish date:</span><span class="font-bold"><%= blog.publishedLabel %></span></div>
+              <div class="flex items-center justify-between"><span class="text-on-surface-variant">Read time:</span><span class="font-bold"><%= blog.readTimeMinutes %> min</span></div>
+            </div>
+            <button class="w-full rounded-md border-2 border-primary/20 py-2.5 text-sm font-bold text-primary transition-all hover:bg-primary/5">Schedule Post</button>
+          </div>
+          <div class="space-y-6 rounded-xl bg-surface-container-lowest p-8">
+            <h3 class="text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface-variant">Author Attribution</h3>
+            <div class="flex items-center gap-4 rounded-lg bg-surface-container-low p-3">
+              <% if (blog.avatar) { %>
+                <img class="h-12 w-12 rounded-full object-cover" src="<%= blog.avatar %>" alt="<%= blog.authorName %>" />
+              <% } else { %>
+                <div class="h-12 w-12 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold">
+                  <%= blog.initials %>
+                </div>
+              <% } %>
+              <div>
+                <p class="text-sm font-bold"><%= blog.authorName %></p>
+                <p class="text-[10px] uppercase text-on-surface-variant"><%= blog.category %></p>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-6 rounded-xl bg-surface-container-lowest p-8">
+            <h3 class="text-sm font-bold tracking-tight text-on-surface">Category & Tags</h3>
+            <div class="space-y-4">
+              <div>
+                <p class="mb-2 text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface-variant">Category</p>
+                <div class="rounded-md bg-surface-container-low px-3 py-2.5 text-sm font-medium"><%= blog.category %></div>
+              </div>
+              <div>
+                <p class="mb-2 text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface-variant">Tags</p>
+                <div class="rounded-md bg-surface-container-low p-3">
+                  <div class="flex flex-wrap gap-2">
+                    <% (blog.tagsList || []).forEach((tag) => { %>
+                      <span class="rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary"><%= tag %></span>
+                    <% }) %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

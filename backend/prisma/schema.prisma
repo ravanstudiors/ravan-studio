@@ -1,0 +1,135 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum ProjectStatus {
+  LIVE
+  IN_PROGRESS
+  STALLED
+  ARCHIVED
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  category    String
+  title       String
+  slug        String        @unique
+  status      ProjectStatus  @default(IN_PROGRESS)
+  description String?
+  imageUrl    String?
+  accentTone  String?        @default("secondary")
+  tags        String         @default("[]")
+  featured    Boolean        @default(false)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+model TeamMember {
+  id          String   @id @default(cuid())
+  name        String
+  role        String
+  bio         String
+  imageUrl    String?
+  highlighted Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum BlogStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+}
+
+model Blog {
+  id              String     @id @default(cuid())
+  title           String
+  slug            String     @unique
+  excerpt         String
+  content         String
+  category        String
+  tags            String     @default("[]")
+  authorName      String
+  authorAvatarUrl String?
+  coverImageUrl   String?
+  image2Url       String?
+  image3Url       String?
+  image4Url       String?
+  status          BlogStatus @default(DRAFT)
+  readTimeMinutes Int        @default(5)
+  publishedAt     DateTime?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  excerpt     String   @default("")
+  description String
+  imageUrl    String?
+  category    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ClientThread {
+  id               String   @id @default(cuid())
+  name             String
+  email            String
+  company          String?
+  role             String?
+  subject          String
+  preview          String
+  excerpt          String?
+  avatarUrl        String?
+  timeLabel        String?
+  receivedAtLabel String?
+  status           String   @default("ACTIVE")
+  body             String
+  archived         Boolean  @default(false)
+  deleted          Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([archived])
+  @@index([deleted])
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  // Update this line:
+  role      Role     @default(ADMIN) 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ClientSubmission {
+  id               String   @id @default(cuid())
+  name             String
+  email            String
+  subject          String
+  phone            String
+  status           String   @default("NEW") // NEW | READ
+  message          String
+  submittedAtLabel String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([status])
+}
