@@ -21,7 +21,7 @@ const PORTFOLIO_DATA: PortfolioItem[] = [
     category: "design",
     link: "/portfolio-details-1",
     linkCase: "#",
-    img: "/assets/imgs/pages/img-63.webp",
+    img: "/assets/imgs/pages/homepage/img-11.png",
     headline: "Complete school management in one dashboard",
     description:
       "A WordPress school management plugin built for admissions, attendance, certificates, analytics, and institution-wide operational control.",
@@ -37,7 +37,7 @@ const PORTFOLIO_DATA: PortfolioItem[] = [
     category: "photography",
     link: "/portfolio-details-1",
     linkCase: "#",
-    img: "/assets/imgs/pages/img-64.webp",
+    img: "/assets/imgs/pages/homepage/img-12.png",
     headline: "Academic and financial management unified",
     description:
       "A scalable LMS platform combining course management, grading, enrollment tracking, fee management, and financial oversight.",
@@ -48,7 +48,7 @@ const PORTFOLIO_DATA: PortfolioItem[] = [
     category: "marketing",
     link: "/portfolio-details-1",
     linkCase: "#",
-    img: "/assets/imgs/pages/img-65.webp",
+    img: "/assets/imgs/pages/homepage/img-14.png",
     headline: "No-code statistical analysis platform",
     description:
       "A guided analytics platform for preprocessing datasets, running statistical tests, generating visualizations, and exporting PDF reports.",
@@ -59,7 +59,7 @@ const PORTFOLIO_DATA: PortfolioItem[] = [
     category: "marketing",
     link: "/portfolio-details-1",
     linkCase: "#",
-    img: "/assets/imgs/pages/img-66.webp",
+    img: "/assets/imgs/pages/homepage/img-16.png",
     headline: "Real-time AI tool comparisons",
     description:
       "A Next.js application that compares AI tools using live data, dynamic tables, AI-generated analysis, and intelligent caching.",
@@ -70,7 +70,7 @@ const PORTFOLIO_DATA: PortfolioItem[] = [
     category: "photography",
     link: "/portfolio-details-1",
     linkCase: "#",
-    img: "/assets/imgs/pages/img-67.webp",
+    img: "/assets/imgs/pages/homepage/schemapro.png",
     headline: "Advanced schema markup management",
     description:
       "A JSON-LD schema management tool with real-time validation, smart templates, bulk import/export, and SEO-focused workflows.",
