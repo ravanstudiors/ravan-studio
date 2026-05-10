@@ -3,74 +3,52 @@
 import SwiperDynamic from "@/components/shared/SwiperDynamic";
 
 import {
-  SiShopify,
   SiWoocommerce,
-  SiStripe,
-  SiPaypal,
-  SiSquare,
+  SiShopify,
+  SiBigcommerce,
   SiPrestashop,
-  SiEbay,
-  SiEtsy,
-  SiKlarna,
+  SiWix,
+  SiSquarespace,
 } from "react-icons/si";
 
 const SLIDES = [
   {
-    name: "PrestaShop",
-    icon: SiPrestashop,
-    category: "Ecommerce Platform",
-    color: "#DF0067",
+    name: "WooCommerce",
+    icon: SiWoocommerce,
+    category: "eCommerce CMS",
+    color: "#7F54B3",
   },
   {
     name: "Shopify",
     icon: SiShopify,
-    category: "Ecommerce Platform",
+    category: "eCommerce CMS",
     color: "#96BF48",
   },
   {
-    name: "WooCommerce",
-    icon: SiWoocommerce,
-    category: "Ecommerce Plugin",
-    color: "#7F54B3",
+    name: "BigCommerce",
+    icon: SiBigcommerce,
+    category: "eCommerce CMS",
+    color: "#34313F",
   },
   {
-    name: "eBay",
-    icon: SiEbay,
-    category: "Marketplace",
-    color: "#E53238",
+    name: "PrestaShop",
+    icon: SiPrestashop,
+    category: "eCommerce CMS",
+    color: "#DF0067",
   },
   {
-    name: "Etsy",
-    icon: SiEtsy,
-    category: "Marketplace",
-    color: "#F56400",
+    name: "Wix",
+    icon: SiWix,
+    category: "eCommerce CMS",
+    color: "#FAAD4D",
   },
   {
-    name: "Stripe",
-    icon: SiStripe,
-    category: "Payment Gateway",
-    color: "#635BFF",
-  },
-  {
-    name: "PayPal",
-    icon: SiPaypal,
-    category: "Payment Gateway",
-    color: "#003087",
-  },
-  {
-    name: "Square",
-    icon: SiSquare,
-    category: "Payment Gateway",
-    color: "#3E4348",
-  },
-  {
-    name: "Klarna",
-    icon: SiKlarna,
-    category: "Buy Now Pay Later",
-    color: "#FFB3C7",
+    name: "Squarespace",
+    icon: SiSquarespace,
+    category: "eCommerce CMS",
+    color: "#121212",
   },
 ];
-
 export default function Section2() {
   return (
     <section className="sec-2-services-details at-item-anime-area pt-100 pb-120">
