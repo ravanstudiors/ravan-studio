@@ -32,6 +32,7 @@ export default function Services_details() {
 
           {/* FAQ */}
           <Section6 />
+          
 
           {/* Pre footer: CTA */}
            <Section8_H3/>

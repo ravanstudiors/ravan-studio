@@ -1,5 +1,5 @@
 import RevealText from "@/components/effects/RevealText";
-
+// import Image from "next/image";
 // About 3 Section 7 - FAQ
 
 const ARROW_SVG = (

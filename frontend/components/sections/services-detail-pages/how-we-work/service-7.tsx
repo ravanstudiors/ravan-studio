@@ -24,12 +24,49 @@ const SCROLL_SVG = (
     </svg>
 );
 
-const STEPS = [
+// const STEPS = [
+//   {
+//     num: "01",
+//     title: "Audit",
+//     description: "Technical SEO audit and competitor landscape analysis.",
+//     img: "/assets/imgs/pages/img-161.webp",
+//     cardClass:
+//       "at-service-card hover-up card-1 no-before rounded-2 overflow-hidden p-relative bg-neutral-0 z-index-3",
+//   },
+//   {
+//     num: "02",
+//     title: "Map",
+//     description: "Topical authority map and content gap analysis.",
+//     img: "/assets/imgs/pages/img-162.webp",
+//     cardClass:
+//       "at-service-card hover-up card-2 rounded-2 overflow-hidden p-relative bg-neutral-0",
+//   },
+//   {
+//     num: "03",
+//     title: "Optimise",
+//     description: "On-page changes, schema, and internal linking implemented.",
+//     img: "/assets/imgs/pages/img-163.webp",
+//     cardClass:
+//       "at-service-card hover-up card-3 rounded-2 overflow-hidden p-relative bg-neutral-0",
+//   },
+//   {
+//     num: "04",
+//     title: "Report",
+//     description: "Monthly KPI reporting and next-cycle recommendations.",
+//     img: "/assets/imgs/pages/img-164.webp",
+//     cardClass:
+//       "at-service-card hover-up card-2 rounded-2 overflow-hidden p-relative bg-neutral-0",
+//   },
+// ];
+
+import { FaTools, FaSitemap, FaSearch, FaChartBar } from "react-icons/fa";
+
+export const STEPS = [
   {
     num: "01",
     title: "Audit",
     description: "Technical SEO audit and competitor landscape analysis.",
-    img: "/assets/imgs/pages/img-161.webp",
+    icon: FaTools,
     cardClass:
       "at-service-card hover-up card-1 no-before rounded-2 overflow-hidden p-relative bg-neutral-0 z-index-3",
   },
@@ -37,7 +74,7 @@ const STEPS = [
     num: "02",
     title: "Map",
     description: "Topical authority map and content gap analysis.",
-    img: "/assets/imgs/pages/img-162.webp",
+    icon: FaSitemap,
     cardClass:
       "at-service-card hover-up card-2 rounded-2 overflow-hidden p-relative bg-neutral-0",
   },
@@ -45,7 +82,7 @@ const STEPS = [
     num: "03",
     title: "Optimise",
     description: "On-page changes, schema, and internal linking implemented.",
-    img: "/assets/imgs/pages/img-163.webp",
+    icon: FaSearch,
     cardClass:
       "at-service-card hover-up card-3 rounded-2 overflow-hidden p-relative bg-neutral-0",
   },
@@ -53,12 +90,11 @@ const STEPS = [
     num: "04",
     title: "Report",
     description: "Monthly KPI reporting and next-cycle recommendations.",
-    img: "/assets/imgs/pages/img-164.webp",
+    icon: FaChartBar,
     cardClass:
       "at-service-card hover-up card-2 rounded-2 overflow-hidden p-relative bg-neutral-0",
   },
 ];
-
 export default function Section4() {
     return (
       <section className="sec-4-services-details pb-120 pt-120 bg-neutral-50">
@@ -89,7 +125,7 @@ export default function Section4() {
             </div>
           </div>
           <div className="row g-3 pt-100">
-            {STEPS.map((step, i) => (
+            {/* {STEPS.map((step, i) => (
               <div key={i} className="col-xxl-3 col-md-6">
                 <div className={step.cardClass}>
                   <Link
@@ -118,7 +154,55 @@ export default function Section4() {
                   </div>
                 </div>
               </div>
-            ))}
+            ))} */}
+                                              {STEPS.map((step, i) => {
+            const Icon = step.icon;
+
+            return (
+              <div key={i} className="col-xxl-3 col-md-6">
+                <div className={step.cardClass}>
+                  <Link
+                    href="#"
+                    className="p-absolute top-0 left-0 w-100 h-100"
+                  />
+
+                  <div className="at-service-card-content m-lg-5 m-4">
+                    {/* Number + Icon Row */}
+                    <div className="d-flex align-items-center justify-content-between">
+                      <div className="at-service-card-number">
+                        <h6 className="fw-600 neutral-300">[{step.num}]</h6>
+                      </div>
+                      {/* 
+            <div className="at-service-card-icon d-flex align-items-center justify-content-center">
+              <Icon size={28} />
+            </div> */}
+                    </div>
+
+                    {/* Title */}
+                    <h4 className="mt-3 fw-600">
+                      <Link href="#">{step.title}</Link>
+                    </h4>
+
+                    {/* Description */}
+                    <div className="at-service-card-description">
+                      <p className="mb-0 neutral-900">{step.description}</p>
+                    </div>
+
+                    {/* Optional icon highlight block (replaces image area) */}
+                    <div
+                      className="at-service-card-img rounded-2 fix mt-4 hover-effect-1 d-flex align-items-center justify-content-center"
+                      style={{
+                        height: "140px",
+                        background: "rgba(0,0,0,0.03)",
+                      }}
+                    >
+                      <Icon size={52} className="neutral-900" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
           </div>
         </div>
       </section>

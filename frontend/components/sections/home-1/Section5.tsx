@@ -19,7 +19,7 @@ const ARROW_CIRCLE_SVG = (
 
 const PORTFOLIO_ITEMS = [
     {
-        classList: "mb-55 p-4",
+        classList: "mb-55 pt-6 ",
         link: "/portfolio-details-1",
         img: "/assets/imgs/pages/homepage/img-11.png",
         title: "Edu Manage Pro",
@@ -31,7 +31,7 @@ const PORTFOLIO_ITEMS = [
         ],
     },
     {
-        classList: "mb-55 p4",
+        classList: "mb-55 pt-6",
         link: "/portfolio-details-1",
         img: "/assets/imgs/pages/homepage/img-12.png",
         title: "Learning Management System",
@@ -43,7 +43,7 @@ const PORTFOLIO_ITEMS = [
         ],
     },
     {
-        classList: "mb-55 p4",
+        classList: "mb-55 pt-6",
         link: "/portfolio-details-1",
         img: "/assets/imgs/pages/homepage/schemapro.png",
         title: " Advanced schema pro",
@@ -55,7 +55,7 @@ const PORTFOLIO_ITEMS = [
         ],
     },
     {
-        classList: "mb-55 p4",
+        classList: "mb-55 pt-6",
         link: "/portfolio-details-1",
         img: "/assets/imgs/pages/homepage/img-14.png",
         title: "Statislab",

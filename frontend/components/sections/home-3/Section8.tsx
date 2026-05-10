@@ -59,11 +59,28 @@ export default function Section8() {
           </div>
 
           <div className="col-lg-7">
-            <DotLottieReact
-              src="https://lottie.host/97f29885-a009-4901-96ad-bee13df76041/svJh56Onz4.lottie"
+            {/* <DotLottieReact
+              src="https://lottie.host/b812cb62-0585-4cc5-9fae-75fb28e20c10/0Zdv4BAJ1e.lottie"
               loop
               autoplay
               style={{ width: "100%", height: "100%" }}
+            /> */}
+            <Image
+              // src="/assets/imgs/pages/homepage/mailLight.png"
+              src="/assets/imgs/pages/homepage/mailLight-2.png"
+              width={400}
+              height={500}
+              className="w-100 img-dark"
+              alt="orisa"
+            />
+            {/* Dark mode image */}
+            <Image
+              src="/assets/imgs/pages/homepage/mailDark.png"
+              // src="/assets/imgs/pages/homepage/mailDark-2.png"
+              width={400}
+              height={500}
+              className="w-100 img-light"
+              alt="orisa"
             />
           </div>
         </div>

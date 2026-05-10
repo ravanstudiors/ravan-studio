@@ -88,17 +88,30 @@ const FAQ_ITEMS = [
 
 export default function Section11({ classList = "" }: { classList?: string }) {
   return (
-    <section className={`pt-120 pb-120 transition-colors duration-300 bg-neutral-100 dark:bg-neutral-900 rounded-5 ${classList || ""}`}>
+    <section
+      className={`pt-120 pb-120 transition-colors duration-300 bg-neutral-100 dark:bg-neutral-900 rounded-5 ${
+        classList || ""
+      }`}
+    >
       <div className="container">
         <div className="row">
           <div className="col-lg-5 order-2 order-lg-1">
             <div className="alt-faq-title-wrap mb-40">
               <div className="rounded-4 overflow-hidden anim-zoomin faq-img-wrap">
+                {/* Light mode image */}
                 <Image
-                  src="/assets/imgs/pages/img-21.webp"
+                  src="/assets/imgs/pages/servicespage/img-21-1.png"
                   width={600}
                   height={700}
-                  className="w-100"
+                  className="w-100 img-dark"
+                  alt="orisa"
+                />
+                {/* Dark mode image */}
+                <Image
+                  src="/assets/imgs/pages/servicespage/img-21-2.png"
+                  width={600}
+                  height={700}
+                  className="w-100 img-light"
                   alt="orisa"
                 />
               </div>

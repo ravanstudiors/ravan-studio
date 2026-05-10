@@ -1,8 +1,6 @@
 "use client";
 
-import Image from "next/image";
 import SwiperDynamic from "@/components/shared/SwiperDynamic";
-import { FaNodeJs, FaDocker } from "react-icons/fa";
 
 import {
   SiFigma,
@@ -103,30 +101,10 @@ const SLIDES = [
     color: "#10B981",
   },
 ];
-// Services details Section 2 - Image slider (about-me-slider-active)
-
-// const SLIDES = [
-//     { src: "/assets/imgs/pages/servicespage/detailServices/img-158.jpg", alt: "orisa" },
-//     { src: "/assets/imgs/pages/servicespage/detailServices/img-159.jpg", alt: "orisa" },
-//     { src: "/assets/imgs/pages/servicespage/detailServices/img-160.jpg", alt: "orisa" },
-//     { src: "/assets/imgs/pages/servicespage/detailServices/img-156.jpg", alt: "orisa" },
-//     { src: "/assets/imgs/pages/servicespage/detailServices/img-157.jpg", alt: "orisa" },
-// ];
 
 export default function Section2() {
   return (
     <section className="sec-2-services-details at-item-anime-area pt-100 pb-120">
-      {/* <SwiperDynamic
-                className="swiper about-me-slider-active"
-                slidesPerView={5}
-                spaceBetween={3}
-                loop
-                breakpoints={{
-                    576: { slidesPerView: 1, spaceBetween: 24 },
-                    768: { slidesPerView: 1, spaceBetween: 24 },
-                    992: { slidesPerView: 2, spaceBetween: 30 },
-                }}
-            > */}
       <SwiperDynamic
         className="swiper about-me-slider-active"
         spaceBetween={24}
@@ -143,18 +121,6 @@ export default function Section2() {
           },
         }}
       >
-        {/* {SLIDES.map((slide, index) => (
-                    <div key={index} className="about-me-slider-thumb at-item-anime marque">
-                        <div className="slide-image-wrapper rounded-4">
-                            <Image
-                                src={slide.src}
-                                alt={slide.alt}
-                                fill
-                                className="slide-image"
-                            />
-                        </div>
-                    </div>
-                ))} */}
         {SLIDES.map((tech, index) => {
           const Icon = tech.icon;
 
