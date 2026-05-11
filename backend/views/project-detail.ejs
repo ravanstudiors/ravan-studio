@@ -106,10 +106,16 @@
     <aside class="fixed left-0 top-0 z-50 flex h-screen w-64 flex-col border-r border-white/5 bg-[#2a3137] py-6 text-white shadow-xl max-md:hidden no-borders">
       <div class="mb-10 px-6">
         <div class="flex items-center gap-3">
-          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-container">
-            <span class="material-symbols-outlined text-lg text-white">layers</span>
-          </div>
-          <div>
+          <img
+            src="/brand/logo-transparent.png"
+            alt=""
+            width="140"
+            height="36"
+            class="h-9 max-w-[min(11rem,100%)] w-auto shrink-0 object-contain object-left"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="min-w-0">
             <h1 class="text-lg font-bold tracking-tighter"><%= appName %></h1>
             <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400"><%= appTagline %></p>
           </div>
@@ -141,14 +147,7 @@
     </div>
   </div>
   <div class="flex items-center gap-6">
-    <div class="flex items-center gap-4 text-on-surface-variant">
-      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
-        <span class="material-symbols-outlined">notifications</span>
-      </button>
-      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
-        <span class="material-symbols-outlined">settings</span>
-      </button>
-    </div>
+    <%- include('partials/header-admin-actions') %>
     <div class="h-8 w-px bg-surface-container-highest"></div>
     <%- include('partials/profile-nav') %>
   </div>
@@ -179,80 +178,53 @@
                 />
               </div>
 
-              <!-- Case Study Narrative -->
-              <div class="bg-surface-container-lowest p-10 rounded-xl editorial-shadow">
-                <h3 class="text-2xl font-black mb-6 tracking-tight">Case Study</h3>
-                <div class="prose prose-slate max-w-none space-y-4 text-on-surface-variant leading-relaxed">
-                  <p class="text-xl font-medium text-on-surface">
-                    <%= project.description || 'Designing a digital sanctuary for modern architecture and collective design principles.' %>
-                  </p>
-                  <p>
-                    The <%= project.title %> project represented a unique challenge: translating the stark, minimalist beauty of modern design into a fluid, responsive digital experience. Our approach focused on "breathability"—maximizing white space and utilizing a strictly grid-based layout that echoes the structural integrity of the physical buildings.
-                  </p>
-                  <p>
-                    Key to the narrative was the integration of high-fidelity environmental textures. By using subtle CSS-based filters and motion-tracked video backgrounds, we created an atmosphere that shifts with the user's interaction, simulating the natural light cycles of the design environment.
-                  </p>
-                  <blockquote class="border-l-4 border-primary pl-6 py-2 italic font-serif text-lg">
-                    "A masterclass in restraint. Every element feels intentional, every interaction purposeful."
-                  </blockquote>
-                  <p>
-                    Through four months of iterative design and technical refinement, we delivered a platform that serves not just as a portfolio, but as a digital manifesto for the collective's vision of the future.
-                  </p>
-                </div>
+              <!-- Case study sections -->
+              <div class="space-y-10">
+                <% const narrativeSections = [
+                  { title: 'Introduction', body: project.introduction },
+                  { title: 'Challenge and Approach', body: project.challengeApproach },
+                  { title: 'The solution', body: project.solution },
+                  { title: 'Outcome', body: project.outcome }
+                ]; %>
+                <% narrativeSections.forEach(function(sec) { %>
+                  <% if (sec.body && String(sec.body).trim()) { %>
+                    <div class="rounded-xl bg-surface-container-lowest p-10 editorial-shadow">
+                      <h3 class="mb-6 text-2xl font-black tracking-tight text-on-surface"><%= sec.title %></h3>
+                      <div class="prose prose-slate max-w-none space-y-4 whitespace-pre-wrap text-on-surface-variant leading-relaxed [&_a]:text-primary [&_h1]:text-on-surface [&_h2]:text-on-surface"><%- sec.body %></div>
+                    </div>
+                  <% } %>
+                <% }); %>
               </div>
+
+              <% var galleryImages = [project.image2Url, project.image3Url, project.image4Url, project.image5Url, project.image6Url].filter(Boolean); %>
+              <% if (galleryImages.length) { %>
+                <div class="rounded-xl bg-surface-container-lowest p-8 editorial-shadow">
+                  <h3 class="mb-6 text-xl font-black tracking-tight text-on-surface">Gallery</h3>
+                  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <% galleryImages.forEach(function(src) { %>
+                      <div class="aspect-video overflow-hidden rounded-lg bg-surface-container-high">
+                        <img src="<%= src %>" alt="<%= project.title %> gallery" class="h-full w-full object-cover transition-transform hover:scale-[1.02]" />
+                      </div>
+                    <% }); %>
+                  </div>
+                </div>
+              <% } %>
             </section>
           </div>
 
-          <!-- Right Sidebar (Controls & SEO) -->
+          <!-- Right Sidebar -->
           <aside class="col-span-4 space-y-8">
             <!-- Actions -->
             <div class="flex flex-col space-y-3">
-              <button class="primary-gradient w-full py-4 rounded-xl text-white font-bold text-sm editorial-shadow flex items-center justify-center space-x-2">
-                <span class="material-symbols-outlined">rocket_launch</span>
-                <span>Publish Changes</span>
-              </button>
-              <button class="w-full py-3.5 rounded-xl text-on-surface font-semibold text-sm border-2 border-outline-variant/30 hover:bg-surface-container-high transition-all flex items-center justify-center space-x-2">
+              <a href="/projects/<%= project.slug %>/edit" class="primary-gradient flex w-full items-center justify-center space-x-2 rounded-xl py-4 text-sm font-bold text-white editorial-shadow">
+                <span class="material-symbols-outlined">edit</span>
+                <span>Edit project</span>
+              </a>
+              <button type="button" class="flex w-full items-center justify-center space-x-2 rounded-xl border-2 border-outline-variant/30 py-3.5 text-sm font-semibold text-on-surface transition-all hover:bg-surface-container-high">
                 <span class="material-symbols-outlined text-sm">visibility</span>
-                <span>Preview Site</span>
+                <span>Preview</span>
               </button>
             </div>
-
-            <!-- SEO Metadata -->
-            <section class="bg-surface-container-low p-6 rounded-xl space-y-6">
-              <div class="flex items-center space-x-2 border-b border-outline-variant/20 pb-4">
-                <span class="material-symbols-outlined text-primary">travel_explore</span>
-                <h4 class="text-xs font-black uppercase tracking-widest text-on-surface">SEO Metadata</h4>
-              </div>
-              <div class="space-y-4">
-                <div class="space-y-1.5">
-                  <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Meta Title</label>
-                  <input 
-                    class="w-full bg-surface-container-lowest border-outline-variant/20 rounded-lg text-sm px-4 py-2" 
-                    type="text" 
-                    value="<%= project.title %> | Modern Design"
-                  />
-                </div>
-                <div class="space-y-1.5">
-                  <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Meta Description</label>
-                  <textarea 
-                    class="w-full bg-surface-container-lowest border-outline-variant/20 rounded-lg text-sm px-4 py-2 h-24 resize-none"
-                  ><%= project.description || 'Explore the curated works of ' + project.title + ', focused on sustainable and minimalist design.' %></textarea>
-                </div>
-                <div class="space-y-1.5">
-                  <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">OG Image Preview</label>
-                  <div class="relative group aspect-video rounded-lg overflow-hidden border border-outline-variant/20">
-                    <img 
-                      alt="OG Preview" 
-                      class="w-full h-full object-cover" 
-                      src="<%= project.image %>"
-                    />
-                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all cursor-pointer">
-                      <span class="text-white text-xs font-bold">Replace Image</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
 
             <!-- Project Controls -->
             <section class="bg-surface-container-low p-6 rounded-xl space-y-6">
@@ -288,11 +260,11 @@
                     <option>Design Lab</option>
                   </select>
                 </div>
-                <div class="pt-4 border-t border-outline-variant/10">
-                  <form action="/projects/<%= project.slug %>/delete" method="post" onsubmit="return confirm('Move this project to trash?')">
-                    <button type="submit" class="flex items-center space-x-2 text-error hover:text-error/80 transition-colors py-2 group">
+                <div class="border-t border-outline-variant/10 pt-4">
+                  <form action="/projects/<%= project.slug %>/delete" method="post" onsubmit="return confirm('Permanently delete this project? This cannot be undone.')">
+                    <button type="submit" class="group flex items-center space-x-2 py-2 text-error transition-colors hover:text-error/80">
                       <span class="material-symbols-outlined text-lg">delete</span>
-                      <span class="text-xs font-bold uppercase tracking-widest">Move to Trash</span>
+                      <span class="text-xs font-bold uppercase tracking-widest">Delete permanently</span>
                     </button>
                   </form>
                 </div>

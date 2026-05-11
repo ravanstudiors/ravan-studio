@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %> | <%= appName %></title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              background: "#f6f9ff",
+              primary: "#0b5f8c",
+              secondary: "#7c5800",
+              "secondary-container": "#ffba25",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-low": "#edf4fd",
+              "surface-container-highest": "#dce3eb",
+              "on-surface": "#151c22",
+              "on-surface-variant": "#40484e",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body { font-family: "Inter", sans-serif; }
+      .material-symbols-outlined { font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24; }
+      .portfolio-cms-html p { margin-bottom: 0.75rem; }
+      .portfolio-cms-html ul { list-style: disc; padding-left: 1.25rem; margin: 0.5rem 0; }
+      .portfolio-cms-html h2,
+      .portfolio-cms-html h3 { margin-top: 1rem; font-weight: 700; }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface">
+    <%- include('partials/sidebar') %>
+    <header class="fixed right-0 top-0 z-40 flex h-16 w-[calc(100%-16rem)] items-center justify-between bg-[#f6f9ff]/80 px-8 backdrop-blur-xl">
+      <div class="flex flex-1 items-center gap-4"></div>
+      <div class="flex items-center gap-6">
+        <%- include('partials/header-admin-actions') %>
+        <div class="h-8 w-px bg-surface-container-highest"></div>
+        <%- include('partials/profile-nav') %>
+      </div>
+    </header>
+
+    <main class="ml-64 mt-16 min-h-screen p-10">
+      <div class="mb-8 flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <nav class="mb-2 flex items-center gap-2 text-[0.65rem] uppercase tracking-widest text-on-surface-variant">
+            <a href="/resources" class="hover:text-primary">Resources</a>
+            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+            <span><%= resource.title %></span>
+          </nav>
+          <h1 class="text-4xl font-black"><%= resource.title %></h1>
+          <% if (resource.versionLabel) { %>
+          <p class="mt-2 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Version <%= resource.versionLabel %></p>
+          <% } %>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="/resources" class="rounded-md border border-outline-variant px-4 py-2 text-sm font-semibold text-primary">Back</a>
+          <a href="/resources/<%= resource.slug %>/edit" class="rounded-md bg-primary px-5 py-2 text-sm font-bold text-white hover:opacity-90">Edit</a>
+          <% if (resource.externalUrl) { %>
+          <a href="<%= resource.externalUrl %>" target="_blank" rel="noopener" class="rounded-md border border-secondary/40 px-4 py-2 text-sm font-bold text-secondary">Open external link</a>
+          <% } %>
+          <% if (resource.downloadUrl) { %>
+          <a href="<%= resource.downloadUrl %>" target="_blank" rel="noopener" class="rounded-md bg-secondary-container px-4 py-2 text-sm font-bold text-secondary">Download</a>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 gap-8">
+        <div class="col-span-12 space-y-6 lg:col-span-8">
+          <img src="<%= resource.cover %>" alt="" class="max-h-[400px] w-full rounded-xl object-cover" />
+          <div class="rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-8 portfolio-cms-html">
+            <%- resource.content %>
+          </div>
+
+          <% if (resource.keyTakeaways) { %>
+          <section class="rounded-xl bg-surface-container-lowest p-8">
+            <h2 class="mb-4 text-lg font-bold">Key takeaways</h2>
+            <ul class="list-disc space-y-2 pl-5 text-sm text-on-surface-variant">
+              <% resource.keyTakeaways.split('\n').filter(Boolean).forEach((line) => { %>
+              <li><%= line.trim() %></li>
+              <% }) %>
+            </ul>
+          </section>
+          <% } %>
+        </div>
+
+        <aside class="col-span-12 space-y-6 lg:col-span-4">
+          <div class="rounded-xl bg-surface-container-lowest p-6">
+            <div class="mb-4 flex gap-2 text-[10px] font-bold uppercase tracking-wider text-primary">
+              <span class="rounded bg-primary/10 px-2 py-1"><%= resource.assetType %></span>
+              <span class="rounded bg-secondary-container/40 px-2 py-1 text-secondary"><%= resource.category %></span>
+              <span><%= resource.status %></span>
+            </div>
+            <dl class="space-y-3 text-sm">
+              <dt class="font-bold uppercase tracking-wider text-on-surface-variant">Author</dt>
+              <dd><%= resource.authorName %><%= resource.authorRole ? ' — ' + resource.authorRole : '' %></dd>
+              <dt class="font-bold uppercase tracking-wider text-on-surface-variant">Audience</dt>
+              <dd class="text-on-surface-variant"><%= resource.audience || '—' %></dd>
+              <dt class="font-bold uppercase tracking-wider text-on-surface-variant">Difficulty</dt>
+              <dd class="text-on-surface-variant"><%= resource.difficulty || '—' %></dd>
+              <dt class="font-bold uppercase tracking-wider text-on-surface-variant">Prerequisites</dt>
+              <dd class="text-on-surface-variant"><%= resource.prerequisites || '—' %></dd>
+              <dt class="font-bold uppercase tracking-wider text-on-surface-variant">Read time</dt>
+              <dd><%= resource.readTimeMinutes %> minutes</dd>
+              <dt class="font-bold uppercase tracking-wider text-on-surface-variant">Tags</dt>
+              <dd class="flex flex-wrap gap-1">
+                <% (resource.tagsList || []).forEach((t) => { %>
+                <span class="rounded-full bg-surface-container-low px-2 py-0.5 text-xs"><%= t %></span>
+                <% }) %>
+              </dd>
+            </dl>
+          </div>
+
+          <div class="rounded-xl bg-surface-container-low p-6 text-sm">
+            <h3 class="mb-2 font-bold uppercase tracking-wider text-on-surface-variant">SEO preview</h3>
+            <p class="font-semibold text-primary"><%= resource.seoTitle || resource.title %></p>
+            <p class="mt-2 text-on-surface-variant"><%= resource.seoDescription || resource.excerpt %></p>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <script>
+      function toggleProfileDropdown() {
+        const d = document.getElementById("profileDropdown");
+        if (d) d.classList.toggle("hidden");
+      }
+    </script>
+  </body>
+</html>

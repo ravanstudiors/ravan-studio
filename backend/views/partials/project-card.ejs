@@ -27,7 +27,7 @@
     </div>
     <div class="mt-6 flex items-center gap-2">
       <a href="/projects/<%= project.slug %>/edit" class="rounded-md border border-outline-variant/40 px-3 py-1.5 text-xs font-bold text-on-surface-variant transition-colors hover:bg-surface-container-low">Edit</a>
-      <form action="/projects/<%= project.slug %>/delete" method="post" onsubmit="return confirm('Delete this project?')">
+      <form action="/projects/<%= project.slug %>/delete" method="post" onsubmit="return confirm('Permanently delete this project? This cannot be undone.')">
         <button type="submit" class="rounded-md border border-error/30 px-3 py-1.5 text-xs font-bold text-error transition-colors hover:bg-error/10">Delete</button>
       </form>
     </div>

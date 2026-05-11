@@ -85,28 +85,21 @@
         </div>
       </div>
       <div class="flex items-center gap-6">
-          <div class="flex items-center gap-4 text-on-surface-variant">
-            <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
-              <span class="material-symbols-outlined">notifications</span>
-            </button>
-            <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
-              <span class="material-symbols-outlined">settings</span>
-            </button>
-          </div>
+          <%- include('partials/header-admin-actions') %>
           <div class="h-8 w-px bg-surface-container-highest"></div>
           <%- include('partials/profile-nav') %>
         </div>
     </header>
 
     <main class="ml-64 mt-16 min-h-screen p-8 space-y-8">
-      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <section class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
         <div class="bg-surface-container-lowest p-6 rounded-xl relative overflow-hidden group hover:shadow-lg transition-all duration-300">
           <div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
           <div class="flex justify-between items-start mb-4">
             <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Projects</p>
             <span class="material-symbols-outlined text-primary">folder_special</span>
           </div>
-          <p class="text-4xl font-black text-on-surface mb-1"><%= counts?.projects ?? 0 %></p>
+          <p class="text-4xl font-black text-on-surface mb-1"><%= (typeof counts !== 'undefined' && counts && counts.projects != null) ? counts.projects : 0 %></p>
           <p class="text-xs text-secondary font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-xs">trending_up</span>+12% from last month</p>
         </div>
         <div class="bg-surface-container-lowest p-6 rounded-xl relative overflow-hidden group hover:shadow-lg transition-all duration-300">
@@ -115,7 +108,7 @@
             <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Blog Posts</p>
             <span class="material-symbols-outlined text-primary">article</span>
           </div>
-          <p class="text-4xl font-black text-on-surface mb-1"><%= counts?.blogs ?? 0 %></p>
+          <p class="text-4xl font-black text-on-surface mb-1"><%= (typeof counts !== 'undefined' && counts && counts.blogs != null) ? counts.blogs : 0 %></p>
           <p class="text-xs text-primary font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-xs">auto_awesome</span>8 Drafts pending</p>
         </div>
         <div class="bg-surface-container-lowest p-6 rounded-xl relative overflow-hidden group hover:shadow-lg transition-all duration-300">
@@ -124,7 +117,7 @@
             <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Team Members</p>
             <span class="material-symbols-outlined text-primary">badge</span>
           </div>
-          <p class="text-4xl font-black text-on-surface mb-1"><%= counts?.team ?? 0 %></p>
+          <p class="text-4xl font-black text-on-surface mb-1"><%= (typeof counts !== 'undefined' && counts && counts.team != null) ? counts.team : 0 %></p>
           <p class="text-xs text-on-surface-variant font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-xs">diversity_3</span>Full capacity reached</p>
         </div>
         <div class="bg-surface-container-lowest p-6 rounded-xl relative overflow-hidden group hover:shadow-lg transition-all duration-300">
@@ -133,8 +126,17 @@
             <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Services</p>
             <span class="material-symbols-outlined text-primary">design_services</span>
           </div>
-          <p class="text-4xl font-black text-on-surface mb-1"><%= counts?.services ?? 0 %></p>
+          <p class="text-4xl font-black text-on-surface mb-1"><%= (typeof counts !== 'undefined' && counts && counts.services != null) ? counts.services : 0 %></p>
           <p class="text-xs text-primary font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-xs">sync</span>Active packages</p>
+        </div>
+        <div class="bg-surface-container-lowest p-6 rounded-xl relative overflow-hidden group hover:shadow-lg transition-all duration-300">
+          <div class="absolute top-0 left-0 w-1 h-full bg-emerald-600"></div>
+          <div class="flex justify-between items-start mb-4">
+            <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Resources</p>
+            <span class="material-symbols-outlined text-primary">menu_book</span>
+          </div>
+          <p class="text-4xl font-black text-on-surface mb-1"><%= (typeof counts !== 'undefined' && counts && counts.resources != null) ? counts.resources : 0 %></p>
+          <p class="text-xs text-emerald-700 font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-xs">description</span>Library assets</p>
         </div>
       </section>
 
@@ -147,42 +149,50 @@
             </div>
             <button class="signature-cta text-on-primary px-4 py-2 rounded-md text-sm font-bold flex items-center gap-2"><span class="material-symbols-outlined text-sm">download</span>Export Data</button>
           </div>
-          <div class="grid grid-cols-2 gap-8 mb-8">
+          <div class="mb-8">
             <div class="bg-surface-container-low rounded-xl p-6">
-              <p class="text-[0.6875rem] font-bold uppercase text-on-surface-variant tracking-widest mb-1">Total Emails</p>
-              <p class="text-3xl font-black text-on-surface">1,402</p>
-              <div class="mt-4 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden"><div class="bg-primary h-full" style="width: 75%;"></div></div>
-            </div>
-            <div class="bg-surface-container-low rounded-xl p-6">
-              <p class="text-[0.6875rem] font-bold uppercase text-on-surface-variant tracking-widest mb-1">Forms Submitted</p>
-              <p class="text-3xl font-black text-on-surface">329</p>
-              <div class="mt-4 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden"><div class="bg-secondary h-full" style="width: 45%;"></div></div>
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <p class="text-[0.6875rem] font-bold uppercase text-on-surface-variant tracking-widest mb-1">
+                    Forms submitted
+                  </p>
+                  <p class="text-3xl font-black text-on-surface"><%= (typeof formsSubmittedCount !== 'undefined' && formsSubmittedCount != null) ? formsSubmittedCount : 0 %></p>
+                  <p class="mt-1 text-xs text-on-surface-variant">
+                    From the public contact form — view all on the
+                    <a href="/clients" class="font-semibold text-primary hover:underline">Clients</a> page.
+                  </p>
+                </div>
+              </div>
+              <div class="mt-4 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                <% var formsBarPctDisplay = typeof formsBarPct !== 'undefined' ? Number(formsBarPct) : 0;
+                   if (!Number.isFinite(formsBarPctDisplay) || formsBarPctDisplay < 0) formsBarPctDisplay = 0;
+                   if (formsBarPctDisplay > 100) formsBarPctDisplay = 100; %>
+                <div class="bg-secondary h-full transition-[width] duration-300" style="width: <%= formsBarPctDisplay %>%;"></div>
+              </div>
             </div>
           </div>
           <div class="space-y-4">
-            <p class="text-xs font-bold text-on-surface uppercase tracking-widest border-b border-outline-variant/20 pb-2">Latest Inquiries</p>
+            <p class="text-xs font-bold text-on-surface uppercase tracking-widest border-b border-outline-variant/20 pb-2">Latest inquiries</p>
             <div class="space-y-2">
-              <div class="flex items-center justify-between p-4 hover:bg-surface-container-low rounded-lg transition-colors group">
-                <div class="flex items-center gap-4">
-                  <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold">JD</div>
-                  <div><p class="text-sm font-bold text-on-surface">John Doe</p><p class="text-xs text-on-surface-variant">E-commerce Development Query</p></div>
-                </div>
-                <span class="text-[0.6875rem] font-bold text-on-surface-variant opacity-60 group-hover:opacity-100 transition-opacity">2h ago</span>
+              <% var __recentLeads = (typeof recentLeads !== 'undefined' && Array.isArray(recentLeads)) ? recentLeads : []; %>
+              <% if (__recentLeads.length === 0) { %>
+              <div class="rounded-lg border border-dashed border-outline-variant/30 p-8 text-center text-sm text-on-surface-variant">
+                No submissions yet. They will appear here when visitors use your site contact form.
               </div>
-              <div class="flex items-center justify-between p-4 hover:bg-surface-container-low rounded-lg transition-colors group">
-                <div class="flex items-center gap-4">
-                  <div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary font-bold">SM</div>
-                  <div><p class="text-sm font-bold text-on-surface">Sarah Miller</p><p class="text-xs text-on-surface-variant">Brand Identity Redesign</p></div>
+              <% } else { %>
+              <% __recentLeads.forEach((lead) => { %>
+              <a href="<%= lead.href %>" class="flex items-center justify-between p-4 hover:bg-surface-container-low rounded-lg transition-colors group">
+                <div class="flex items-center gap-4 min-w-0">
+                  <div class="w-10 h-10 shrink-0 rounded-lg flex items-center justify-center font-bold <%= lead.avatarTone %>"><%= lead.initials %></div>
+                  <div class="min-w-0">
+                    <p class="text-sm font-bold text-on-surface truncate"><%= lead.name %></p>
+                    <p class="text-xs text-on-surface-variant truncate"><%= lead.line %></p>
+                  </div>
                 </div>
-                <span class="text-[0.6875rem] font-bold text-on-surface-variant opacity-60 group-hover:opacity-100 transition-opacity">5h ago</span>
-              </div>
-              <div class="flex items-center justify-between p-4 hover:bg-surface-container-low rounded-lg transition-colors group">
-                <div class="flex items-center gap-4">
-                  <div class="w-10 h-10 rounded-lg bg-tertiary-container/10 flex items-center justify-center text-tertiary font-bold">RK</div>
-                  <div><p class="text-sm font-bold text-on-surface">Robert King</p><p class="text-xs text-on-surface-variant">Maintenance Contract Inquiry</p></div>
-                </div>
-                <span class="text-[0.6875rem] font-bold text-on-surface-variant opacity-60 group-hover:opacity-100 transition-opacity">Yesterday</span>
-              </div>
+                <span class="text-[0.6875rem] font-bold text-on-surface-variant opacity-60 group-hover:opacity-100 transition-opacity shrink-0 ml-2"><%= lead.when %></span>
+              </a>
+              <% }); %>
+              <% } %>
             </div>
           </div>
         </div>
@@ -222,47 +232,50 @@
         <div class="p-8 border-b border-outline-variant/20 flex justify-between items-center">
           <div>
             <h2 class="text-xl font-bold text-on-surface tracking-tight">Project Velocity</h2>
-            <p class="text-sm text-on-surface-variant">Detailed status of ongoing high-priority initiatives.</p>
+            <p class="text-sm text-on-surface-variant">Latest projects by last update. Progress is estimated from each project&rsquo;s status.</p>
           </div>
-          <button class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">View All Projects<span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+          <a href="/projects" class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">
+            View all projects<span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </a>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead class="bg-surface-container-low">
               <tr>
-                <th class="px-8 py-4 text-[0.6875rem] font-black uppercase text-on-surface-variant tracking-wider">Client &amp; Project</th>
+                <th class="px-8 py-4 text-[0.6875rem] font-black uppercase text-on-surface-variant tracking-wider">Project</th>
                 <th class="px-8 py-4 text-[0.6875rem] font-black uppercase text-on-surface-variant tracking-wider">Status</th>
-                <th class="px-8 py-4 text-[0.6875rem] font-black uppercase text-on-surface-variant tracking-wider">Deadline</th>
-                <th class="px-8 py-4 text-[0.6875rem] font-black uppercase text-on-surface-variant tracking-wider">Assigned Team</th>
-                <th class="px-8 py-4 text-[0.6875rem] font-black uppercase text-on-surface-variant tracking-wider">Completion</th>
+                <th class="px-8 py-4 text-[0.6875rem] font-black uppercase text-on-surface-variant tracking-wider">Last updated</th>
+                <th class="px-8 py-4 text-[0.6875rem] font-black uppercase text-on-surface-variant tracking-wider">Tags</th>
+                <th class="px-8 py-4 text-[0.6875rem] font-black uppercase text-on-surface-variant tracking-wider">Progress</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-outline-variant/10">
+              <% var __velocityProjects = (typeof velocityProjects !== 'undefined' && Array.isArray(velocityProjects)) ? velocityProjects : []; %>
+              <% if (__velocityProjects.length === 0) { %>
+              <tr>
+                <td colspan="5" class="px-8 py-12 text-center text-sm text-on-surface-variant">No projects yet. Add one from the projects library.</td>
+              </tr>
+              <% } else { %>
+              <% __velocityProjects.forEach((p) => { %>
               <tr class="hover:bg-surface-container-low transition-colors">
-                <td class="px-8 py-6"><p class="text-sm font-bold text-on-surface">Sovereign Financial App</p><p class="text-xs text-on-surface-variant">Fintech • UI/UX &amp; React</p></td>
-                <td class="px-8 py-6"><span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-[0.6rem] font-black uppercase tracking-tighter">In Progress</span></td>
-                <td class="px-8 py-6 text-sm text-on-surface-variant">Oct 24, 2024</td>
                 <td class="px-8 py-6">
-                  <div class="flex -space-x-2">
-                    <img alt="Team 1" class="w-8 h-8 rounded-full border-2 border-surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu5Fs1ivgn2J78yGflVVZ7Dd99WbvdQljMcUJgTmD8eJLQ6s4LFec-ew3_uX2FnXL9tgX3lycqFWNZ5Ka1ZmpmaztX4JBhcTqQav94CKnL9fQncsC7vWCv51Jx3ECSV3b8qtib-m5V8EA3MxNenzWHoIrr7O3Atgwqr4RBEr4S4hTOTRvM6bo97yxN7Cuet7Vu12DbWJWO2wLGgVZeZ4pPULGu4W4gWUKjjkMIOfh2P1xQhi6kG3jzgnsvC0VVHwAfxRg8bOh3qbE" />
-                    <img alt="Team 2" class="w-8 h-8 rounded-full border-2 border-surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDh27TBMcLhs7vSM7FflgbFKhatN1SSI0XuaFxHT5v28KQOEZq0_hUwCpIw3xhYbP78K1UXncMQmcHVEMsNkUIplnFG1xLbgRrTZxK82-Sqs2-9mic9LWLvzleGSfa-RaVi03Xr4QlTUbmPIXPkTZgX1Ev8DM1oXbHriLXxUGPh9LAOd5v6qxMs9Q_1xAzoj9br6hKOEkb-OYcoqzTku4_ny-xBNwJd8LMyQVwG5GPMQZtm4DUJeV-2EnJn__rQgSNxU30gq0-U2eU" />
-                    <div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-container-highest flex items-center justify-center text-[0.6rem] font-bold">+3</div>
+                  <a href="<%= p.editHref %>" class="text-sm font-bold text-on-surface hover:text-primary hover:underline"><%= p.title %></a>
+                  <p class="text-xs text-on-surface-variant"><%= p.subtitle %><% if (p.featured) { %> <span class="ml-1 inline-block rounded-full bg-secondary/15 px-2 py-0.5 text-[0.6rem] font-black uppercase tracking-tighter text-secondary">Featured</span><% } %></p>
+                </td>
+                <td class="px-8 py-6"><span class="px-3 py-1 rounded-full text-[0.6rem] font-black uppercase tracking-tighter <%= p.statusChip %>"><%= p.statusLabel %></span></td>
+                <td class="px-8 py-6 text-sm text-on-surface-variant"><%= p.updated %></td>
+                <td class="px-8 py-6 text-sm text-on-surface-variant max-w-[12rem] truncate" title="<%= p.tagsDisplay %>"><%= p.tagsDisplay %></td>
+                <td class="px-8 py-6">
+                  <div class="flex items-center gap-4">
+                    <div class="w-32 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+                      <div class="h-full bg-primary rounded-full" style="width: <%= p.completion %>%;"></div>
+                    </div>
+                    <span class="text-xs font-bold text-on-surface"><%= p.completion %>%</span>
                   </div>
                 </td>
-                <td class="px-8 py-6"><div class="flex items-center gap-4"><div class="w-32 h-1.5 bg-surface-container-high rounded-full"><div class="h-full bg-primary rounded-full" style="width: 65%;"></div></div><span class="text-xs font-bold text-on-surface">65%</span></div></td>
               </tr>
-              <tr class="hover:bg-surface-container-low transition-colors">
-                <td class="px-8 py-6"><p class="text-sm font-bold text-on-surface">Green Valley E-Comm</p><p class="text-xs text-on-surface-variant">Retail • Shopify Headless</p></td>
-                <td class="px-8 py-6"><span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[0.6rem] font-black uppercase tracking-tighter">Review</span></td>
-                <td class="px-8 py-6 text-sm text-on-surface-variant">Oct 18, 2024</td>
-                <td class="px-8 py-6">
-                  <div class="flex -space-x-2">
-                    <img alt="Team 3" class="w-8 h-8 rounded-full border-2 border-surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGCRtqwQef5RbllwCf5cY5X9crVYHmZfoyY5OinB2acX3eaH4CQH3xKCru9C--rTV-EuABjS3_f-CoMZqmFIm1afFp2jjRPgLhzSGRzDAtzmBY5b_keyusnW7sFJMvjol-Y4MvWg8Nd_C-AImlrP3HrBb1HQtS7sNV5AfQOSto6fg0AzXdW_W9T81J8oOEru8ySn8P_Jczk8ouFeKq4v6hBB-lrzxOEnnFT6obTMXwIPtXVzeb72P6iJB0EHI1X2kImAPsb1XuxKA" />
-                    <img alt="Team 4" class="w-8 h-8 rounded-full border-2 border-surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOohckiSalOA4_TLVIgKPZ3VQ_517pp5AoDGAVrB-MYN44xCMkVcfjt6irrrN_Asrx0p8zE-awrnqqSzb1UzJx85ylQmCJdtjWBO029pyot31hdNedHIC5AxwKZHeoXO-abTeOD5sxWcCLV3p2zffRRC6PEd0vJJm-I5dB830nkWOpiihs3vyV6TIn9si7kLVaPQvIuCGD4ugvyIxg-6PM01NyAK_iuCpVJO1mzFd521Y1jtHJy48Oz_BpSKPH6lnJcHbUBGUlMYI" />
-                  </div>
-                </td>
-                <td class="px-8 py-6"><div class="flex items-center gap-4"><div class="w-32 h-1.5 bg-surface-container-high rounded-full"><div class="h-full bg-secondary rounded-full" style="width: 92%;"></div></div><span class="text-xs font-bold text-on-surface">92%</span></div></td>
-              </tr>
+              <% }); %>
+              <% } %>
             </tbody>
           </table>
         </div>

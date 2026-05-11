@@ -108,27 +108,24 @@
 
     <main class="ml-0 min-h-screen md:ml-64">
       <header class="fixed right-0 top-0 z-40 flex h-16 w-[calc(100%-16rem)] items-center justify-between bg-[#f6f9ff]/80 px-8 backdrop-blur-xl">
-  <div class="flex items-center gap-4 flex-1">
-    <div class="relative w-full max-w-md">
-      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
-      <input class="w-full rounded-md border-none bg-surface-container-highest/40 py-1.5 pl-10 pr-4 text-sm transition-all focus:ring-2 focus:ring-[#0b5f8c]/50" placeholder="Search..." type="text" />
-    </div>
-  </div>
-  <div class="flex items-center gap-6">
-    <div class="flex items-center gap-4 text-on-surface-variant">
-      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
-        <span class="material-symbols-outlined">notifications</span>
-      </button>
-      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
-        <span class="material-symbols-outlined">settings</span>
-      </button>
-    </div>
-    <div class="h-8 w-px bg-surface-container-highest"></div>
-    <%- include('partials/profile-nav') %>
-  </div>
-</header>
+        <div class="flex flex-1 items-center gap-4">
+          <div class="relative w-full max-w-md">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-lg text-on-surface-variant">search</span>
+            <input class="w-full rounded-md border-none bg-surface-container-highest/40 py-1.5 pl-10 pr-4 text-sm transition-all focus:ring-2 focus:ring-[#0b5f8c]/50" placeholder="Search..." type="text" />
+          </div>
+        </div>
+        <div class="flex items-center gap-6">
+          <%- include('partials/header-admin-actions') %>
+          <div class="h-8 w-px bg-surface-container-highest"></div>
+          <%- include('partials/profile-nav') %>
+        </div>
+      </header>
 
-      <form action="<%= formAction %>" method="post" class="pb-32">
+      <% 
+        var hasCover = project.image && String(project.image).trim().length > 0;
+        function hasImg(url) { return url && String(url).trim().length > 0; }
+      %>
+      <form action="<%= formAction %>" method="post" enctype="multipart/form-data" class="pb-32">
         <div class="mx-auto max-w-6xl space-y-12 p-6 md:p-10">
           <section class="space-y-2">
             <div class="flex items-center gap-2 text-on-surface-variant">
@@ -137,7 +134,7 @@
               <span class="text-[0.6875rem] font-bold uppercase tracking-widest">Portfolio</span>
             </div>
             <h2 class="text-[1.75rem] font-bold tracking-tight text-[#151c22]"><%= formMode === 'edit' ? 'Edit Project' : 'Create New Project' %></h2>
-            <p class="text-sm text-on-surface-variant"><%= formMode === 'edit' ? 'Update this portfolio entry and publish changes.' : 'Drafting a new entry for the Sovereign Curator\'s collection.' %></p>
+            <p class="text-sm text-on-surface-variant"><%= formMode === 'edit' ? 'Update this portfolio entry and publish changes.' : 'Draft a new portfolio case study.' %></p>
           </section>
 
           <div class="grid grid-cols-12 gap-8">
@@ -155,40 +152,47 @@
                   </div>
                   <div>
                     <label class="mb-2 block text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">Category</label>
-                    <input name="category" required class="w-full rounded-md border-none bg-surface-container-highest/40 px-4 py-3 text-sm focus:ring-2 focus:ring-[#0b5f8c]/50" placeholder="e.g. Fintech Solution" type="text" value="<%= project.category %>" />
+                    <select
+                      name="category"
+                      required
+                      class="w-full rounded-md border-none bg-surface-container-highest/40 px-4 py-3 text-sm focus:ring-2 focus:ring-[#0b5f8c]/50"
+                    >
+                      <% (typeof categoryOptions !== 'undefined' && categoryOptions ? categoryOptions : []).forEach(function (opt) { %>
+                      <option value="<%= opt %>" <%= String(project.category) === String(opt) ? 'selected' : '' %>><%= opt %></option>
+                      <% }); %>
+                    </select>
+                    <p class="mt-2 text-[10px] text-on-surface-variant">Shown in portfolio filters on the Next.js site.</p>
                   </div>
                   <div>
-                    <label class="mb-2 block text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">Status</label>
-                    <select name="status" class="w-full rounded-md border-none bg-surface-container-highest/40 px-4 py-3 text-sm focus:ring-2 focus:ring-[#0b5f8c]/50">
-                      <% statusOptions.forEach((item) => { %>
-                        <option value="<%= item.value %>" <%= item.value === project.status ? 'selected' : '' %>><%= item.label %></option>
-                      <% }) %>
+                    <label class="mb-2 block text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">
+                      Publication status
+                    </label>
+                    <select
+                      name="status"
+                      class="w-full rounded-md border-none bg-surface-container-highest/40 px-4 py-3 text-sm focus:ring-2 focus:ring-[#0b5f8c]/50"
+                      aria-describedby="status-help"
+                    >
+                      <% (typeof statusOptions !== 'undefined' && statusOptions ? statusOptions : []).forEach((item) => { %>
+                      <option value="<%= item.value %>" <%= String(project.status) === String(item.value) ? 'selected' : '' %>><%= item.label %></option>
+                      <% }); %>
                     </select>
+                    <p id="status-help" class="mt-2 text-[10px] leading-relaxed text-on-surface-variant">
+                      Only <span class="font-bold text-[#151c22]">Live</span> projects appear on the public portfolio site.
+                      Use <span class="font-semibold">In progress</span> or <span class="font-semibold">Stalled</span> while the case study is internal.
+                    </p>
                   </div>
                   <div class="md:col-span-2">
                     <label class="mb-2 block text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">Project URL</label>
-                    <input class="w-full rounded-md border-none bg-surface-container-highest/40 px-4 py-3 text-sm focus:ring-2 focus:ring-[#0b5f8c]/50" placeholder="https://" type="url" />
+                    <input name="projectUrl" type="url" inputmode="url" class="w-full rounded-md border-none bg-surface-container-highest/40 px-4 py-3 text-sm focus:ring-2 focus:ring-[#0b5f8c]/50" placeholder="https://live-site.example.com" value="<%= project.projectUrl || '' %>" />
+                    <p class="mt-2 text-[10px] text-on-surface-variant">Optional live or case-study link shown on the public portfolio page.</p>
                   </div>
                 </div>
               </div>
 
-              <div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-8">
-                <div class="absolute bottom-0 left-0 top-0 w-1 bg-[#ffba25]"></div>
-                <h3 class="mb-6 flex items-center gap-2 text-lg font-bold text-[#151c22]">
-                  <span class="material-symbols-outlined text-[#0b5f8c]">article</span>
-                  Case Study Narrative
-                </h3>
-                <div class="overflow-hidden rounded-xl border border-outline-variant/20">
-                  <div class="flex gap-4 border-b border-outline-variant/20 bg-surface-container-low px-4 py-2">
-                    <span class="material-symbols-outlined cursor-pointer text-on-surface-variant hover:text-primary">format_bold</span>
-                    <span class="material-symbols-outlined cursor-pointer text-on-surface-variant hover:text-primary">format_italic</span>
-                    <span class="material-symbols-outlined cursor-pointer text-on-surface-variant hover:text-primary">format_list_bulleted</span>
-                    <span class="material-symbols-outlined cursor-pointer text-on-surface-variant hover:text-primary">link</span>
-                    <span class="material-symbols-outlined cursor-pointer text-on-surface-variant hover:text-primary">image</span>
-                  </div>
-                  <textarea name="description" class="w-full border-none p-6 text-sm leading-relaxed focus:ring-0" placeholder="Start writing the narrative of this transformation..." rows="12"><%= project.description %></textarea>
-                </div>
-              </div>
+              <%- include('partials/project-narrative-block', { section: 1, title: 'Introduction', fieldName: 'introduction', value: project.introduction }) %>
+              <%- include('partials/project-narrative-block', { section: 2, title: 'Challenge and Approach', fieldName: 'challengeApproach', value: project.challengeApproach }) %>
+              <%- include('partials/project-narrative-block', { section: 3, title: 'The solution', fieldName: 'solution', value: project.solution }) %>
+              <%- include('partials/project-narrative-block', { section: 4, title: 'Outcome', fieldName: 'outcome', value: project.outcome }) %>
             </div>
 
             <div class="col-span-12 space-y-8 lg:col-span-4">
@@ -203,64 +207,57 @@
                 </div>
               </div>
 
-              <div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-6">
+              <section class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-6">
                 <div class="absolute bottom-0 left-0 top-0 w-1 bg-[#ffba25]"></div>
-                <h3 class="mb-4 text-sm font-bold uppercase tracking-widest text-[#151c22]">Media Assets</h3>
-                <div class="space-y-6">
-                  <div>
-                    <label class="mb-2 block text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">Cover Image</label>
-                    <div id="cover-upload-trigger" class="group flex aspect-video w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-surface-container-highest bg-surface-container-low transition-all hover:border-[#0b5f8c]/40 hover:bg-surface-container">
-                      <span class="material-symbols-outlined text-on-surface-variant transition-transform group-hover:scale-110">cloud_upload</span>
-                      <span class="mt-2 text-[10px] font-medium text-on-surface-variant">Click to upload cover</span>
-                    </div>
-                    <input id="cover-upload-input" name="coverFile" type="file" accept="image/*" class="hidden" />
-                    <input id="cover-url-input" name="image" class="mt-2 w-full rounded-md border-none bg-surface-container-highest/40 px-3 py-2 text-xs focus:ring-1 focus:ring-[#0b5f8c]/50" placeholder="https://image-url..." type="url" value="<%= project.image %>" />
-                  </div>
+                <div class="mb-6 flex items-center justify-between">
+                  <h3 class="text-sm font-bold tracking-tight text-[#151c22]">Featured Visual</h3>
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-primary">Cover</span>
                 </div>
-              </div>
-
-              <div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-6">
-                <div class="absolute bottom-0 left-0 top-0 w-1 bg-[#ffba25]"></div>
-                <h3 class="mb-4 text-sm font-bold uppercase tracking-widest text-[#151c22]">SEO Metadata</h3>
-                <div class="space-y-4">
-                  <div>
-                    <label class="mb-1 block text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">Meta Title</label>
-                    <input name="metaTitle" class="w-full rounded-md border-none bg-surface-container-highest/40 px-3 py-2 text-xs focus:ring-1 focus:ring-[#0b5f8c]/50" type="text" value="<%= project.metaTitle %>" />
-                  </div>
-                  <script>
-                    // Cover image upload logic
-                    const coverTrigger = document.getElementById('cover-upload-trigger');
-                    const coverInput = document.getElementById('cover-upload-input');
-                    const coverUrlInput = document.getElementById('cover-url-input');
-                    if (coverTrigger && coverInput && coverUrlInput) {
-                      coverTrigger.addEventListener('click', () => coverInput.click());
-                      coverInput.addEventListener('change', (e) => {
-                        const file = e.target.files && e.target.files[0];
-                        if (file) {
-                          const reader = new FileReader();
-                          reader.onload = function(ev) {
-                            coverUrlInput.value = ev.target.result;
-                          };
-                          reader.readAsDataURL(file);
-                        }
-                      });
-                    }
-                  </script>
-                  <div>
-                    <label class="mb-1 block text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">Meta Description</label>
-                    <textarea name="metaDescription" class="w-full rounded-md border-none bg-surface-container-highest/40 px-3 py-2 text-xs focus:ring-1 focus:ring-[#0b5f8c]/50" rows="3"><%= project.metaDescription %></textarea>
-                  </div>
-                  <div>
-                    <label class="mb-1 block text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">OG:Image</label>
-                    <div class="flex items-center gap-3 rounded-lg border border-outline-variant/10 bg-surface-container-low p-2">
-                      <div class="flex h-10 w-10 items-center justify-center rounded bg-surface-container-highest">
-                        <span class="material-symbols-outlined text-sm text-on-surface-variant">image</span>
+                <div class="relative">
+                  <input type="file" name="coverImage" accept="image/*" class="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0" id="coverImageInput" />
+                  <div id="imagePreviewContainer" class="group relative flex aspect-square cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-outline-variant/30 bg-surface-container-low transition-colors hover:border-primary/50">
+                    <div id="uploadPlaceholder" class="flex flex-col items-center justify-center <%= hasCover ? 'hidden' : '' %>">
+                      <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white text-primary shadow-sm transition-transform group-hover:scale-110">
+                        <span class="material-symbols-outlined text-3xl">add_photo_alternate</span>
                       </div>
-                      <input name="ogImage" class="w-full border-none bg-transparent text-[10px] font-medium text-on-surface-variant focus:ring-0" placeholder="Select Image..." type="text" value="<%= project.ogImage %>" />
+                      <span class="text-xs font-bold text-on-surface-variant">Click to upload</span>
+                      <span class="mt-1 text-[10px] text-on-surface-variant/60">Recommended: 1200 × 1200px</span>
                     </div>
+                    <img id="imagePreview" class="<%= hasCover ? '' : 'hidden' %> absolute inset-0 h-full w-full object-cover" alt="Featured visual preview" src="<%= hasCover ? project.image : '' %>" />
                   </div>
                 </div>
-              </div>
+                <p class="mt-4 rounded-lg bg-surface-container-low/50 p-3 text-[10px] leading-relaxed text-on-surface-variant">
+                  <span class="material-symbols-outlined mr-1 align-middle text-xs">info</span>
+                  Strong hero imagery anchors the portfolio card and detail page.
+                </p>
+              </section>
+
+              <section class="relative space-y-6 overflow-hidden rounded-xl bg-surface-container-lowest p-6">
+                <div class="absolute bottom-0 left-0 top-0 w-1 bg-[#ffba25]"></div>
+                <h3 class="text-sm font-bold tracking-tight text-[#151c22]">Additional Images (Optional)</h3>
+                <p class="mb-4 text-[10px] text-on-surface-variant">Upload up to five more images for the public portfolio detail carousel.</p>
+
+                <% [2, 3, 4, 5, 6].forEach(function (n) { 
+                     var pk = 'image' + n;
+                     var field = pk;
+                     var url = project[field] || '';
+                     var show = hasImg(url);
+                %>
+                  <div>
+                    <label class="mb-2 block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Image <%= n %></label>
+                    <div class="relative">
+                      <input type="file" name="<%= field %>" accept="image/*" class="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0" id="<%= field %>Input" />
+                      <div class="group relative flex w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-md bg-surface-container-low py-3 transition-colors hover:bg-surface-container-high">
+                        <div class="<%= field %>Placeholder flex items-center justify-center gap-2 <%= show ? 'hidden' : '' %>">
+                          <span class="material-symbols-outlined text-lg text-on-surface-variant">image</span>
+                          <span class="text-xs font-bold text-on-surface-variant">Upload Image <%= n %></span>
+                        </div>
+                        <img class="<%= field %>Preview <%= show ? '' : 'hidden' %> absolute inset-0 h-full w-full object-cover" alt="Image <%= n %> preview" src="<%= show ? url : '' %>" />
+                      </div>
+                    </div>
+                  </div>
+                <% }); %>
+              </section>
             </div>
           </div>
         </div>
@@ -269,9 +266,8 @@
           <div class="flex items-center gap-4">
             <div class="flex items-center gap-2">
               <span class="h-2 w-2 rounded-full bg-[#ffba25]"></span>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Status: Drafting</span>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Portfolio editor</span>
             </div>
-            <span class="hidden text-[10px] font-medium text-on-surface-variant sm:inline">Last saved: Just now</span>
           </div>
           <div class="flex items-center gap-4">
             <a href="/projects" class="rounded-md px-6 py-2.5 text-sm font-bold text-[#0b5f8c] transition-colors hover:bg-[#0b5f8c]/5">Cancel</a>
@@ -341,6 +337,177 @@
         tagsInput.addEventListener('input', renderTags);
         renderTags();
       })();
+
+      function cleanProjectHtml(html) {
+        let text = html.replace(/<br\s*\/?>/gi, '\n');
+        text = text.replace(/<div>\s*<\/div>/gi, '');
+        text = text.replace(/<div>/gi, '');
+        text = text.replace(/<\/div>/gi, '\n');
+        return text.trim();
+      }
+
+      function syncProjectEditors() {
+        for (let i = 1; i <= 4; i++) {
+          const editor = document.getElementById(`projectSection${i}-editor`);
+          const input = document.getElementById(`projectSection${i}-input`);
+          if (editor && input) {
+            input.value = cleanProjectHtml(editor.innerHTML || '');
+          }
+        }
+      }
+
+      ['projectSection1', 'projectSection2', 'projectSection3', 'projectSection4'].forEach((sectionId) => {
+        const editor = document.getElementById(`${sectionId}-editor`);
+        const input = document.getElementById(`${sectionId}-input`);
+
+        if (editor && input) {
+          const initialContent = input.value;
+          if (initialContent) {
+            const temp = document.createElement('div');
+            temp.innerHTML = initialContent;
+            editor.textContent = temp.textContent || temp.innerText || '';
+          }
+
+          editor.addEventListener('paste', function (e) {
+            e.preventDefault();
+            const text = e.clipboardData.getData('text/plain');
+            document.execCommand('insertText', false, text);
+          });
+
+          editor.addEventListener('input', syncProjectEditors);
+        }
+      });
+
+      document.querySelectorAll('.toolbar').forEach((toolbar) => {
+        const sectionNum = toolbar.getAttribute('data-section');
+        const editor = document.getElementById(`projectSection${sectionNum}-editor`);
+        if (!editor) return;
+
+        toolbar.querySelectorAll('button[type="button"]').forEach((button) => {
+          const icon = button.querySelector('.material-symbols-outlined');
+          if (!icon) return;
+
+          const iconText = icon.textContent;
+
+          button.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            editor.focus();
+
+            switch (iconText) {
+              case 'format_bold':
+                document.execCommand('bold', false, null);
+                break;
+              case 'format_italic':
+                document.execCommand('italic', false, null);
+                break;
+              case 'format_underlined':
+                document.execCommand('underline', false, null);
+                break;
+              case 'strikethrough_s':
+                document.execCommand('strikethrough', false, null);
+                break;
+              case 'format_h1':
+                document.execCommand('formatBlock', false, '<h1>');
+                break;
+              case 'format_h2':
+                document.execCommand('formatBlock', false, '<h2>');
+                break;
+              case 'format_quote':
+                document.execCommand('formatBlock', false, '<blockquote>');
+                break;
+              case 'format_list_bulleted':
+                document.execCommand('insertUnorderedList', false, null);
+                break;
+              case 'format_list_numbered':
+                document.execCommand('insertOrderedList', false, null);
+                break;
+              case 'link': {
+                const url = prompt('Enter URL:');
+                if (url) {
+                  document.execCommand('createLink', false, url);
+                }
+                break;
+              }
+              case 'code': {
+                const selection = window.getSelection();
+                if (selection.toString()) {
+                  document.execCommand('insertHTML', false, '<code>' + selection.toString() + '</code>');
+                } else {
+                  document.execCommand('insertHTML', false, '<code>code</code>');
+                }
+                break;
+              }
+            }
+
+            syncProjectEditors();
+          });
+        });
+      });
+
+      const form = document.querySelector('form[method="post"]');
+      if (form) {
+        form.addEventListener('submit', function () {
+          syncProjectEditors();
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const coverImageInput = document.getElementById('coverImageInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+
+        if (coverImageInput && imagePreview && uploadPlaceholder) {
+          coverImageInput.addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+              const reader = new FileReader();
+              reader.onload = function (ev) {
+                imagePreview.src = ev.target.result;
+                imagePreview.classList.remove('hidden');
+                uploadPlaceholder.classList.add('hidden');
+              };
+              reader.readAsDataURL(file);
+            }
+          });
+
+          uploadPlaceholder.addEventListener('click', function () {
+            coverImageInput.click();
+          });
+        }
+
+        ['image2', 'image3', 'image4', 'image5', 'image6'].forEach(function (imageNum) {
+          const imageInput = document.getElementById(imageNum + 'Input');
+          const imagePreview = document.querySelector('.' + imageNum + 'Preview');
+          const imagePlaceholder = document.querySelector('.' + imageNum + 'Placeholder');
+          const group = imagePlaceholder && imagePlaceholder.closest('.group');
+
+          if (imageInput && imagePreview && imagePlaceholder && group) {
+            imageInput.addEventListener('change', function (e) {
+              const file = e.target.files[0];
+              if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function (ev) {
+                  imagePreview.src = ev.target.result;
+                  imagePreview.classList.remove('hidden');
+                  imagePlaceholder.classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+              }
+            });
+
+            group.addEventListener('click', function (e) {
+              if (
+                e.target === group ||
+                (imagePlaceholder && (e.target === imagePlaceholder || imagePlaceholder.contains(e.target)))
+              ) {
+                imageInput.click();
+              }
+            });
+          }
+        });
+      });
     </script>
   </body>
 </html>

@@ -1,0 +1,14 @@
+<%#
+  Contact form submissions + CMS settings. Only SUPER_ADMIN / ADMIN can access those routes.
+%>
+<% const showHeaderAdminActions = typeof userRole !== 'undefined' && (userRole === 'SUPER_ADMIN' || userRole === 'ADMIN'); %>
+<% if (showHeaderAdminActions) { %>
+<div class="flex items-center gap-4 text-on-surface-variant">
+  <a href="/clients" class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]" title="Form submissions" aria-label="Form submissions">
+    <span class="material-symbols-outlined">notifications</span>
+  </a>
+  <a href="/settings" class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]" title="Settings" aria-label="Settings">
+    <span class="material-symbols-outlined">settings</span>
+  </a>
+</div>
+<% } %>

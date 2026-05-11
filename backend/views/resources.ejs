@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %> | <%= appName %></title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              background: "#f6f9ff",
+              primary: "#0b5f8c",
+              secondary: "#7c5800",
+              "primary-container": "#3378a6",
+              "secondary-container": "#ffba25",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-highest": "#dce3eb",
+              "surface-container-low": "#edf4fd",
+              "on-surface": "#151c22",
+              "on-surface-variant": "#40484e",
+              "outline-variant": "#c0c7d0",
+              error: "#ba1a1a",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body { font-family: "Inter", sans-serif; }
+      .material-symbols-outlined { font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24; }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface">
+    <%- include('partials/sidebar') %>
+    <header class="fixed right-0 top-0 z-40 flex h-16 w-[calc(100%-16rem)] items-center justify-between bg-[#f6f9ff]/80 px-8 backdrop-blur-xl">
+      <div class="flex flex-1 items-center gap-4">
+        <div class="relative w-full max-w-md">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-lg text-on-surface-variant">search</span>
+          <input type="text" placeholder="Search..." class="w-full rounded-md border-none bg-surface-container-highest/40 py-1.5 pl-10 pr-4 text-sm focus:ring-2 focus:ring-[#0b5f8c]/50" />
+        </div>
+      </div>
+      <div class="flex items-center gap-6">
+        <%- include('partials/header-admin-actions') %>
+        <div class="h-8 w-px bg-surface-container-highest"></div>
+        <%- include('partials/profile-nav') %>
+      </div>
+    </header>
+
+    <main class="ml-64 min-h-screen p-8 pt-24">
+      <div class="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <div class="mb-2 flex items-center gap-2 text-[0.6875rem] font-bold uppercase tracking-widest text-secondary">
+            <span class="h-[2px] w-8 bg-secondary-container"></span>
+            Marketing library
+          </div>
+          <h2 class="text-3xl font-extrabold tracking-tighter text-on-surface">Resources</h2>
+          <p class="mt-1 max-w-xl text-sm text-on-surface-variant">Guides, templates, checklists, and tooling published from the CMS to the marketing site.</p>
+        </div>
+        <a href="/resources/new" class="inline-flex items-center gap-2 rounded-md bg-gradient-to-br from-primary to-primary-container px-6 py-3 font-semibold text-white shadow-lg transition hover:opacity-95">
+          <span class="material-symbols-outlined">add</span>
+          New resource
+        </a>
+      </div>
+
+      <div class="mb-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-6 hover:shadow-lg">
+          <div class="absolute left-0 top-0 h-full w-1 bg-primary"></div>
+          <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Total</p>
+          <p class="mt-2 text-3xl font-black"><%= stats.total %></p>
+        </div>
+        <div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-6 hover:shadow-lg">
+          <div class="absolute left-0 top-0 h-full w-1 bg-emerald-500"></div>
+          <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Published</p>
+          <p class="mt-2 text-3xl font-black"><%= stats.published %></p>
+        </div>
+        <div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-6 hover:shadow-lg">
+          <div class="absolute left-0 top-0 h-full w-1 bg-secondary-container"></div>
+          <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Drafts</p>
+          <p class="mt-2 text-3xl font-black"><%= stats.drafts %></p>
+        </div>
+        <div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-6 hover:shadow-lg">
+          <div class="absolute left-0 top-0 h-full w-1 bg-indigo-500"></div>
+          <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Avg read (min)</p>
+          <p class="mt-2 text-3xl font-black"><%= stats.avgReadTime %>m</p>
+          <p class="mt-1 text-[10px] text-on-surface-variant">Featured flagged: <%= stats.featured %></p>
+        </div>
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <% resources.forEach((resource) => { %>
+        <article class="group flex flex-col overflow-hidden rounded-xl bg-surface-container-lowest transition hover:shadow-2xl">
+          <div class="relative h-52 overflow-hidden">
+            <img class="h-full w-full object-cover transition duration-500 group-hover:scale-105" src="<%= resource.cover %>" alt="<%= resource.title %>" />
+            <div class="absolute right-3 top-3 flex flex-wrap gap-1">
+              <% if (resource.status === 'PUBLISHED') { %>
+              <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-800">Published</span>
+              <% } else if (resource.status === 'SCHEDULED') { %>
+              <span class="rounded-full bg-secondary-container/40 px-2 py-0.5 text-[10px] font-bold uppercase text-secondary">Scheduled</span>
+              <% } else { %>
+              <span class="rounded-full bg-surface-container-highest px-2 py-0.5 text-[10px] font-bold uppercase text-on-surface-variant">Draft</span>
+              <% } %>
+              <% if (resource.featured) { %>
+              <span class="rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold uppercase text-white">Featured</span>
+              <% } %>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col gap-3 p-6">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-primary"><%= resource.assetType %> · <%= resource.category %></p>
+            <h3 class="text-lg font-extrabold leading-snug text-on-surface">
+              <a href="/resources/<%= resource.slug %>" class="hover:underline"><%= resource.title %></a>
+            </h3>
+            <p class="line-clamp-3 text-sm text-on-surface-variant"><%= resource.excerpt %></p>
+            <div class="mt-auto flex flex-wrap gap-2 pt-2">
+              <span class="text-xs text-on-surface-variant"><%= resource.readTimeMinutes %> min read</span>
+              <% (resource.tagsList || []).slice(0, 3).forEach((tag) => { %>
+              <span class="rounded-full bg-surface-container-low px-2 py-0.5 text-[10px] font-semibold text-on-surface-variant"><%= tag %></span>
+              <% }) %>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center gap-2">
+              <a href="/resources/<%= resource.slug %>" class="rounded-md border border-outline-variant/40 px-3 py-1.5 text-xs font-bold text-on-surface-variant transition-colors hover:bg-surface-container-low">View</a>
+              <a href="/resources/<%= resource.slug %>/edit" class="rounded-md border border-outline-variant/40 px-3 py-1.5 text-xs font-bold text-on-surface-variant transition-colors hover:bg-surface-container-low">Edit</a>
+              <form action="/resources/<%= resource.slug %>/delete" method="post" class="inline" onsubmit="return confirm('Permanently delete this resource? This cannot be undone.')">
+                <button type="submit" class="rounded-md border border-error/30 px-3 py-1.5 text-xs font-bold text-error transition-colors hover:bg-error/10">Delete</button>
+              </form>
+            </div>
+          </div>
+        </article>
+        <% }) %>
+      </div>
+      <% if (resources.length === 0) { %>
+      <div class="rounded-xl border border-dashed border-outline-variant/40 p-12 text-center text-on-surface-variant">No resources yet. Create one to start.</div>
+      <% } %>
+    </main>
+    <script>
+      function toggleProfileDropdown() {
+        const d = document.getElementById("profileDropdown");
+        if (d) d.classList.toggle("hidden");
+      }
+    </script>
+  </body>
+</html>

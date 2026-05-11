@@ -1,0 +1,19 @@
+<% const safeVal = typeof value !== 'undefined' && value !== null ? value : ''; %>
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-8">
+  <div class="absolute bottom-0 left-0 top-0 w-1 bg-[#ffba25]"></div>
+  <h3 class="mb-6 flex items-center gap-2 text-lg font-bold text-[#151c22]">
+    <span class="material-symbols-outlined text-[#0b5f8c]">article</span>
+    <%= title %>
+  </h3>
+  <div class="flex flex-col overflow-hidden rounded-xl border border-outline-variant/20 bg-white">
+    <%- include('./rich-text-toolbar', { section }) %>
+    <div
+      class="prose flex-1 max-w-none p-4 text-on-surface min-h-[280px]"
+      contenteditable="true"
+      id="projectSection<%= section %>-editor"
+      data-section="<%= section %>"
+      style="white-space: pre-wrap; word-wrap: break-word; outline: none; font-size: 15px; line-height: 1.6;"
+    ></div>
+  </div>
+  <input type="hidden" name="<%= fieldName %>" id="projectSection<%= section %>-input" value="<%= safeVal %>" />
+</div>

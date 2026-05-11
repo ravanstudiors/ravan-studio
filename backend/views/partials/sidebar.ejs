@@ -2,10 +2,16 @@
 <aside class="fixed left-0 top-0 z-50 flex h-screen w-64 flex-col border-r border-white/5 bg-[#2a3137] py-6 text-white shadow-xl max-md:hidden">
   <div class="mb-10 px-6">
     <div class="flex items-center gap-3">
-      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-container">
-        <span class="material-symbols-outlined text-lg text-white">layers</span>
-      </div>
-      <div>
+      <img
+        src="/brand/logo-transparent.png"
+        alt=""
+        width="140"
+        height="36"
+        class="h-9 max-w-[min(11rem,100%)] w-auto shrink-0 object-contain object-left"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="min-w-0">
         <h1 class="text-lg font-bold tracking-tighter"><%= appName %></h1>
         <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400"><%= appTagline %></p>
       </div>
@@ -17,9 +23,10 @@
     // Role-based navigation filtering
     const roleBasedItems = [];
     if (typeof userRole !== 'undefined' && userRole === 'EDITOR') {
-      // Editors can only access Blog (no Dashboard)
+      // Editors can access Blog + Resources library (no Dashboard)
       roleBasedItems.push(
-        { label: 'Blog', icon: 'edit_note', href: '/blogs', active: navigationItems.find(item => item.href === '/blogs')?.active || false }
+        { label: 'Blog', icon: 'edit_note', href: '/blogs', active: navigationItems.find(item => item.href === '/blogs')?.active || false },
+        { label: 'Resources', icon: 'menu_book', href: '/resources', active: navigationItems.find(item => item.href === '/resources')?.active || false }
       );
     } else {
       // SUPER_ADMIN and ADMIN can access all pages

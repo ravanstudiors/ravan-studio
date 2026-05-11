@@ -9,296 +9,158 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script>
       tailwind.config = {
-        darkMode: 'class',
+        darkMode: "class",
         theme: {
           extend: {
             colors: {
-              background: '#f6f9ff',
-              primary: '#0b5f8c',
-              secondary: '#7c5800',
-              'primary-container': '#3378a6',
-              'secondary-container': '#ffba25',
-              'surface-container-lowest': '#ffffff',
-              'surface-container-low': '#edf4fd',
-              'surface-container-highest': '#dce3eb',
-              'on-surface': '#151c22',
-              'on-surface-variant': '#40484e',
-              'outline-variant': '#c0c7d0',
-              'tertiary-container': '#6c737a',
-              tertiary: '#535b61',
-              error: '#ba1a1a'
-            }
-          }
-        }
+              background: "#f6f9ff",
+              primary: "#0b5f8c",
+              secondary: "#7c5800",
+              "primary-container": "#3378a6",
+              "secondary-container": "#ffba25",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-low": "#edf4fd",
+              "surface-container-highest": "#dce3eb",
+              "on-surface": "#151c22",
+              "on-surface-variant": "#40484e",
+              "outline-variant": "#c0c7d0",
+              "tertiary-container": "#6c737a",
+              tertiary: "#535b61",
+              error: "#ba1a1a",
+            },
+          },
+        },
       };
     </script>
     <style>
-      body { font-family: 'Inter', sans-serif; }
-      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-      .active-icon { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      .active-icon {
+        font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
     </style>
   </head>
   <body class="bg-background text-on-surface antialiased">
-    <aside class="fixed left-0 top-0 z-50 flex h-screen w-64 flex-col border-r border-white/5 bg-[#2a3137] py-6 text-white shadow-xl max-md:hidden">
-      <div class="mb-10 px-6">
-        <div class="flex items-center gap-3">
-          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-container">
-            <span class="material-symbols-outlined text-lg text-white">layers</span>
-          </div>
-          <div>
-            <h1 class="text-lg font-bold tracking-tighter"><%= appName %></h1>
-            <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400"><%= appTagline %></p>
-          </div>
-        </div>
-      </div>
-      <nav class="flex-1 px-3 space-y-1">
-        <% navigationItems.forEach((item) => { %>
-          <a href="<%= item.href %>" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium tracking-tight transition-all duration-200 hover:bg-white/5 hover:text-white <%= item.active ? 'bg-[#0b5f8c]/20 text-[#dce3eb] backdrop-blur-md font-semibold scale-95' : 'text-slate-400' %>">
-            <span class="material-symbols-outlined <%= item.active ? 'active-icon' : '' %>"><%= item.icon %></span>
-            <span><%= item.label %></span>
-          </a>
-        <% }) %>
-      </nav>
-    </aside>
+    <%- include('partials/sidebar') %>
 
     <header class="fixed right-0 top-0 z-40 flex h-16 w-[calc(100%-16rem)] items-center justify-between bg-[#f6f9ff]/80 px-8 backdrop-blur-xl">
-  <div class="flex items-center gap-4 flex-1">
-    <div class="relative w-full max-w-md">
-      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
-      <input class="w-full rounded-md border-none bg-surface-container-highest/40 py-1.5 pl-10 pr-4 text-sm transition-all focus:ring-2 focus:ring-[#0b5f8c]/50" placeholder="Search..." type="text" />
-    </div>
-  </div>
-  <div class="flex items-center gap-6">
-    <div class="flex items-center gap-4 text-on-surface-variant">
-      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
-        <span class="material-symbols-outlined">notifications</span>
-      </button>
-      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
-        <span class="material-symbols-outlined">settings</span>
-      </button>
-    </div>
-    <div class="h-8 w-px bg-surface-container-highest"></div>
-    <%- include('partials/profile-nav') %>
-  </div>
-</header>
+      <div class="flex flex-1 items-center gap-4">
+        <div class="relative w-full max-w-md">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-lg text-on-surface-variant">search</span>
+          <input
+            class="w-full rounded-md border-none bg-surface-container-highest/40 py-1.5 pl-10 pr-4 text-sm transition-all focus:ring-2 focus:ring-[#0b5f8c]/50"
+            placeholder="Search..."
+            type="text"
+          />
+        </div>
+      </div>
+      <div class="flex items-center gap-6">
+        <%- include('partials/header-admin-actions') %>
+        <div class="h-8 w-px bg-surface-container-highest"></div>
+        <%- include('partials/profile-nav') %>
+      </div>
+    </header>
 
-    <main class="ml-64 min-h-screen bg-background px-8 pb-12 pt-24 space-y-12">
-      <div class="flex justify-between items-end">
+    <main class="ml-64 min-h-screen space-y-10 bg-background px-8 pb-12 pt-24">
+      <div class="flex items-end justify-between">
         <div>
           <div class="mb-4 flex items-center gap-2 text-[0.6875rem] font-bold uppercase tracking-widest text-secondary">
             <span class="h-[2px] w-8 bg-secondary-container"></span>
             Internal Directory
           </div>
-          <h2 class="mb-2 text-3xl font-extrabold leading-tight tracking-tighter text-on-surface">Clients Collective</h2>
-          
-        </div>
-        <div class="flex gap-3">
-          <a href="/clients/export" class="bg-surface-container-lowest text-primary px-4 py-2 rounded-md text-sm font-semibold border border-outline-variant/20 hover:bg-surface-container-low transition-all">Export Report</a>
-          <a href="/clients?compose=1" class="bg-secondary-container text-[#6d4d00] px-4 py-2 rounded-md text-sm font-bold shadow-sm hover:opacity-90 transition-all">Write Email</a>
+          <h2 class="mb-2 text-3xl font-extrabold leading-tight tracking-tighter text-on-surface">Clients</h2>
+          <p class="max-w-xl text-sm text-on-surface-variant">Website contact form submissions from your marketing site appear here.</p>
         </div>
       </div>
 
-      <% if (composeOpen) { %>
-        <section class="rounded-2xl border border-outline-variant/10 bg-surface-container-lowest p-6 shadow-sm">
-          <div class="mb-6 flex items-center justify-between">
-            <div>
-              <h3 class="text-lg font-bold text-on-surface">Compose Email</h3>
-              <p class="mt-1 text-sm text-on-surface-variant">This opens a Gmail draft addressed from your admin workflow context.</p>
-            </div>
-            <a href="/clients" class="text-sm font-semibold text-primary hover:underline">Close</a>
-          </div>
-          <form action="/clients/compose" method="post" class="space-y-4">
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div>
-                <label class="mb-2 block text-xs font-bold uppercase tracking-widest text-on-surface-variant">From</label>
-                <input type="text" readonly value="<%= adminEmail %>" class="w-full rounded-md border-none bg-surface-container-low px-4 py-3 text-sm text-on-surface-variant focus:ring-0" />
-              </div>
-              <div>
-                <label class="mb-2 block text-xs font-bold uppercase tracking-widest text-on-surface-variant">To</label>
-                <input name="to" type="email" required value="<%= composeDraft.to || '' %>" class="w-full rounded-md border-none bg-surface-container-low px-4 py-3 text-sm focus:ring-2 focus:ring-primary/30" placeholder="client@company.com" />
-              </div>
-            </div>
-            <div>
-              <label class="mb-2 block text-xs font-bold uppercase tracking-widest text-on-surface-variant">Subject</label>
-              <input name="subject" type="text" required value="<%= composeDraft.subject || '' %>" class="w-full rounded-md border-none bg-surface-container-low px-4 py-3 text-sm focus:ring-2 focus:ring-primary/30" placeholder="Email subject" />
-            </div>
-            <div>
-              <label class="mb-2 block text-xs font-bold uppercase tracking-widest text-on-surface-variant">Message</label>
-              <textarea name="body" rows="6" class="w-full resize-none rounded-md border-none bg-surface-container-low px-4 py-3 text-sm leading-relaxed focus:ring-2 focus:ring-primary/30" placeholder="Write your message..."><%= composeDraft.body || '' %></textarea>
-            </div>
-            <div class="flex justify-end gap-3">
-              <a href="/clients" class="rounded-md px-4 py-2 text-sm font-semibold text-primary hover:bg-primary/5">Cancel</a>
-              <button type="submit" class="rounded-md bg-primary px-5 py-2 text-sm font-bold text-white shadow-sm hover:opacity-90">Open Gmail Draft</button>
-            </div>
-          </form>
-        </section>
-      <% } %>
-
       <section class="space-y-6">
         <div class="flex items-center gap-3">
-          <div class="w-1 h-6 bg-secondary rounded-full"></div>
-          <h3 class="text-lg font-bold text-on-surface">Direct Emails Received</h3>
+          <div class="h-6 w-1 rounded-full bg-secondary"></div>
+          <h3 class="text-lg font-bold text-on-surface">Contact form submissions</h3>
+          <span class="rounded-full bg-surface-container-low px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant"><%= formSubmissions.length %> total</span>
         </div>
-        <div class="bg-slate-100/50 rounded-2xl overflow-hidden border border-outline-variant/10 min-h-[600px] flex">
-          <div class="w-80 border-r border-outline-variant/10 bg-surface-container-lowest/40 flex flex-col">
-            <div class="p-4 border-b border-outline-variant/10 flex justify-between items-center">
-              <span class="text-[11px] uppercase tracking-widest font-black text-on-surface-variant">Inbox (<%= emailThreads.length %>)</span>
-              <span class="material-symbols-outlined text-sm text-on-surface-variant cursor-pointer">filter_list</span>
-            </div>
-            <div class="flex-1 overflow-y-auto">
-              <% if (emailThreads.length === 0) { %>
-                <div class="p-6 text-sm text-on-surface-variant">No active email threads right now.</div>
-              <% } %>
-              <% emailThreads.forEach((thread) => { %>
-                <a href="/clients?email=<%= thread.id %>" class="block p-4 border-b border-outline-variant/5 transition-colors <%= selectedThread && selectedThread.id === thread.id ? 'bg-white border-l-4 border-primary shadow-sm' : 'hover:bg-white/40' %>">
-                  <div class="flex justify-between items-start mb-1">
-                    <span class="font-bold text-sm text-on-surface"><%= thread.name %></span>
-                    <span class="text-[10px] <%= selectedThread && selectedThread.id === thread.id ? 'text-primary font-bold' : 'text-on-surface-variant' %>"><%= thread.timeLabel %></span>
-                  </div>
-                  <p class="mb-1 truncate text-xs <%= selectedThread && selectedThread.id === thread.id ? 'text-primary font-bold' : 'text-on-surface-variant font-medium' %>"><%= thread.subject %></p>
-                  <p class="line-clamp-2 text-[11px] text-on-surface-variant"><%= thread.preview %></p>
-                </a>
-              <% }) %>
-            </div>
-          </div>
-
-          <div class="flex-1 bg-white flex flex-col">
-            <% if (selectedThread) { %>
-              <div class="h-14 border-b border-outline-variant/10 px-6 flex items-center justify-between">
-                <div class="flex gap-4">
-                  <a href="/clients?compose=1&to=<%= encodeURIComponent(selectedThread.email) %>&subject=<%= encodeURIComponent(selectedThread.subject.toLowerCase().startsWith('re:') ? selectedThread.subject : `Re: ${selectedThread.subject}`) %>" class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-xl">reply</span></a>
-                  <form action="/clients/emails/<%= selectedThread.id %>/archive" method="post">
-                    <button type="submit" class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-xl">archive</span></button>
-                  </form>
-                  <form action="/clients/emails/<%= selectedThread.id %>/delete" method="post">
-                    <button type="submit" class="text-on-surface-variant hover:text-error"><span class="material-symbols-outlined text-xl">delete</span></button>
-                  </form>
-                </div>
-                <a href="/clients?compose=1&to=<%= encodeURIComponent(selectedThread.email) %>&subject=<%= encodeURIComponent(selectedThread.subject) %>" class="text-on-surface-variant"><span class="material-symbols-outlined text-xl">more_vert</span></a>
-              </div>
-              <div class="flex-1 overflow-y-auto p-10">
-                <div class="flex justify-between items-start mb-10">
-                  <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-surface-container-low">
-                      <img class="w-full h-full object-cover" src="<%= selectedThread.avatar %>" alt="<%= selectedThread.name %>" />
-                    </div>
-                    <div>
-                      <h4 class="font-bold text-lg text-on-surface"><%= selectedThread.name %></h4>
-                      <div class="flex items-center gap-2">
-                        <span class="text-sm text-primary font-medium"><%= selectedThread.email %></span>
-                        <span class="text-[10px] text-on-surface-variant">to <%= adminEmail %></span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="text-right">
-                    <span class="text-xs text-on-surface-variant"><%= selectedThread.receivedAtLabel %></span>
-                    <div class="mt-1">
-                      <span class="bg-primary-container/10 text-primary px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider"><%= selectedThread.status %></span>
-                    </div>
-                  </div>
-                </div>
-                <h2 class="text-2xl font-black text-on-surface mb-8"><%= selectedThread.subject %></h2>
-                <div class="text-on-surface-variant max-w-2xl leading-relaxed space-y-4 text-sm">
-                  <% selectedThread.body.forEach((paragraph, index) => { %>
-                    <p>
-                      <%= paragraph %>
-                      <% if (index === selectedThread.body.length - 1) { %>
-                        <br><span class="font-bold text-on-surface"><%= selectedThread.name %></span><br><span class="text-[11px] text-on-surface-variant"><%= selectedThread.role %> | <%= selectedThread.company %></span>
-                      <% } %>
-                    </p>
-                  <% }) %>
-                </div>
-                <div class="mt-12 pt-10 border-t border-outline-variant/10">
-                  <form action="/clients/reply" method="post" class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/10">
-                    <input type="hidden" name="threadId" value="<%= selectedThread.id %>" />
-                    <textarea name="replyBody" class="w-full bg-transparent border-none focus:ring-0 text-sm placeholder-on-surface-variant resize-none" placeholder="Type your reply here..." rows="4"></textarea>
-                    <div class="flex justify-between items-center mt-4">
-                      <div class="flex gap-2">
-                        <a href="/clients?compose=1&to=<%= encodeURIComponent(selectedThread.email) %>&subject=<%= encodeURIComponent(selectedThread.subject) %>" class="p-2 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-lg">attach_file</span></a>
-                        <a href="/clients?compose=1&to=<%= encodeURIComponent(selectedThread.email) %>&subject=<%= encodeURIComponent(selectedThread.subject) %>" class="p-2 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-lg">image</span></a>
-                      </div>
-                      <button type="submit" class="bg-primary text-white px-6 py-2 rounded-md text-sm font-bold shadow-sm hover:opacity-90">Send Reply</button>
-                    </div>
-                  </form>
-                </div>
-              </div>
-            <% } else { %>
-              <div class="flex h-full items-center justify-center p-10 text-sm text-on-surface-variant">No email thread selected.</div>
-            <% } %>
-          </div>
-        </div>
-      </section>
-
-      <section class="space-y-6">
-        <div class="flex items-center gap-3">
-          <div class="w-1 h-6 bg-secondary rounded-full"></div>
-          <h3 class="text-lg font-bold text-on-surface">Contact Form Submissions</h3>
-        </div>
-        <div class="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/10">
-          <table class="w-full text-left border-collapse">
+        <div class="overflow-hidden rounded-xl border border-outline-variant/10 bg-surface-container-low">
+          <table class="w-full border-collapse text-left">
             <thead class="bg-surface-container-highest/30">
               <tr>
-                <th class="px-6 py-4 text-[11px] uppercase tracking-widest font-bold text-on-surface-variant">Name</th>
-                <th class="px-6 py-4 text-[11px] uppercase tracking-widest font-bold text-on-surface-variant">Subject</th>
-                <th class="px-6 py-4 text-[11px] uppercase tracking-widest font-bold text-on-surface-variant">Phone</th>
-                <th class="px-6 py-4 text-[11px] uppercase tracking-widest font-bold text-on-surface-variant">Status</th>
-                <th class="px-6 py-4 text-[11px] uppercase tracking-widest font-bold text-on-surface-variant text-center">Actions</th>
+                <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Name</th>
+                <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Subject</th>
+                <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Phone</th>
+                <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Status</th>
+                <th class="px-6 py-4 text-center text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Actions</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-outline-variant/10">
               <% formSubmissions.forEach((submission, index) => { %>
-                <tr class="<%= index % 2 === 1 ? 'bg-white/20' : '' %> transition-colors group <%= selectedSubmission && selectedSubmission.id === submission.id ? 'bg-white' : 'hover:bg-white' %>">
-                  <td class="px-6 py-5"><div class="flex flex-col"><span class="font-bold text-sm text-on-surface"><%= submission.name %></span><span class="text-xs text-on-surface-variant"><%= submission.email %></span></div></td>
-                  <td class="px-6 py-5"><span class="text-sm font-medium text-on-surface"><%= submission.subject %></span></td>
-                  <td class="px-6 py-5"><span class="text-sm text-on-surface-variant"><%= submission.phone %></span></td>
-                  <td class="px-6 py-5">
-                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold <%= submission.status === 'NEW' ? 'bg-secondary/10 text-secondary border border-secondary/20' : 'bg-surface-container-highest text-on-surface-variant' %>"><%= submission.status %></span>
-                  </td>
-                  <td class="px-6 py-5">
-                    <div class="flex justify-center gap-3">
-                      <a href="/clients?submission=<%= submission.id %>" class="p-1.5 text-on-surface-variant hover:text-primary transition-colors" title="View Submission"><span class="material-symbols-outlined text-lg">visibility</span></a>
-                      <form action="/clients/submissions/<%= submission.id %>/read" method="post">
-                        <button type="submit" class="p-1.5 <%= submission.status === 'READ' ? 'text-primary/40 cursor-default' : 'text-on-surface-variant hover:text-primary transition-colors' %>" title="<%= submission.status === 'READ' ? 'Already Read' : 'Mark as Read' %>">
-                          <span class="material-symbols-outlined text-lg <%= submission.status === 'READ' ? 'active-icon' : '' %>">mark_email_read</span>
-                        </button>
-                      </form>
-                    </div>
-                  </td>
-                </tr>
-              <% }) %>
+              <tr class="<%= index % 2 === 1 ? 'bg-white/20' : '' %> transition-colors hover:bg-white">
+                <td class="px-6 py-5">
+                  <div class="flex flex-col">
+                    <span class="text-sm font-bold text-on-surface"><%= submission.name %></span>
+                    <span class="text-xs text-on-surface-variant"><%= submission.email %></span>
+                  </div>
+                </td>
+                <td class="px-6 py-5">
+                  <a href="/clients/submissions/<%= submission.id %>" class="text-sm font-medium text-primary hover:underline"><%= submission.subject %></a>
+                </td>
+                <td class="px-6 py-5"><span class="text-sm text-on-surface-variant"><%= submission.phone %></span></td>
+                <td class="px-6 py-5">
+                  <span
+                    class="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold <%= submission.status === 'NEW' ? 'border border-secondary/20 bg-secondary/10 text-secondary' : 'bg-surface-container-highest text-on-surface-variant' %>"
+                    ><%= submission.status %></span
+                  >
+                </td>
+                <td class="px-6 py-5">
+                  <div class="flex justify-center gap-3">
+                    <a href="/clients/submissions/<%= submission.id %>" class="p-1.5 text-on-surface-variant transition-colors hover:text-primary" title="View submission"
+                      ><span class="material-symbols-outlined text-lg">visibility</span></a
+                    >
+                    <form action="/clients/submissions/<%= submission.id %>/read" method="post">
+                      <button
+                        type="submit"
+                        class="p-1.5 <%= submission.status === 'READ' ? 'cursor-default text-primary/40' : 'text-on-surface-variant transition-colors hover:text-primary' %>"
+                        title="<%= submission.status === 'READ' ? 'Already read' : 'Mark as read' %>"
+                      >
+                        <span class="material-symbols-outlined text-lg <%= submission.status === 'READ' ? 'active-icon' : '' %>">mark_email_read</span>
+                      </button>
+                    </form>
+                    <form action="/clients/submissions/delete" method="post" onsubmit="return confirm('Permanently delete this submission?');">
+                      <input type="hidden" name="submissionId" value="<%= submission.id %>" />
+                      <button type="submit" class="p-1.5 text-on-surface-variant transition-colors hover:text-error" title="Delete submission">
+                        <span class="material-symbols-outlined text-lg">delete</span>
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              <% }); %>
+              <% if (formSubmissions.length === 0) { %>
+              <tr>
+                <td colspan="5" class="px-6 py-12 text-center text-sm text-on-surface-variant">No submissions yet.</td>
+              </tr>
+              <% } %>
             </tbody>
           </table>
         </div>
-        <% if (selectedSubmission) { %>
-          <div class="rounded-xl border border-outline-variant/10 bg-surface-container-lowest p-6 shadow-sm">
-            <div class="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <h4 class="text-lg font-bold text-on-surface"><%= selectedSubmission.subject %></h4>
-                <p class="mt-1 text-sm text-on-surface-variant"><%= selectedSubmission.name %> | <%= selectedSubmission.email %> | <%= selectedSubmission.phone %></p>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="rounded-full bg-surface-container-highest px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant"><%= selectedSubmission.submittedAtLabel %></span>
-                <a href="/clients?compose=1&to=<%= encodeURIComponent(selectedSubmission.email) %>&subject=<%= encodeURIComponent(`Re: ${selectedSubmission.subject}`) %>" class="rounded-md bg-primary px-4 py-2 text-sm font-bold text-white shadow-sm hover:opacity-90">Reply to Submission</a>
-              </div>
-            </div>
-            <p class="mt-5 text-sm leading-relaxed text-on-surface-variant"><%= selectedSubmission.message %></p>
-          </div>
-        <% } %>
       </section>
     </main>
 
     <script>
       function toggleProfileDropdown() {
-        const dropdown = document.getElementById('profileDropdown');
-        dropdown.classList.toggle('hidden');
-        
-        // Close dropdown when clicking outside
-        document.addEventListener('click', function closeDropdown(e) {
-          if (!e.target.closest('#profileDropdown') && !e.target.closest('button')) {
-            dropdown.classList.add('hidden');
-            document.removeEventListener('click', closeDropdown);
-          }
-        });
+        const dropdown = document.getElementById("profileDropdown");
+        dropdown.classList.toggle("hidden");
+        document.addEventListener(
+          "click",
+          function closeDropdown(e) {
+            if (!e.target.closest("#profileDropdown") && !e.target.closest("button")) {
+              dropdown.classList.add("hidden");
+              document.removeEventListener("click", closeDropdown);
+            }
+          },
+        );
       }
     </script>
   </body>

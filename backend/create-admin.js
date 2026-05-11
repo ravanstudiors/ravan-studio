@@ -1,5 +1,11 @@
 #!/usr/bin/env node
 
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
+if (!process.env.DATABASE_URL) {
+  process.env.DATABASE_URL = 'file:./dev.db';
+}
+
 const bcrypt = require('bcryptjs');
 const readline = require('readline');
 const prisma = require('./lib/prisma');

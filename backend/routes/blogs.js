@@ -55,10 +55,10 @@ function withBlogsNav(userRole) {
   
   // Filter navigation items based on user role
   if (userRole === 'EDITOR') {
-    // Editors can only access blog-related pages
     return allItems.filter(item => 
       item.href === '/dashboard' || 
-      item.href === '/blogs'
+      item.href === '/blogs' ||
+      item.href === '/resources'
     );
   }
   

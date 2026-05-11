@@ -90,10 +90,16 @@
     <aside class="fixed left-0 top-0 z-50 flex h-screen w-64 flex-col border-r border-white/5 bg-[#2a3137] py-6 text-white shadow-xl max-md:hidden no-borders">
       <div class="mb-10 px-6">
         <div class="flex items-center gap-3">
-          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-container">
-            <span class="material-symbols-outlined text-lg text-white">layers</span>
-          </div>
-          <div>
+          <img
+            src="/brand/logo-transparent.png"
+            alt=""
+            width="140"
+            height="36"
+            class="h-9 max-w-[min(11rem,100%)] w-auto shrink-0 object-contain object-left"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="min-w-0">
             <h1 class="text-lg font-bold tracking-tighter"><%= appName %></h1>
             <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400"><%= appTagline %></p>
           </div>
@@ -123,14 +129,7 @@
     </div>
   </div>
   <div class="flex items-center gap-6">
-    <div class="flex items-center gap-4 text-on-surface-variant">
-      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
-        <span class="material-symbols-outlined">notifications</span>
-      </button>
-      <button class="rounded-full p-1 transition-colors hover:text-[#0b5f8c]">
-        <span class="material-symbols-outlined">settings</span>
-      </button>
-    </div>
+    <%- include('partials/header-admin-actions') %>
     <div class="h-8 w-px bg-surface-container-highest"></div>
     <%- include('partials/profile-nav') %>
   </div>

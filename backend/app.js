@@ -1,5 +1,12 @@
-const express = require('express');
 const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
+
+// Prisma requires DATABASE_URL before any route module instantiates the client
+if (!process.env.DATABASE_URL) {
+  process.env.DATABASE_URL = 'file:./dev.db';
+}
+
+const express = require('express');
 const session = require('express-session');
 const bcrypt = require('bcryptjs');
 const cors = require('cors');
@@ -11,12 +18,15 @@ const blogRoutes = require('./routes/blogs');
 const serviceRoutes = require('./routes/services');
 const authRoutes = require('./routes/auth'); 
 const clientRoutes = require('./routes/clients');
+const resourceRoutes = require('./routes/resources');
 const profileRoutes = require('./routes/profile');
+const { postPublicContact } = require('./routes/contactPublic');
+const { postResourceDownloadRequest } = require('./routes/resourceDownloadPublic');
 
 // Data and DB Imports
 const { navigationItems } = require('./data/projects');
 const prisma = require('./lib/prisma');
-const { startEmailPolling } = require('./lib/emailPolling');
+
 
 const app = express();
 const port = process.env.PORT || 3002;
@@ -30,7 +40,29 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
+/** Dev browsers on Windows often use [::1]; those origins were missing from the static list and CORS blocked fetch(). */
+function isLikelyLocalDevBrowserOrigin(origin) {
+  if (!origin) return true;
+  try {
+    const { protocol, hostname } = new URL(origin);
+    if (protocol !== 'http:' && protocol !== 'https:') return false;
+    const h = hostname.toLowerCase();
+    return (
+      h === 'localhost' ||
+      h === '127.0.0.1' ||
+      h === '[::1]' ||
+      h === '::1'
+    );
+  } catch {
+    return false;
+  }
+}
+
 // CORS Configuration for frontend API calls
+const relaxLocalOrigins =
+  process.env.CORS_RELAX_LOCAL === '1' ||
+  process.env.NODE_ENV !== 'production';
+
 app.use(cors({
   origin: function(origin, callback) {
     const allowedOrigins = [
@@ -42,7 +74,11 @@ app.use(cors({
       'http://127.0.0.1:3002',
       process.env.FRONTEND_URL
     ].filter(Boolean);
-    
+
+    if (relaxLocalOrigins && isLikelyLocalDevBrowserOrigin(origin)) {
+      return callback(null, true);
+    }
+
     if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
@@ -99,9 +135,9 @@ const withDashboardNav = (role) => {
   
   // Filter navigation items based on user role
   if (role === 'EDITOR') {
-    // Editors can only access blog-related pages (no dashboard)
+    // Editors: blog + resources library (no dashboard)
     return allItems.filter(item => 
-      item.href === '/blogs'
+      item.href === '/blogs' || item.href === '/resources'
     );
   }
   
@@ -118,10 +154,11 @@ const getNavigationItems = (currentPath, userRole) => {
   
   // Filter navigation items based on user role
   if (userRole === 'EDITOR') {
-    // Editors can only access blog-related pages
+    // Editors can access blog-related pages and Resources
     return allItems.filter(item => 
       item.href === '/dashboard' || 
-      item.href === '/blogs'
+      item.href === '/blogs' ||
+      item.href === '/resources'
     );
   }
   
@@ -163,6 +200,7 @@ app.use('/profile', requireAuth, profileRoutes);
 app.use('/projects', requireAuth, authorize(['SUPER_ADMIN', 'ADMIN']), projectRoutes);
 app.use('/team', requireAuth, authorize(['SUPER_ADMIN', 'ADMIN']), teamRoutes);
 app.use('/services', requireAuth, authorize(['SUPER_ADMIN', 'ADMIN']), serviceRoutes);
+app.use('/resources', requireAuth, authorize(['SUPER_ADMIN', 'ADMIN', 'EDITOR']), resourceRoutes);
 app.use('/clients', requireAuth, authorize(['SUPER_ADMIN', 'ADMIN']), clientRoutes);
 
 // Serve uploaded images specifically
@@ -313,6 +351,109 @@ app.get('/api/blogs/:slug', async (req, res) => {
   }
 });
 
+function absPublicAssetUrl(req, pathOrUrl) {
+  if (!pathOrUrl) return null;
+  if (pathOrUrl.startsWith('http')) return pathOrUrl;
+  if (pathOrUrl.startsWith('/uploads')) {
+    return `${req.protocol}://${req.get('host')}${pathOrUrl}`;
+  }
+  return pathOrUrl;
+}
+
+function parseProjectTagsJson(rawTags) {
+  try {
+    const parsed = JSON.parse(rawTags || '[]');
+    return Array.isArray(parsed) ? parsed.filter(Boolean) : [];
+  } catch (_error) {
+    return [];
+  }
+}
+
+function plainTextFromHtml(html) {
+  if (!html) return '';
+  return String(html)
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// Public portfolio list (LIVE projects only)
+app.get('/api/projects', async (req, res) => {
+  try {
+    const defaultCover =
+      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80';
+
+    const projects = await prisma.project.findMany({
+      where: { status: 'LIVE' },
+      orderBy: { createdAt: 'desc' }
+    });
+
+    const mapped = projects.map((p) => {
+      const img = p.imageUrl
+        ? absPublicAssetUrl(req, p.imageUrl)
+        : defaultCover;
+
+      const introPlain = plainTextFromHtml(p.introduction);
+      const description = introPlain.slice(0, 220) || '';
+
+      return {
+        slug: p.slug,
+        title: p.title,
+        category: p.category,
+        description,
+        featured: !!p.featured,
+        tags: parseProjectTagsJson(p.tags),
+        img
+      };
+    });
+
+    return res.json({ success: true, projects: mapped });
+  } catch (error) {
+    console.error('Failed to fetch projects:', error);
+    return res.status(500).json({ success: false, error: 'Failed to fetch projects' });
+  }
+});
+
+// Single project for public portfolio detail
+app.get('/api/projects/:slug', async (req, res) => {
+  try {
+    const slug = decodeURIComponent(req.params.slug);
+    const defaultCover =
+      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80';
+
+    const p = await prisma.project.findUnique({ where: { slug } });
+
+    if (!p || p.status !== 'LIVE') {
+      return res.status(404).json({ success: false, error: 'Project not found' });
+    }
+
+    const mapped = {
+      slug: p.slug,
+      title: p.title,
+      category: p.category,
+      description: plainTextFromHtml(p.introduction).slice(0, 220),
+      projectUrl: p.projectUrl || '',
+      introduction: p.introduction || '',
+      challengeApproach: p.challengeApproach || '',
+      solution: p.solution || '',
+      outcome: p.outcome || '',
+      featured: !!p.featured,
+      tags: parseProjectTagsJson(p.tags),
+      imageUrl: absPublicAssetUrl(req, p.imageUrl) || defaultCover,
+      image2: absPublicAssetUrl(req, p.image2Url),
+      image3: absPublicAssetUrl(req, p.image3Url),
+      image4: absPublicAssetUrl(req, p.image4Url),
+      image5: absPublicAssetUrl(req, p.image5Url),
+      image6: absPublicAssetUrl(req, p.image6Url)
+    };
+
+    return res.json({ success: true, project: mapped });
+  } catch (error) {
+    console.error('Failed to fetch project:', error);
+    return res.status(500).json({ success: false, error: 'Failed to fetch project' });
+  }
+});
+
 // Get predefined blog categories for filtering (public endpoint)
 app.get('/api/blog-categories', async (req, res) => {
   try {
@@ -326,81 +467,233 @@ app.get('/api/blog-categories', async (req, res) => {
   }
 });
 
-// Public manual email import endpoint (no auth required)
-app.post('/import-email', async (req, res) => {
+// Published resources library (marketing site)
+app.get('/api/resources', async (req, res) => {
   try {
-    const { importEmailManually } = require('./lib/manualEmailImport');
-    const result = await importEmailManually(prisma, req.body);
-    
-    if (result.success) {
-      return res.json({ 
-        success: true, 
-        message: 'Email imported successfully',
-        threadId: result.threadId
-      });
-    } else {
-      return res.status(500).json({ 
-        success: false, 
-        message: 'Failed to import email',
-        error: result.error
-      });
-    }
-  } catch (error) {
-    console.error('Manual email import error:', error);
-    return res.status(500).json({ 
-      success: false, 
-      message: 'Failed to import email' 
+    const defaultCover =
+      'https://images.unsplash.com/photo-1484417894907-623942c8ee29?auto=format&fit=crop&w=1200&q=80';
+    const rows = await prisma.resource.findMany({
+      where: { status: 'PUBLISHED' },
+      orderBy: [{ featured: 'desc' }, { publishedAt: 'desc' }, { updatedAt: 'desc' }]
     });
+    const resources = rows.map((r) => ({
+      slug: r.slug,
+      title: r.title,
+      excerpt: r.excerpt,
+      category: r.category,
+      assetType: r.assetType,
+      readTimeMinutes: r.readTimeMinutes,
+      featured: !!r.featured,
+      tags: parseProjectTagsJson(r.tags),
+      coverImageUrl: absPublicAssetUrl(req, r.coverImageUrl) || defaultCover,
+      externalUrl: r.externalUrl || null,
+      downloadUrl: r.downloadUrl || null,
+      publishedAt: r.publishedAt ? r.publishedAt.toISOString() : null,
+      seoTitle: r.seoTitle,
+      seoDescription: r.seoDescription
+    }));
+    return res.json({ success: true, resources });
+  } catch (error) {
+    console.error('Failed to fetch resources:', error);
+    return res.status(500).json({ success: false, error: 'Failed to fetch resources', resources: [] });
   }
 });
 
-// Public email webhook endpoint (no auth required for Hostinger forwarding)
-app.post('/webhook/email', async (req, res) => {
+app.get('/api/resources/:slug', async (req, res) => {
   try {
-    const { handleEmailWebhook } = require('./lib/simpleEmailWebhook');
-    const result = await handleEmailWebhook(prisma, req.body);
-    
-    if (result.success) {
-      return res.json({ 
-        success: true, 
-        message: 'Email processed successfully',
-        threadId: result.threadId
-      });
-    } else {
-      return res.status(500).json({ 
-        success: false, 
-        message: 'Failed to process email',
-        error: result.error
-      });
+    const defaultCover =
+      'https://images.unsplash.com/photo-1484417894907-623942c8ee29?auto=format&fit=crop&w=1200&q=80';
+    const slug = decodeURIComponent(req.params.slug);
+    const r = await prisma.resource.findUnique({ where: { slug } });
+    if (!r || r.status !== 'PUBLISHED') {
+      return res.status(404).json({ success: false, error: 'Resource not found' });
     }
+    const resource = {
+      slug: r.slug,
+      title: r.title,
+      excerpt: r.excerpt,
+      content: r.content,
+      category: r.category,
+      assetType: r.assetType,
+      readTimeMinutes: r.readTimeMinutes,
+      featured: !!r.featured,
+      tags: parseProjectTagsJson(r.tags),
+      authorName: r.authorName,
+      authorRole: r.authorRole || null,
+      authorAvatarUrl: absPublicAssetUrl(req, r.authorAvatarUrl),
+      coverImageUrl: absPublicAssetUrl(req, r.coverImageUrl) || defaultCover,
+      externalUrl: r.externalUrl || null,
+      downloadUrl: r.downloadUrl || null,
+      publishedAt: r.publishedAt ? r.publishedAt.toISOString() : null,
+      seoTitle: r.seoTitle,
+      seoDescription: r.seoDescription,
+      difficulty: r.difficulty,
+      audience: r.audience,
+      keyTakeaways: r.keyTakeaways,
+      prerequisites: r.prerequisites,
+      versionLabel: r.versionLabel
+    };
+    return res.json({ success: true, resource });
   } catch (error) {
-    console.error('Email webhook error:', error);
-    return res.status(500).json({ 
-      success: false, 
-      message: 'Failed to process email' 
-    });
+    console.error('Failed to fetch resource:', error);
+    return res.status(500).json({ success: false, error: 'Failed to fetch resource' });
   }
 });
+
+app.post('/api/resources/:slug/request-download', postResourceDownloadRequest);
+
+// Public contact form → ClientSubmission (+ optional SMTP notifications)
+app.post('/api/contact', postPublicContact);
 
 app.get('/dashboard', requireAuth, authorize(['SUPER_ADMIN', 'ADMIN']), async (req, res) => {
   try {
-    const [projectCount, blogCount, teamCount, serviceCount] = await Promise.all([
+    const [
+      projectCount,
+      blogCount,
+      teamCount,
+      serviceCount,
+      resourceCount,
+      formsSubmittedCount,
+      recentSubmissions,
+      velocityProjectsRaw
+    ] = await Promise.all([
       prisma.project.count(),
       prisma.blog.count(),
       prisma.teamMember.count(),
-      prisma.service.count()
+      prisma.service.count(),
+      prisma.resource.count(),
+      prisma.clientSubmission.count(),
+      prisma.clientSubmission.findMany({
+        orderBy: { createdAt: 'desc' },
+        take: 5,
+        select: { id: true, name: true, subject: true, createdAt: true }
+      }),
+      prisma.project.findMany({
+        orderBy: { updatedAt: 'desc' },
+        take: 10,
+        select: {
+          title: true,
+          slug: true,
+          category: true,
+          tags: true,
+          status: true,
+          featured: true,
+          updatedAt: true
+        }
+      })
     ]);
 
-    res.render('dashboard', {
-      pageTitle: 'Dashboard',
-      navigationItems: withDashboardNav(req.session.role),
-      counts: {
-        projects: projectCount,
-        blogs: blogCount,
-        team: teamCount,
-        services: serviceCount
+    const nowMs = Date.now();
+    function formatRelative(date) {
+      const d = date instanceof Date ? date : new Date(date);
+      const sec = Math.floor((nowMs - d.getTime()) / 1000);
+      if (sec < 60) return 'Just now';
+      if (sec < 3600) return `${Math.floor(sec / 60)}m ago`;
+      if (sec < 86400) return `${Math.floor(sec / 3600)}h ago`;
+      const days = Math.floor(sec / 86400);
+      if (days === 1) return 'Yesterday';
+      if (days < 7) return `${days}d ago`;
+      return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    }
+
+    function initialsFromName(name) {
+      const parts = String(name || '?').trim().split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
       }
+      return (parts[0] || '?').slice(0, 2).toUpperCase();
+    }
+
+    function parseTagsSnippet(tagsJson, max = 3) {
+      try {
+        const t = JSON.parse(tagsJson);
+        if (Array.isArray(t) && t.length) {
+          return t.filter(Boolean).slice(0, max).join(' · ');
+        }
+      } catch (_e) {
+        /* ignore */
+      }
+      return '';
+    }
+
+    const projectStatusUi = {
+      LIVE: { label: 'Live', chip: 'bg-emerald-600/10 text-emerald-800' },
+      IN_PROGRESS: { label: 'In Progress', chip: 'bg-primary/10 text-primary' },
+      STALLED: { label: 'Stalled', chip: 'bg-amber-500/15 text-amber-900' },
+      ARCHIVED: { label: 'Archived', chip: 'bg-surface-container-highest text-on-surface-variant' }
+    };
+
+    function completionFromStatus(status) {
+      switch (status) {
+        case 'LIVE':
+          return 100;
+        case 'IN_PROGRESS':
+          return 55;
+        case 'STALLED':
+          return 30;
+        case 'ARCHIVED':
+          return 100;
+        default:
+          return 50;
+      }
+    }
+
+    const leadAvatarTones = [
+      'bg-primary/10 text-primary',
+      'bg-secondary/10 text-secondary',
+      'bg-tertiary-container/10 text-tertiary'
+    ];
+
+    const recentLeads = recentSubmissions.map((s, i) => ({
+      href: `/clients/submissions/${s.id}`,
+      initials: initialsFromName(s.name),
+      avatarTone: leadAvatarTones[i % leadAvatarTones.length],
+      name: s.name,
+      line: s.subject,
+      when: formatRelative(s.createdAt)
+    }));
+
+    const velocityProjects = velocityProjectsRaw.map((p) => {
+      const ui = projectStatusUi[p.status] || projectStatusUi.IN_PROGRESS;
+      const tagLine = parseTagsSnippet(p.tags);
+      const subtitle = tagLine ? `${p.category} · ${tagLine}` : p.category;
+      return {
+        title: p.title,
+        editHref: `/projects/${encodeURIComponent(p.slug)}/edit`,
+        subtitle,
+        tagsDisplay: tagLine || '—',
+        statusLabel: ui.label,
+        statusChip: ui.chip,
+        updated: p.updatedAt.toLocaleDateString(undefined, {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        }),
+        featured: p.featured,
+        completion: completionFromStatus(p.status)
+      };
     });
+
+    const formsBarPct =
+      formsSubmittedCount === 0
+        ? 0
+        : Math.max(8, Math.min(100, Math.round((formsSubmittedCount / 50) * 100)));
+
+    res.locals.pageTitle = 'Dashboard';
+    res.locals.navigationItems = withDashboardNav(req.session.role);
+    res.locals.counts = {
+      projects: projectCount,
+      blogs: blogCount,
+      team: teamCount,
+      services: serviceCount,
+      resources: resourceCount
+    };
+    res.locals.formsSubmittedCount = formsSubmittedCount;
+    res.locals.formsBarPct = formsBarPct;
+    res.locals.recentLeads = recentLeads;
+    res.locals.velocityProjects = velocityProjects;
+
+    return res.render('dashboard');
   } catch (error) {
     console.error('Dashboard error:', error);
     res.status(500).send('Failed to load dashboard.');
@@ -478,6 +771,4 @@ app.use((req, res) => {
 
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);
-  console.log('Email webhook endpoint: /clients/webhook/email');
-  console.log('Set up email forwarding in Hostinger to forward emails to this webhook');
 });
