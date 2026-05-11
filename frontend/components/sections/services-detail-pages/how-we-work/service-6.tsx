@@ -58,7 +58,12 @@ const SCROLL_SVG = (
 //       "at-service-card hover-up card-2 rounded-2 overflow-hidden p-relative bg-neutral-0",
 //   },
 // ];
-import { FaComments, FaLightbulb, FaPenNib, FaBoxOpen } from "react-icons/fa";
+import {
+  FaComments,   // ✅ same name
+  FaLightbulb,  // ✅ same name
+  FaPenNib,     // ✅ same name
+  FaBoxOpen,    // ✅ same name
+} from "react-icons/fa6";
 
 export const STEPS = [
   {
@@ -94,7 +99,6 @@ export const STEPS = [
       "at-service-card hover-up card-2 rounded-2 overflow-hidden p-relative bg-neutral-0",
   },
 ];
-
 export default function Section4() {
     return (
       <section className="sec-4-services-details pb-120 pt-120 bg-neutral-50">

@@ -126,13 +126,26 @@ export default function Section1({ classList }: { classList?: string }) {
 
             {/* Right Section: Image */}
             <div className="col-lg-6 col-12">
-              <div className="ripple-image ripples rounded-3 overflow-hidden d-flex justify-content-lg-end justify-content-center">
+              {/* <div className="ripple-image ripples rounded-3 overflow-hidden d-flex justify-content-lg-end justify-content-center">
                 <Image
                   className="img-cover rounded-3"
-                  src="/assets/imgs/pages/resources/resources.png"
+                  src="/assets/imgs/pages/resources/resources-2.png"
                   alt="resources"
-                  width={500}
-                  height={600}
+                  width={300}
+                  height={300}
+                  style={{ objectFit: "cover" }}
+                  priority
+                />
+              </div> */}
+
+              {/* // new image: */}
+              <div className="ripple-image ripples rounded-3 overflow-hidden d-flex justify-content-center justify-content-center">
+                <Image
+                  className="rounded-3"
+                  src="/assets/imgs/pages/resources/resources-3.png"
+                  alt="resources"
+                  width={400}
+                  height={400}
                   style={{ objectFit: "cover" }}
                   priority
                 />

@@ -72,7 +72,7 @@ export default function Section5() {
           <div className="row g-4 align-items-center">
             <div className="col-lg-6">
               <Image
-                src="/assets/imgs/pages/servicespage/detailServices/img-179.jpg"
+                src="/assets/imgs/pages/servicespage/detailServices/img-167.png"
                 alt="orisa"
                 width={800}
                 height={600}

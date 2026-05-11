@@ -74,18 +74,17 @@ const SCROLL_SVG = (
 // ];
 
 import {
-  FaClipboardList,
-  FaProjectDiagram,
-  FaCode,
-  FaFileAlt,
-} from "react-icons/fa";
+  FaClipboardList,      // ✅ exists in fa6 (same name!)
+  FaDiagramProject,     // ✅ replaces FaProjectDiagram
+  FaCode,               // ✅ exists in fa6 (same name!)
+  FaFileLines,          // ✅ replaces FaFileAlt
+} from "react-icons/fa6";
 
 export const STEPS = [
   {
     num: "01",
     title: "Scope",
-    description:
-      "Requirements, data models, and API contracts defined upfront.",
+    description: "Requirements, data models, and API contracts defined upfront.",
     icon: FaClipboardList,
     cardClass:
       "at-service-card hover-up card-1 no-before rounded-2 overflow-hidden p-relative bg-neutral-0 z-index-3",
@@ -95,7 +94,7 @@ export const STEPS = [
     title: "Architect",
     description:
       "Database schema, authentication flow, and system design documented.",
-    icon: FaProjectDiagram,
+    icon: FaDiagramProject,
     cardClass:
       "at-service-card hover-up card-2 rounded-2 overflow-hidden p-relative bg-neutral-0",
   },
@@ -111,7 +110,7 @@ export const STEPS = [
     num: "04",
     title: "Document & Hand Over",
     description: "Full API documentation and codebase walkthrough.",
-    icon: FaFileAlt,
+    icon: FaFileLines,
     cardClass:
       "at-service-card hover-up card-2 rounded-2 overflow-hidden p-relative bg-neutral-0",
   },
