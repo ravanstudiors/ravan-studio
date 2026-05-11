@@ -60,7 +60,12 @@ const SCROLL_SVG = (
 //   },
 // ];
 
-import { FaClipboardList, FaPaintBrush, FaCode, FaChalkboardTeacher } from "react-icons/fa";
+import {
+  FaClipboardList,   // ✅ same name
+  FaPaintbrush,      // replaces FaPaintBrush (lowercase 'b')
+  FaCode,            // ✅ same name
+  FaChalkboardUser,  // replaces FaChalkboardTeacher
+} from "react-icons/fa6";
 
 export const STEPS = [
   {
@@ -75,7 +80,7 @@ export const STEPS = [
     num: "02",
     title: "Design",
     description: "Custom design — mobile-first, on-brand, fast.",
-    icon: FaPaintBrush,
+    icon: FaPaintbrush,
     cardClass:
       "at-service-card hover-up card-2 rounded-2 overflow-hidden p-relative bg-neutral-0",
   },
@@ -91,7 +96,7 @@ export const STEPS = [
     num: "04",
     title: "Train & Hand Over",
     description: "Editorial training and documentation included.",
-    icon: FaChalkboardTeacher,
+    icon: FaChalkboardUser,
     cardClass:
       "at-service-card hover-up card-2 rounded-2 overflow-hidden p-relative bg-neutral-0",
   },

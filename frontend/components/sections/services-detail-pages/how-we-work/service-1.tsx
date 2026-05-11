@@ -36,14 +36,19 @@ const SCROLL_SVG = (
   </svg>
 );
 
-import { FaSearch, FaSitemap, FaCode, FaRocket } from "react-icons/fa";
+import {
+  FaLightbulb,
+ FaCompassDrafting,
+  FaHammer,
+  FaRocket,
+} from "react-icons/fa6";
 
 export const STEPS = [
   {
     num: "01",
     title: "Discover",
     description: "We audit your requirements, audience, and goals.",
-    icon: FaSearch,
+    icon: FaLightbulb,
     cardClass:
       "at-service-card hover-up card-1 no-before rounded-2 overflow-hidden p-relative bg-neutral-0 z-index-3",
   },
@@ -51,7 +56,7 @@ export const STEPS = [
     num: "02",
     title: "Architect",
     description: "Sitemap, wireframes, and tech stack agreed before build.",
-    icon: FaSitemap,
+    icon:  FaCompassDrafting,
     cardClass:
       "at-service-card hover-up card-2 rounded-2 overflow-hidden p-relative bg-neutral-0",
   },
@@ -59,7 +64,7 @@ export const STEPS = [
     num: "03",
     title: "Build",
     description: "Iterative sprints with regular review checkpoints.",
-    icon: FaCode,
+    icon: FaHammer,
     cardClass:
       "at-service-card hover-up card-3 rounded-2 overflow-hidden p-relative bg-neutral-0",
   },
@@ -72,7 +77,6 @@ export const STEPS = [
       "at-service-card hover-up card-2 rounded-2 overflow-hidden p-relative bg-neutral-0",
   },
 ];
-
 export default function Section4() {
   return (
     <section className="sec-4-services-details pb-120 pt-120 bg-neutral-50">

@@ -59,14 +59,19 @@ const SCROLL_SVG = (
 //       "at-service-card hover-up card-2 rounded-2 overflow-hidden p-relative bg-neutral-0",
 //   },
 // ];
-import { FaSearch, FaMobileAlt, FaCode, FaRocket } from "react-icons/fa";
+import {
+  FaMagnifyingGlass,   // replaces FaSearch
+  FaMobileScreenButton, // replaces FaMobileAlt (has the home button, closest match)
+  FaCode,              // ✅ same name
+  FaRocket,            // ✅ same name
+} from "react-icons/fa6";
 
 export const STEPS = [
   {
     num: "01",
     title: "Discover",
     description: "Catalogue structure, payment needs, and shipping logic defined.",
-    icon: FaSearch,
+    icon: FaMagnifyingGlass,
     cardClass:
       "at-service-card hover-up card-1 no-before rounded-2 overflow-hidden p-relative bg-neutral-0 z-index-3",
   },
@@ -74,7 +79,7 @@ export const STEPS = [
     num: "02",
     title: "Design",
     description: "Mobile-first UX focused on product discovery and checkout.",
-    icon: FaMobileAlt,
+    icon: FaMobileScreenButton,
     cardClass:
       "at-service-card hover-up card-2 rounded-2 overflow-hidden p-relative bg-neutral-0",
   },

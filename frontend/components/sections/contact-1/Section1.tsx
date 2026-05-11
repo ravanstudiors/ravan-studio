@@ -2,6 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import RevealText from "@/components/effects/RevealText";
 
+
+import {
+  FaHeadset,          // Support / Chat  — more modern than FaMessage
+  FaAt,               // Email           — modern @ symbol vs plain envelope
+  FaMobileScreen,     // Phone           — modern smartphone vs handset
+  FaHandshake,        // Team / People   — collaboration feel
+  FaCalendarCheck,    // Calendar        — confirmed/scheduled feel
+} from "react-icons/fa6";
 // Contact 1 Section 1 - Reach out / Contact form
 
 const ARROW_SVG = (
@@ -48,13 +56,41 @@ const ARROW_ICON_SM = (
     </svg>
 );
 
+// const AVATARS = [
+//     { src: "/assets/imgs/template/avatar/avatar-10.webp", alt: "orisa", hiddenOnMobile: false },
+//     { src: "/assets/imgs/template/avatar/avatar-11.webp", alt: "orisa", hiddenOnMobile: false },
+//     { src: "/assets/imgs/template/avatar/avatar-12.webp", alt: "orisa", hiddenOnMobile: false },
+//     { src: "/assets/imgs/template/avatar/avatar-13.webp", alt: "orisa", hiddenOnMobile: false },
+//     { src: "/assets/imgs/template/avatar/avatar-14.webp", alt: "orisa", hiddenOnMobile: true },
+// ];
+
+
+
 const AVATARS = [
-    { src: "/assets/imgs/template/avatar/avatar-10.webp", alt: "orisa", hiddenOnMobile: false },
-    { src: "/assets/imgs/template/avatar/avatar-11.webp", alt: "orisa", hiddenOnMobile: false },
-    { src: "/assets/imgs/template/avatar/avatar-12.webp", alt: "orisa", hiddenOnMobile: false },
-    { src: "/assets/imgs/template/avatar/avatar-13.webp", alt: "orisa", hiddenOnMobile: false },
-    { src: "/assets/imgs/template/avatar/avatar-14.webp", alt: "orisa", hiddenOnMobile: true },
+  { icon: FaHeadset,       alt: "chat",     hiddenOnMobile: false },
+  { icon: FaAt,            alt: "email",    hiddenOnMobile: false },
+  { icon: FaMobileScreen,  alt: "phone",    hiddenOnMobile: false },
+  { icon: FaHandshake,     alt: "team",     hiddenOnMobile: false },
+  { icon: FaCalendarCheck, alt: "calendar", hiddenOnMobile: true  },
 ];
+// import {
+//   faMessage,
+//   faEnvelope,
+//   faCalendarDays,
+// } from "@fortawesome/free-regular-svg-icons";
+
+// import {
+//   faPhoneVolume,
+//   faUserGroup,
+// } from "@fortawesome/free-solid-svg-icons";
+
+// const AVATARS = [
+//   { icon: faMessage, alt: "chat", hiddenOnMobile: false },
+//   { icon: faEnvelope, alt: "email", hiddenOnMobile: false },
+//   { icon: faPhoneVolume, alt: "phone", hiddenOnMobile: false },
+//   { icon: faUserGroup, alt: "team", hiddenOnMobile: false },
+//   { icon: faCalendarDays, alt: "calendar", hiddenOnMobile: true },
+// ];
 
 const SOCIAL_ITEMS = [
   {
@@ -189,20 +225,17 @@ export default function Section1() {
                 <div className="icon">{SCROLL_ROTATE_SVG}</div>
               </div>
               <div className="sec-2-home-5__avatars-row d-flex gap-2 py-3">
-                {AVATARS.map((avatar, i) => (
-                  <div
-                    key={i}
-                    className={`sec-2-home-5__avatar-sm at-offcanvas-gallery-img ${avatar.hiddenOnMobile ? "d-none d-md-block" : ""}`}
-                  >
-                    <Image
-                      src={avatar.src}
-                      alt={avatar.alt}
-                      width={65}
-                      height={65}
-                      className="img-cover"
-                    />
-                  </div>
-                ))}
+{AVATARS.map((avatar, i) => {
+  const Icon = avatar.icon;
+  return (
+    <div
+      key={i}
+      className={`sec-2-home-5__avatar-sm at-offcanvas-gallery-img ${avatar.hiddenOnMobile ? "d-none d-md-block" : ""}`}
+    >
+      <Icon style={{ width: 65, height: 65, padding: "18px" }} />
+    </div>
+  );
+})}
               </div>
               <h6 className="mb-4 fz-font-lg">
                 Start the conversation by sharing your vision. <br />

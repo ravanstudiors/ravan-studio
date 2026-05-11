@@ -9,13 +9,13 @@ export default function MainMenuServer() {
           <Link href="/">Home</Link>
         </li>
         <li>
-          <Link href="/services">Services</Link>
+          <Link href="/services-1">Services</Link>
         </li>
         <li>
           <Link href="portfolio-2">Portfolio</Link>
         </li>
         <li>
-          <Link href="/about">About</Link>
+          <Link href="/about-1">About</Link>
         </li>
         <li>
           <Link href="/archive-1">Blog</Link>

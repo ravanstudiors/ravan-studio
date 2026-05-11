@@ -61,7 +61,12 @@ const SCROLL_SVG = (
 //   },
 // ];
 
-import { FaClipboardList, FaProjectDiagram, FaPlug, FaChartLine } from "react-icons/fa";
+import {
+  FaClipboardList,   // ✅ same name
+  FaDiagramProject,  // replaces FaProjectDiagram
+  FaPlug,            // ✅ same name
+  FaChartLine,       // ✅ same name
+} from "react-icons/fa6";
 
 export const STEPS = [
   {
@@ -76,7 +81,7 @@ export const STEPS = [
     num: "02",
     title: "Design",
     description: "Workflow logic documented and approved before any build.",
-    icon: FaProjectDiagram,
+    icon: FaDiagramProject,
     cardClass:
       "at-service-card hover-up card-2 rounded-2 overflow-hidden p-relative bg-neutral-0",
   },

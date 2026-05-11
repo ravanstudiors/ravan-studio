@@ -59,14 +59,19 @@ const SCROLL_SVG = (
 //   },
 // ];
 
-import { FaTools, FaSitemap, FaSearch, FaChartBar } from "react-icons/fa";
+import {
+  FaScrewdriverWrench, // replaces FaTools
+  FaSitemap,           // ✅ same name
+  FaMagnifyingGlass,   // replaces FaSearch
+  FaChartBar,          // ✅ same name
+} from "react-icons/fa6";
 
 export const STEPS = [
   {
     num: "01",
     title: "Audit",
     description: "Technical SEO audit and competitor landscape analysis.",
-    icon: FaTools,
+    icon: FaScrewdriverWrench,
     cardClass:
       "at-service-card hover-up card-1 no-before rounded-2 overflow-hidden p-relative bg-neutral-0 z-index-3",
   },
@@ -82,7 +87,7 @@ export const STEPS = [
     num: "03",
     title: "Optimise",
     description: "On-page changes, schema, and internal linking implemented.",
-    icon: FaSearch,
+    icon: FaMagnifyingGlass,
     cardClass:
       "at-service-card hover-up card-3 rounded-2 overflow-hidden p-relative bg-neutral-0",
   },
@@ -193,7 +198,7 @@ export default function Section4() {
                       className="at-service-card-img rounded-2 fix mt-4 hover-effect-1 d-flex align-items-center justify-content-center"
                       style={{
                         height: "140px",
-                        background: "rgba(0,0,0,0.03)",
+                        background: "rgba(151, 151, 151, 0.03)",
                       }}
                     >
                       <Icon size={52} className="neutral-900" />
