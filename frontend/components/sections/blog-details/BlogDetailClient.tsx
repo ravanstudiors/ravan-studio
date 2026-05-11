@@ -78,7 +78,7 @@ export default function BlogDetailClient() {
         const fetchBlog = async () => {
             try {
                 setIsLoading(true);
-                const response = await fetch(`http://localhost:3002/api/blogs/${slug}`);
+                const response = await fetch(`/api/blogs/${encodeURIComponent(slug)}`);
                 if (!response.ok) throw new Error('Failed to fetch blog');
 
                 const data = await response.json();

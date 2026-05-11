@@ -1,6 +1,8 @@
 import React, { type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import type { PortfolioFilterSlug } from "@/lib/portfolioFilters";
+import { PORTFOLIO_CATEGORY_LABELS } from "@/lib/portfolioFilters";
 
 const PLUS_SVG = (
     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="11" viewBox="0 0 12 11" fill="none">
@@ -10,7 +12,10 @@ const PLUS_SVG = (
 
 export type PortfolioCard2Props = {
     classList?: string;
-    category: string;
+    /** Slug used by portfolio filters (Technology → technology, …) */
+    filterBucket: PortfolioFilterSlug;
+    /** Pill on the thumbnail overlay — typically first CMS tag */
+    pillLabel?: string;
     link: string;
     img: string;
     title: string;
@@ -22,7 +27,8 @@ export type PortfolioCard2Props = {
 
 export default function PortfolioCard2({
     classList = "",
-    category,
+    filterBucket,
+    pillLabel,
     link,
     img,
     title,
@@ -31,24 +37,22 @@ export default function PortfolioCard2({
     linkCase,
     featuredHtml,
 }: PortfolioCard2Props) {
+    const overlay =
+        pillLabel?.trim() ||
+        PORTFOLIO_CATEGORY_LABELS.find((l) => l.toLowerCase() === filterBucket) ||
+        filterBucket;
+
     return (
         <div
             className={`alt-portfolio-item card-portfolio mb-50 at-hover-item ${classList}`.trim()}
-            data-category={category}
+            data-category={filterBucket}
         >
             <Link href={link} className="alt-portfolio-thumb mb-15 p-relative fix d-block">
-                <Image
-                    src={img}
-                    alt={title}
-                    width={600}
-                    height={400}
-                    className="w-100 img-cover"
-
-                />
+                <Image src={img} alt={title} width={600} height={400} className="w-100 img-cover" />
                 <span className="alt-portfolio-btn">
                     <div className="content changeless">
                         <span className="bg-transparent text-uppercase border px-3 py-2 rounded-pill common-white fz-font-label">
-                            {category}
+                            {overlay}
                         </span>
                         <h4 className="fw-400 text-white mb-0 mt-15">{headline}</h4>
                         <p className="text-white fz-font-md mb-0 mt-10 text-truncate-3 des pr-250">{description}</p>

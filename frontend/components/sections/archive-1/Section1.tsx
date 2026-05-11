@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ArticleCard1 from "@/components/cards/ArticleCard1";
+import { getBackendBaseUrl } from "@/lib/backendApi";
 
 // archive-1 section 1
 
@@ -16,6 +17,7 @@ const ARROW_SVG = (
 const FALLBACK_BLOG_POSTS = [
     {
         img: "/assets/imgs/pages/img-190.webp",
+        linkPost: "/blog-details",
         title:
             "Beyond the Accuracy Score: Why Scalability is the True Metric of Production AI",
         author: "Olivia",
@@ -24,6 +26,7 @@ const FALLBACK_BLOG_POSTS = [
     },
     {
         img: "/assets/imgs/pages/img-191.webp",
+        linkPost: "/blog-details",
         title:
             "Optimizing Real-Time Detection: Strategies for Reducing Latency in Edge Computing",
         author: "Lucas",
@@ -37,7 +40,7 @@ async function Section1() {
     let featuredBlog = null;
     let additionalBlogs = FALLBACK_BLOG_POSTS;
     try {
-        const response = await fetch('http://localhost:3002/api/blogs?pageSize=3&page=1', {
+        const response = await fetch(`${getBackendBaseUrl()}/api/blogs?pageSize=3&page=1`, {
             next: { revalidate: 60 } // Revalidate every 60 seconds
         });
         if (response.ok) {

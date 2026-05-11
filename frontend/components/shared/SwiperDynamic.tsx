@@ -30,10 +30,42 @@ interface SwiperDynamicProps {
     speed?: number;
     grabCursor?: boolean;
     watchSlidesProgress?: boolean;
+    slideToClickedSlide?: boolean;
+    observer?: boolean;
+    observeParents?: boolean;
+    loopAdditionalSlides?: number;
+    /** Pass-through Swiper/React events not listed above when needed */
+    onSlideChangeTransitionEnd?: (swiper: any) => void;
 }
 
 export default function SwiperDynamic(props: SwiperDynamicProps) {
-    const { children, className = "swiper", slidesPerView, spaceBetween = 30, loop = true, autoplay = false, centeredSlides = false, slidesPerGroup = 1, navigation = false, pagination = false, thumbs, freeMode = false, effect, breakpoints, onSlideChange, onSwiper, modules: customModules, speed = 600, grabCursor = true, watchSlidesProgress = false } = props;
+    const {
+        children,
+        className = "swiper",
+        slidesPerView,
+        spaceBetween = 30,
+        loop = true,
+        autoplay = false,
+        centeredSlides = false,
+        slidesPerGroup = 1,
+        navigation = false,
+        pagination = false,
+        thumbs,
+        freeMode = false,
+        effect,
+        breakpoints,
+        onSlideChange,
+        onSwiper,
+        modules: customModules,
+        speed = 600,
+        grabCursor = true,
+        watchSlidesProgress = false,
+        slideToClickedSlide = false,
+        observer = false,
+        observeParents = false,
+        loopAdditionalSlides,
+        onSlideChangeTransitionEnd,
+    } = props;
 
     // Automatically determine required modules
     const getModules = () => {
@@ -65,8 +97,15 @@ export default function SwiperDynamic(props: SwiperDynamicProps) {
         speed,
         grabCursor,
         watchSlidesProgress,
+        slideToClickedSlide,
+        observer,
+        observeParents,
         effect,
     };
+
+    if (loopAdditionalSlides !== undefined) {
+        swiperProps.loopAdditionalSlides = loopAdditionalSlides;
+    }
 
     // Autoplay configuration
     if (autoplay) {
@@ -119,6 +158,9 @@ export default function SwiperDynamic(props: SwiperDynamicProps) {
     }
     if (onSwiper) {
         swiperProps.onSwiper = onSwiper;
+    }
+    if (onSlideChangeTransitionEnd) {
+        swiperProps.onSlideChangeTransitionEnd = onSlideChangeTransitionEnd;
     }
 
     return (

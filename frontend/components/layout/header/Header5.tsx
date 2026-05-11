@@ -20,6 +20,7 @@ export default function Header5() {
                                             height={30}
                                             src="/assets/imgs/template/logo/favicon.svg"
                                             alt="Orisa"
+                                            style={{ width: "auto", height: "auto" }}
                                         />
                                         <h6 className="fw-700 fz-24 mb-0">Orisa</h6>
                                     </Link>

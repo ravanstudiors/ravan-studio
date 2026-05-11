@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PortfolioCard2 from "@/components/cards/PortfolioCard2";
 import RevealText from "@/components/effects/RevealText";
+import { inferPortfolioFilter } from "@/lib/projectsApi";
 
 // Home 3 Section 6 - Case Studies / Portfolio area
 
@@ -150,7 +151,8 @@ export default function Section6() {
                         <PortfolioCard2
                             key={index}
                             classList={item.classList}
-                            category={item.category}
+                            filterBucket={inferPortfolioFilter(item.category)}
+                            pillLabel={item.category}
                             link={item.link}
                             img={item.img}
                             title={item.title}

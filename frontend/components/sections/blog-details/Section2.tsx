@@ -34,7 +34,7 @@ export default function Section2() {
         const fetchLatestPosts = async () => {
             try {
                 setIsLoading(true);
-                const response = await fetch('http://localhost:3002/api/blogs?pageSize=4&page=1');
+                const response = await fetch('/api/blogs?pageSize=4&page=1');
                 if (!response.ok) throw new Error('Failed to fetch blogs');
                 
                 const data = await response.json();

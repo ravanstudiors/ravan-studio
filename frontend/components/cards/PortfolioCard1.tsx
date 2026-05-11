@@ -11,10 +11,20 @@ export type PortfolioCard1Props = {
     title: string;
     description: string;
     tags: PortfolioCard1Tag[];
+    /** First CMS tag chip above the intro line */
+    badgeLabel?: string;
     classList?: string;
 };
 
-export default function PortfolioCard1({ link, img, title, description, tags, classList = "" }: PortfolioCard1Props) {
+export default function PortfolioCard1({
+    link,
+    img,
+    title,
+    description,
+    tags,
+    badgeLabel,
+    classList = "",
+}: PortfolioCard1Props) {
     return (
         <div className={`${classList} mg-portfolio-item anim-zoomin-wrap`}>
             <div className="mg-portfolio-thumb anim-zoomin not-hide-cursor">
@@ -36,6 +46,19 @@ export default function PortfolioCard1({ link, img, title, description, tags, cl
                 </Link>
                 <div className="mg-portfolio-content cs-portfolio-content d-flex align-items-center flex-wrap flex-md-nowrap justify-content-between">
                     <div className="w-md-75">
+                        {badgeLabel ? (
+                            <span
+                                className="d-inline-flex align-items-center justify-content-center rounded-circle bg-neutral-100 text-primary fz-font-label fw-700 mb-15 text-uppercase border border-outline-variant overflow-hidden px-3"
+                                style={{
+                                    width: "3.75rem",
+                                    height: "3.75rem",
+                                    letterSpacing: "0.06em",
+                                }}
+                                title={badgeLabel}
+                            >
+                                <span className="text-truncate">{badgeLabel.length > 6 ? `${badgeLabel.slice(0, 5)}…` : badgeLabel}</span>
+                            </span>
+                        ) : null}
                         <h5 className="cs-portfolio-title at-title-anim fix mr-20">
                             <Link href={link} className="at-title-text">
                                 {title}

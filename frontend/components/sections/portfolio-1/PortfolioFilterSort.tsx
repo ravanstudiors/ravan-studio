@@ -1,12 +1,18 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
+import {
+    type FilterValue,
+    type PortfolioFilterSlug,
+    PORTFOLIO_FILTER_BAR_OPTIONS,
+} from "@/lib/portfolioFilters";
 
-export type FilterValue = "all" | "design" | "photography" | "marketing";
+export type { FilterValue } from "@/lib/portfolioFilters";
+
 export type SortValue = "latest" | "oldest" | "most-popular";
 
 export type PortfolioFilterSortItem = {
-    category: FilterValue;
+    category: PortfolioFilterSlug;
     [key: string]: unknown;
 };
 
@@ -17,13 +23,6 @@ export type LoadMoreProps = {
 
 const INITIAL_PAGE_SIZE = 4;
 const LOAD_MORE_SIZE = 4;
-
-const FILTER_OPTIONS: { value: FilterValue; label: string }[] = [
-    { value: "all", label: "All Work" },
-    { value: "design", label: "UI / UX Design" },
-    { value: "photography", label: "Photography" },
-    { value: "marketing", label: "Digital Marketing" },
-];
 
 type PortfolioFilterSortProps<T extends PortfolioFilterSortItem> = {
     items: T[];
@@ -52,23 +51,17 @@ export default function PortfolioFilterSort<T extends PortfolioFilterSortItem>({
 
     const filteredAndSortedItems = useMemo(() => {
         if (!showFilterSortBar) return items;
-        let result = items.filter(
-            (item) => activeFilter === "all" || item.category === activeFilter
-        );
+        let result = items.filter((item) => activeFilter === "all" || item.category === activeFilter);
         if (sortBy === "oldest") {
             result = [...result].reverse();
         }
         if (sortBy === "most-popular") {
-            // Placeholder: keep order or apply custom logic later
             result = [...result];
         }
         return result;
     }, [items, activeFilter, sortBy, showFilterSortBar]);
 
-    const visibleItems = useMemo(
-        () => filteredAndSortedItems.slice(0, visibleCount),
-        [filteredAndSortedItems, visibleCount]
-    );
+    const visibleItems = useMemo(() => filteredAndSortedItems.slice(0, visibleCount), [filteredAndSortedItems, visibleCount]);
 
     const hasMore = visibleCount < filteredAndSortedItems.length;
 
@@ -83,53 +76,51 @@ export default function PortfolioFilterSort<T extends PortfolioFilterSortItem>({
     return (
         <>
             {showFilterSortBar && (
-            <div className="row align-items-center">
-                {leadingColumnClassName ? (
-                    <div className={leadingColumnClassName} />
-                ) : null}
-                <div className={filterColumnClassName}>
-                    <div className={`filter-portfolio d-flex flex-wrap align-items-center gap-2 ${filterFlexClassName}`.trim()}>
-                        {FILTER_OPTIONS.map(({ value, label }) => (
-                            <button
-                                key={value}
-                                type="button"
-                                className={`at-btn filter-btn btn-sm ${activeFilter === value ? "active" : ""}`}
-                                data-filter={value}
-                                onClick={() => {
-                                    setActiveFilter(value);
+                <div className="row align-items-center">
+                    {leadingColumnClassName ? <div className={leadingColumnClassName} /> : null}
+                    <div className={filterColumnClassName}>
+                        <div className={`filter-portfolio d-flex flex-wrap align-items-center gap-2 ${filterFlexClassName}`.trim()}>
+                            {PORTFOLIO_FILTER_BAR_OPTIONS.map(({ value, label }) => (
+                                <button
+                                    key={value}
+                                    type="button"
+                                    className={`at-btn filter-btn btn-sm ${activeFilter === value ? "active" : ""}`}
+                                    data-filter={value}
+                                    onClick={() => {
+                                        setActiveFilter(value);
+                                        resetVisibleCount();
+                                    }}
+                                >
+                                    {label}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                    <div className="col-lg-2 ms-auto text-end mt-lg-0 mt-3">
+                        <div className="d-flex justify-content-end">
+                            <select
+                                className="nice-select border-0"
+                                value={sortBy}
+                                onChange={(e) => {
+                                    setSortBy(e.target.value as SortValue);
                                     resetVisibleCount();
                                 }}
+                                aria-label="Select sort order"
                             >
-                                {label}
-                            </button>
-                        ))}
+                                <option className="option" value="latest">
+                                    Latest
+                                </option>
+                                <option className="option" value="oldest">
+                                    Oldest
+                                </option>
+                                <option className="option" value="most-popular">
+                                    Most Popular
+                                </option>
+                            </select>
+                        </div>
                     </div>
+                    <div className="col-12 pb-30" />
                 </div>
-                <div className="col-lg-2 ms-auto text-end mt-lg-0 mt-3">
-                    <div className="d-flex justify-content-end">
-                        <select
-                            className="nice-select border-0"
-                            value={sortBy}
-                            onChange={(e) => {
-                                setSortBy(e.target.value as SortValue);
-                                resetVisibleCount();
-                            }}
-                            aria-label="Select sort order"
-                        >
-                            <option className="option" value="latest">
-                                Latest
-                            </option>
-                            <option className="option" value="oldest">
-                                Oldest
-                            </option>
-                            <option className="option" value="most-popular">
-                                Most Popular
-                            </option>
-                        </select>
-                    </div>
-                </div>
-                <div className="col-12 pb-30" />
-            </div>
             )}
             {children(visibleItems, { hasMore, onLoadMore })}
         </>

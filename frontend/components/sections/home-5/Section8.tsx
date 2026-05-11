@@ -44,7 +44,7 @@ export default function Section8() {
         const fetchBlogs = async () => {
             try {
                 setIsLoading(true);
-                const response = await fetch('http://localhost:3002/api/blogs?pageSize=3&page=1');
+                const response = await fetch('/api/blogs?pageSize=3&page=1');
                 if (!response.ok) throw new Error('Failed to fetch blogs');
 
                 const data = await response.json();
@@ -188,17 +188,6 @@ export default function Section8() {
                             </div>
                         </div>
                     )}
-                </div>
-            </section>
-        </div>
-    );
-}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
                 </div>
             </section>
         </div>

@@ -1,7 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import PortfolioCard3 from "@/components/cards/PortfolioCard3";
-import OdometerCounter from "@/components/elements/OdometerCounter";
+import PortfolioCard3, { type PortfolioCard3Props } from "@/components/cards/PortfolioCard3";
 import RevealText from "@/components/effects/RevealText";
 
 // Home 4 Section 4 - Case Studies + Upcoming Guides
@@ -119,7 +117,16 @@ const PORTFOLIO_CARDS = [
   },
 ];
 
-export default function Section4() {
+type Section4Props = {
+  /** When provided, replaces the demo grid (e.g. live CMS resources). */
+  resourceCards?: PortfolioCard3Props[];
+  /** “View all” target (defaults to Resources index). */
+  viewAllHref?: string;
+};
+
+export default function Section4({ resourceCards, viewAllHref = "/resources" }: Section4Props) {
+  const cards = resourceCards?.length ? resourceCards : PORTFOLIO_CARDS;
+
   return (
     <div className="container-2200 pt-30">
       <section className="sec-4-home-4 pt-100 pb-100 rounded-5 mx-lg-3 mx-2 fix p-relative bg-neutral-0 border-100">
@@ -143,15 +150,15 @@ export default function Section4() {
 
             <div className="ms-auto col-auto">
               <div className="at-btn-group at_fade_anim" data-delay=".4">
-                <Link className="at-btn-circle" href="/contact-1">
+                <Link className="at-btn-circle" href={viewAllHref}>
                   {ARROW_SVG}
                 </Link>
 
-                <Link className="at-btn z-index-1" href="/contact-1">
+                <Link className="at-btn z-index-1" href={viewAllHref}>
                   View All Resources
                 </Link>
 
-                <Link className="at-btn-circle" href="/contact-1">
+                <Link className="at-btn-circle" href={viewAllHref}>
                   {ARROW_SVG}
                 </Link>
               </div>
@@ -163,8 +170,8 @@ export default function Section4() {
           <div className="row g-4">
             
 
-            {PORTFOLIO_CARDS.map((card) => (
-              <PortfolioCard3 key={card.title} {...card} />
+            {cards.map((card) => (
+              <PortfolioCard3 key={card.link} {...card} />
             ))}
           </div>
         </div>

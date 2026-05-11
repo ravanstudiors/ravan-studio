@@ -17,7 +17,15 @@ const ARROW_SVG = (
     </svg>
 );
 
-type CategoryFilter = "" | "design" | "photography" | "marketing" | "technology" | "engineering";
+type CategoryFilter =
+    | ""
+    | "design"
+    | "photography"
+    | "marketing"
+    | "technology"
+    | "engineering"
+    | "business"
+    | "development";
 
 const BLOG_POSTS: Array<{
     classList: string;

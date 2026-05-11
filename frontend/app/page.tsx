@@ -61,7 +61,7 @@ export default function Home() {
       <Layout headerStyle={4} footerStyle={2}>
         {/* Hero Section */}
         <Section1_H4 />
-        
+
 
         {/* Services */}
         <Section2_H4 />
@@ -88,7 +88,7 @@ export default function Home() {
         <Section9_H3 />
 
         {/* Pre footer: CTA */}
-        <Section8_H3/>
+        <Section8_H3 />
       </Layout>
 
       {/* Schema Block 1 — Organization */}

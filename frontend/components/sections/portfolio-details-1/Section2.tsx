@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import type { RelatedProjectCard } from "@/lib/projectsApi";
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -18,80 +19,37 @@ const PLUS_SVG = (
     </svg>
 );
 
-const DETAIL_LINK = "/portfolio-details-1";
+function detailHref(slug: string) {
+    return `/portfolio-details-1/${encodeURIComponent(slug)}`;
+}
 
-type RelatedCard = {
-    img: string;
-    alt: string;
-    tag: string;
-    title: string;
-    description: string;
-    projectName: string;
-    /** When true, content has mt-15; when false, thumb has mb-15 */
-    contentMt15: boolean;
-};
-
-const RELATED_PROJECTS: RelatedCard[] = [
-    {
-        img: "/assets/imgs/pages/img-184.webp",
-        alt: "Noirform",
-        tag: "Creative",
-        title: "Brand art direction & visual identity",
-        description: "We always provide people a complete solution upon focused of any business",
-        projectName: "Noirform",
-        contentMt15: true,
-    },
-    {
-        img: "/assets/imgs/pages/img-185.webp",
-        alt: "Nexora",
-        tag: "e-commerce",
-        title: "Campaigns & focused content",
-        description: "We always provide people a complete solution upon focused of any business",
-        projectName: "Nexora",
-        contentMt15: true,
-    },
-    {
-        img: "/assets/imgs/pages/img-186.webp",
-        alt: "Nebula",
-        tag: "ui design",
-        title: "UI/UX & product design for digital platforms",
-        description: "We always provide people a complete solution upon focused of any business",
-        projectName: "Nebula",
-        contentMt15: false,
-    },
-];
-
-function RelatedCardItem({ img, alt, tag, title, description, projectName, contentMt15 }: RelatedCard) {
+function RelatedCardItem({ card }: { card: RelatedProjectCard }) {
+    const href = detailHref(card.slug);
     return (
         <div className="alt-portfolio-item at-hover-item mb-30">
             <Link
-                href={DETAIL_LINK}
-                className={`alt-portfolio-thumb p-relative fix d-block ${contentMt15 ? "" : "mb-15"}`.trim()}
+                href={href}
+                className={`alt-portfolio-thumb p-relative fix d-block ${card.contentMt15 ? "" : "mb-15"}`.trim()}
             >
                 <span className="w-100 d-block scale-img-from-to" data-value-1="1.5" data-value-2="1">
-                    <Image
-                        className="w-100 img-cover"
-                        src={img}
-                        alt={alt}
-                        width={400}
-                        height={500}
-
-                    />
+                    <Image className="w-100 img-cover" src={card.img} alt={card.alt} width={400} height={500} />
                 </span>
                 <div className="alt-portfolio-btn">
                     <div className="content">
                         <span className="bg-transparent text-uppercase border px-3 py-1 rounded-pill text-white fz-font-label">
-                            {tag}
+                            {card.tag}
                         </span>
-                        <h2 className="fw-400 fz-font-3xl text-white mb-0 mt-20">{title}</h2>
-                        <p className="text-white fz-font-md mb-0 mt-10 text-truncate-2 des">{description}</p>
+                        <h2 className="fw-400 fz-font-3xl text-white mb-0 mt-20">{card.title}</h2>
+                        <p className="text-white fz-font-md mb-0 mt-10 text-truncate-2 des">{card.description}</p>
                     </div>
                 </div>
             </Link>
-            <div className={`alt-portfolio-content d-flex justify-content-between align-items-center ${contentMt15 ? "mt-15" : ""}`.trim()}>
+            <div
+                className={`alt-portfolio-content d-flex justify-content-between align-items-center ${card.contentMt15 ? "mt-15" : ""}`.trim()}
+            >
                 <h5 className="alt-portfolio-title mb-0">
-                    <Link href={DETAIL_LINK} className="common-underline">
-                        {projectName}
+                    <Link href={href} className="common-underline">
+                        {card.projectName}
                     </Link>
                 </h5>
                 <span className="alt-portfolio-plus neutral-950">{PLUS_SVG}</span>
@@ -100,7 +58,11 @@ function RelatedCardItem({ img, alt, tag, title, description, projectName, conte
     );
 }
 
-export default function Section2() {
+export default function Section2({ related }: { related: RelatedProjectCard[] }) {
+    if (!related.length) {
+        return null;
+    }
+
     return (
         <section className="sec-2-portfolio-details-1 overflow-hidden pt-100 pb-100 bg-neutral-50">
             <div className="container">
@@ -119,9 +81,9 @@ export default function Section2() {
                     </div>
                 </div>
                 <div className="row mt-30">
-                    {RELATED_PROJECTS.map((card, idx) => (
-                        <div key={`${card.projectName}-${idx}`} className="col-lg-4 col-md-6">
-                            <RelatedCardItem {...card} />
+                    {related.map((card, idx) => (
+                        <div key={`${card.slug}-${idx}`} className="col-lg-4 col-md-6">
+                            <RelatedCardItem card={card} />
                         </div>
                     ))}
                 </div>

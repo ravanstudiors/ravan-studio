@@ -5812,6 +5812,16 @@ input[type=color] {
   flex-shrink: 0;
   transition: transform 0.25s ease;
 }
+
+/* Resource detail CTA: match portfolio card "+" hover (see .card_case__studies-card:hover .card_case__studies-link svg) */
+.resource-detail-mkt .resource-detail-free-btn svg {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+.resource-detail-mkt .resource-detail-free-btn:hover:not(:disabled) svg {
+  transform: rotate(90deg);
+}
+
 .card_case__studies-thumb {
   position: relative;
   width: 100%;

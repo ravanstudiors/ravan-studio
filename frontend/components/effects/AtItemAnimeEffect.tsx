@@ -1,80 +1,99 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 type Killable = { kill?: () => void };
 
 /**
- * GSAP ScrollTrigger (35):
- * - .at-item-anime.marque inside .at-item-anime-area: x 35% → -200% (scrub)
- * - .at-item-anime-2.marque inside .at-item-anime-area-2: same
+ * GSAP ScrollTrigger: each `.at-item-anime-area` scroll-scrubs `.at-item-anime.marque` **inside that area only**
+ * so portfolio detail sliders work after navigation and coexist with other pages.
  */
 export default function AtItemAnimeEffect() {
+    const pathname = usePathname();
     const killablesRef = useRef<Killable[]>([]);
 
     useEffect(() => {
         let mounted = true;
+        let timers: number[] = [];
+
+        const schedule = (fn: () => void, ms = 0) => {
+            const id = window.setTimeout(fn, ms);
+            timers.push(id);
+            return id;
+        };
+
+        const killAnimations = () => {
+            killablesRef.current.forEach((k) => k.kill?.());
+            killablesRef.current = [];
+        };
 
         const init = async () => {
+            killAnimations();
+
             const gsap = (await import("gsap")).default;
             const ScrollTrigger = (await import("gsap/ScrollTrigger")).default;
             gsap.registerPlugin(ScrollTrigger);
 
             if (!mounted) return;
 
-            const killables: Killable[] = [];
+            const registerAreaMarquePairs = (
+                selectorArea: string,
+                selectorMarqueInside: string
+            ) => {
+                const areas = document.querySelectorAll<HTMLElement>(selectorArea);
+                const killables: Killable[] = [];
 
-            // at-item-anime marque
-            const marqueElements = document.querySelectorAll<HTMLElement>(".at-item-anime.marque");
-            const triggerElement = document.querySelector(".at-item-anime-area");
-            if (marqueElements.length > 0 && triggerElement) {
-                gsap.set(Array.from(marqueElements), { x: "35%" });
-                const tl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: triggerElement,
-                        start: "-1000 0%",
-                        end: "bottom 0%",
-                        scrub: true,
-                        invalidateOnRefresh: true,
-                    },
+                areas.forEach((triggerElement) => {
+                    const nodes = triggerElement.querySelectorAll<HTMLElement>(selectorMarqueInside);
+                    if (nodes.length === 0) return;
+
+                    const arr = Array.from(nodes);
+                    gsap.set(arr, { x: "35%" });
+
+                    const tl = gsap.timeline({
+                        scrollTrigger: {
+                            trigger: triggerElement,
+                            start: "-1000 0%",
+                            end: "bottom 0%",
+                            scrub: true,
+                            invalidateOnRefresh: true,
+                        },
+                    });
+                    tl.to(arr, { x: "-200%" });
+                    killables.push(tl);
+                    const st = (tl as { scrollTrigger?: Killable }).scrollTrigger;
+                    if (st) killables.push(st);
                 });
-                tl.to(Array.from(marqueElements), { x: "-200%" });
-                killables.push(tl);
-                const st = (tl as { scrollTrigger?: Killable }).scrollTrigger;
-                if (st) killables.push(st);
-            }
 
-            // at-item-anime-2 marque
-            const marqueElements2 = document.querySelectorAll<HTMLElement>(".at-item-anime-2.marque");
-            const triggerElement2 = document.querySelector(".at-item-anime-area-2");
-            if (marqueElements2.length > 0 && triggerElement2) {
-                gsap.set(Array.from(marqueElements2), { x: "35%" });
-                const tl2 = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: triggerElement2,
-                        start: "-1000 0%",
-                        end: "bottom 0%",
-                        scrub: true,
-                        invalidateOnRefresh: true,
-                    },
-                });
-                tl2.to(Array.from(marqueElements2), { x: "-200%" });
-                killables.push(tl2);
-                const st2 = (tl2 as { scrollTrigger?: Killable }).scrollTrigger;
-                if (st2) killables.push(st2);
-            }
+                killablesRef.current.push(...killables);
+            };
 
-            killablesRef.current = killables;
+            registerAreaMarquePairs(".at-item-anime-area", ".at-item-anime.marque");
+            registerAreaMarquePairs(".at-item-anime-area-2", ".at-item-anime-2.marque");
+
+            schedule(() => ScrollTrigger.refresh(), 0);
+            schedule(() => ScrollTrigger.refresh(), 280);
+            schedule(() => ScrollTrigger.refresh(), 900);
         };
 
-        init();
+        schedule(init, 0);
+
+        const onResize = () => {
+            void import("gsap/ScrollTrigger").then((ST) => {
+                ST.default.refresh();
+            });
+        };
+
+        window.addEventListener("resize", onResize);
 
         return () => {
             mounted = false;
-            killablesRef.current.forEach((k) => k.kill?.());
-            killablesRef.current = [];
+            window.removeEventListener("resize", onResize);
+            timers.forEach((t) => clearTimeout(t));
+            killAnimations();
         };
-    }, []);
+    }, [pathname]);
 
     return null;
 }

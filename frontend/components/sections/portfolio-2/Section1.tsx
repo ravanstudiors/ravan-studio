@@ -1,11 +1,15 @@
 "use client";
 
+import React from "react";
 import PortfolioCard2 from "@/components/cards/PortfolioCard2";
-import PortfolioFilterSort, { type FilterValue } from "@/components/sections/portfolio-1/PortfolioFilterSort";
+import PortfolioFilterSort from "@/components/sections/portfolio-1/PortfolioFilterSort";
+import type { PortfolioFilterSlug } from "@/lib/portfolioFilters";
+import { usePublicProjects } from "@/hooks/usePublicProjects";
+import { inferPortfolioFilter, type PublicPortfolioListItem } from "@/lib/projectsApi";
 
 type PortfolioItem = {
     classList: string;
-    category: FilterValue;
+    category: PortfolioFilterSlug;
     link: string;
     linkCase: string;
     img: string;
@@ -13,70 +17,29 @@ type PortfolioItem = {
     description: string;
     title: string;
     featuredHtml?: React.ReactNode;
+    pillLabel?: string;
 };
 
-const PORTFOLIO_DATA: PortfolioItem[] = [
-  {
-    classList: "col-lg-6",
-    category: "design",
-    link: "/portfolio-details-1",
-    linkCase: "#",
-    img: "/assets/imgs/pages/homepage/img-11.png",
-    headline: "Complete school management in one dashboard",
-    description:
-      "A WordPress school management plugin built for admissions, attendance, certificates, analytics, and institution-wide operational control.",
-    title: "EduManage Pro",
-    featuredHtml: (
-      <span className="alt-portfolio-tag bg-theme-primary px-3 py-2 rounded-pill p-absolute top-0 end-0 m-4 fz-10 fw-600 text-white">
+const FEATURE_TAG = (
+    <span className="alt-portfolio-tag bg-theme-primary px-3 py-2 rounded-pill p-absolute top-0 end-0 m-4 fz-10 fw-600 text-white">
         FEATURED CASE
-      </span>
-    ),
-  },
-  {
-    classList: "col-lg-6",
-    category: "photography",
-    link: "/portfolio-details-1",
-    linkCase: "#",
-    img: "/assets/imgs/pages/homepage/img-12.png",
-    headline: "Academic and financial management unified",
-    description:
-      "A scalable LMS platform combining course management, grading, enrollment tracking, fee management, and financial oversight.",
-    title: "Learning Management System",
-  },
-  {
-    classList: "col-lg-6",
-    category: "marketing",
-    link: "/portfolio-details-1",
-    linkCase: "#",
-    img: "/assets/imgs/pages/homepage/img-14.png",
-    headline: "No-code statistical analysis platform",
-    description:
-      "A guided analytics platform for preprocessing datasets, running statistical tests, generating visualizations, and exporting PDF reports.",
-    title: "StatisLab",
-  },
-  {
-    classList: "col-lg-6",
-    category: "marketing",
-    link: "/portfolio-details-1",
-    linkCase: "#",
-    img: "/assets/imgs/pages/homepage/img-16.png",
-    headline: "Real-time AI tool comparisons",
-    description:
-      "A Next.js application that compares AI tools using live data, dynamic tables, AI-generated analysis, and intelligent caching.",
-    title: "AIComparison.ai",
-  },
-  {
-    classList: "col-lg-6",
-    category: "photography",
-    link: "/portfolio-details-1",
-    linkCase: "#",
-    img: "/assets/imgs/pages/homepage/schemapro.png",
-    headline: "Advanced schema markup management",
-    description:
-      "A JSON-LD schema management tool with real-time validation, smart templates, bulk import/export, and SEO-focused workflows.",
-    title: "Schema Code Pro",
-  },
-];
+    </span>
+);
+
+function mapProjects(rows: PublicPortfolioListItem[]): PortfolioItem[] {
+    return rows.map((p) => ({
+        classList: "col-lg-6",
+        category: inferPortfolioFilter(p.category),
+        link: `/portfolio-details-1/${encodeURIComponent(p.slug)}`,
+        linkCase: `/portfolio-details-1/${encodeURIComponent(p.slug)}`,
+        img: p.img,
+        headline: p.description ? p.description.slice(0, 140) : p.title,
+        description: p.description || `${p.category} — full case study in the admin.`,
+        title: p.title,
+        featuredHtml: p.featured ? FEATURE_TAG : undefined,
+        pillLabel: p.tags.length ? p.tags[0] : undefined,
+    }));
+}
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -88,6 +51,9 @@ const ARROW_SVG = (
 );
 
 export default function Section1() {
+    const { projects, loading, error } = usePublicProjects();
+    const items = mapProjects(projects);
+
     return (
       <section className="sec-1-portfolio-2 overflow-hidden pt-150 pb-110 border-bottom-100">
         <div className="container pb-60">
@@ -99,13 +65,25 @@ export default function Section1() {
                 brand identities, and SEO campaigns — each one a demonstration
                 of what happens when development, design, and strategy work as
                 one.
+
               </p>
             </div>
           </div>
         </div>
         <div className="container">
+          {!loading && (error || !items.length) ? (
+              <div className="py-80 text-center">
+                  <p className="neutral-900 fz-font-lg mb-0">{error || "No live projects published yet."}</p>
+              </div>
+          ) : null}
+          {loading ? (
+              <div className="py-80 text-center">
+                  <p className="neutral-900 fz-font-lg mb-0">Loading projects...</p>
+              </div>
+          ) : null}
+          {!loading && items.length > 0 ? (
           <PortfolioFilterSort
-            items={PORTFOLIO_DATA}
+            items={items}
             filterColumnClassName="col-lg-8 mx-auto"
             filterFlexClassName="justify-content-center"
             leadingColumnClassName="col-2"
@@ -116,7 +94,8 @@ export default function Section1() {
                   <PortfolioCard2
                     key={`${item.title}-${idx}`}
                     classList={item.classList}
-                    category={item.category}
+                    filterBucket={item.category}
+                    pillLabel={item.pillLabel}
                     link={item.link}
                     linkCase={item.linkCase}
                     img={item.img}
@@ -147,6 +126,7 @@ export default function Section1() {
               </div>
             )}
           </PortfolioFilterSort>
+          ) : null}
         </div>
       </section>
     );

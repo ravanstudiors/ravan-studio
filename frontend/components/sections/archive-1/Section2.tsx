@@ -50,7 +50,7 @@ export default function Section2() {
                     ...(activeFilter && { category: activeFilter }),
                 });
 
-                const response = await fetch(`http://localhost:3002/api/blogs?${params}`);
+                const response = await fetch(`/api/blogs?${params}`);
                 if (!response.ok) throw new Error('Failed to fetch blogs');
 
                 const data = await response.json();
@@ -78,7 +78,7 @@ export default function Section2() {
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const response = await fetch('http://localhost:3002/api/blog-categories');
+                const response = await fetch('/api/blog-categories');
                 if (!response.ok) throw new Error('Failed to fetch categories');
 
                 const data = await response.json();

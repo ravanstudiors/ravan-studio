@@ -4,11 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import PortfolioCard3 from "@/components/cards/PortfolioCard3";
 import OdometerCounter from "@/components/elements/OdometerCounter";
-import PortfolioFilterSort, { type FilterValue } from "@/components/sections/portfolio-1/PortfolioFilterSort";
+import PortfolioFilterSort from "@/components/sections/portfolio-1/PortfolioFilterSort";
+import type { PortfolioFilterSlug } from "@/lib/portfolioFilters";
+import { usePublicProjects } from "@/hooks/usePublicProjects";
+import { inferPortfolioFilter, type PublicPortfolioListItem } from "@/lib/projectsApi";
 
 type PortfolioItem = {
     classList: string;
-    category: FilterValue;
+    category: PortfolioFilterSlug;
     link: string;
     img: string;
     title: string;
@@ -17,53 +20,6 @@ type PortfolioItem = {
     metricLabel: string;
     tags: string[];
 };
-
-const PORTFOLIO_DATA: PortfolioItem[] = [
-    {
-        classList: "col-lg-6",
-        category: "design",
-        link: "/portfolio-details-2",
-        img: "/assets/imgs/pages/img-87.webp",
-        title: "Smart Automation",
-        metricPrefix: "+",
-        metricValue: "30",
-        metricLabel: "Operational Speed",
-        tags: ["AI Models", "Deployment", "Scalability", "Engineering"],
-    },
-    {
-        classList: "col-lg-6",
-        category: "marketing",
-        link: "/portfolio-details-2",
-        img: "/assets/imgs/pages/img-88.webp",
-        title: "Data Intelligence",
-        metricPrefix: "-",
-        metricValue: "20",
-        metricLabel: "Planning Risk",
-        tags: ["Decision Systems", "Analytics", "Systems", "Engineering"],
-    },
-    {
-        classList: "col-lg-6",
-        category: "design",
-        link: "/portfolio-details-2",
-        img: "/assets/imgs/pages/img-172.webp",
-        title: "Cognitive Systems",
-        metricPrefix: "-",
-        metricValue: "18",
-        metricLabel: "Planning Risk",
-        tags: ["Decision Systems", "Analytics", "Systems", "Engineering"],
-    },
-    {
-        classList: "col-lg-6",
-        category: "photography",
-        link: "/portfolio-details-2",
-        img: "/assets/imgs/pages/img-173.webp",
-        title: "Machine Reasoning",
-        metricPrefix: "-",
-        metricValue: "36",
-        metricLabel: "Planning Risk",
-        tags: ["Decision Systems", "Analytics", "Systems", "Engineering"],
-    },
-];
 
 const AVATARS = [
     "/assets/imgs/template/avatar/avatar-10.webp",
@@ -87,16 +43,30 @@ const PLUS_ICON = (
     </svg>
 );
 
-const PLAY_ICON = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="35" height="44" viewBox="0 0 35 44" fill="none">
-        <path
-            d="M6.40193e-06 5.72002V38.28C6.40193e-06 40.7629 2.76819 42.2714 4.90001 40.92L30.8 24.64C31.2534 24.3566 31.6269 23.9644 31.8858 23.5001C32.1446 23.0358 32.2803 22.5144 32.2803 21.9843C32.2803 21.4543 32.1446 20.9328 31.8858 20.4685C31.6269 20.0042 31.2534 19.612 30.8 19.3286L4.90001 3.08002C4.42009 2.77341 3.86529 2.60044 3.29413 2.57934C2.72298 2.55824 2.15665 2.6898 1.65488 2.96014C1.15312 3.23048 0.734523 3.62957 0.443259 4.11532C0.151995 4.60107 -0.00114111 5.15546 6.40193e-06 5.72002Z"
-            fill="#FEFEFE"
-        />
-    </svg>
-);
+function detailLink(slug: string) {
+    return `/portfolio-details-1/${encodeURIComponent(slug)}`;
+}
+
+function mapOthers(others: PublicPortfolioListItem[]): PortfolioItem[] {
+    return others.map((p) => ({
+        classList: "col-lg-6",
+        category: inferPortfolioFilter(p.category),
+        link: detailLink(p.slug),
+        img: p.img,
+        title: p.title,
+        metricPrefix: "+",
+        metricValue: String(Math.min(72, 12 + (p.tags.length || 1) * 7)),
+        metricLabel: "Focus areas",
+        tags: p.tags.length ? p.tags.slice(0, 4) : [p.category.toUpperCase()],
+    }));
+}
 
 export default function Section1() {
+    const { projects, loading, error } = usePublicProjects();
+    const featured = projects.find((p) => p.featured) || projects[0];
+    const others = featured ? projects.filter((p) => p.slug !== featured.slug) : [];
+    const gridItems = mapOthers(others);
+
     return (
         <section className="sec-1-portfolio-3 overflow-hidden pt-150 pb-110 border-bottom-100">
             <div className="container pb-60">
@@ -111,19 +81,11 @@ export default function Section1() {
                         <div className="sec-2-home-5__avatars-row d-flex justify-content-lg-end gap-2">
                             {AVATARS.map((src, i) => (
                                 <div key={i} className="sec-2-home-5__avatar-sm at-offcanvas-gallery-img">
-                                    <Image
-                                        className="img-cover"
-                                        src={src}
-                                        alt="orisa"
-                                        width={48}
-                                        height={48}
-                                    />
+                                    <Image className="img-cover" src={src} alt="" width={48} height={48} />
                                 </div>
                             ))}
                         </div>
-                        <h6 className="fw-500 fz-font-lg text-lg-end mt-3 mb-0">
-                            hello@orisa.com / (212) 555-7398
-                        </h6>
+                        <h6 className="fw-500 fz-font-lg text-lg-end mt-3 mb-0">Portfolio synced from CMS</h6>
                     </div>
                     <div className="col-12">
                         <div className="border-bottom-100 pb-30" />
@@ -131,73 +93,59 @@ export default function Section1() {
                 </div>
             </div>
             <div className="container">
-                <PortfolioFilterSort items={PORTFOLIO_DATA}>
+                {loading ? (
+                    <p className="text-center py-80 fz-font-lg neutral-900 mb-0">Loading projects...</p>
+                ) : null}
+                {!loading && (error || !featured) ? (
+                    <p className="text-center py-80 fz-font-lg neutral-900 mb-0">
+                        {error || "Publish at least one Live project in the admin to populate this grid."}
+                    </p>
+                ) : null}
+                {!loading && featured ? (
+                <PortfolioFilterSort items={gridItems}>
                     {(visibleItems, { hasMore, onLoadMore }) => (
                         <div className="row align-items-center g-4">
                             <div className="col-12">
                                 <div className="card_case__studies-list card_case__studies">
                                     <div className="card_case__studies-card">
                                         <div className="card_case__studies-left">
-                                            <span className="card_case__studies-featured-tag">
-                                                Featured case
-                                            </span>
+                                            <span className="card_case__studies-featured-tag">Featured case</span>
                                             <h4 className="card_case__studies-title">
-                                                <Link href="#">
-                                                    AI-Driven Demand <br /> Forecasting System
+                                                <Link href={detailLink(featured.slug)}>
+                                                    {featured.title}
                                                 </Link>
                                             </h4>
                                             <p className="card_case__studies-desc">
-                                                We built an intelligent forecasting platform that helps
-                                                enterprises predict demand, optimize inventory, and reduce
-                                                operational risk using real-time data and machine learning
-                                                models.
+                                                {featured.description || featured.category}
                                             </p>
                                             <div className="card_case__studies-metrics">
                                                 <div className="card_case__studies-metric">
                                                     <h4 className="card_case__studies-metric-value mb-0">
-                                                        <OdometerCounter
-                                                            count={72}
-                                                            prefix="+"
-                                                            suffix="%"
-                                                        />
+                                                        <OdometerCounter count={Math.min(90, featured.tags.length * 12 || 42)} prefix="+" suffix="%" />
                                                     </h4>
                                                     <span className="card_case__studies-metric-label">
-                                                        Planning Efficiency
+                                                        Delivery clarity
                                                     </span>
                                                 </div>
                                                 <div className="card_case__studies-metric-divider" />
                                                 <div className="card_case__studies-metric">
                                                     <h4 className="card_case__studies-metric-value mb-0">
-                                                        <OdometerCounter
-                                                            count={18}
-                                                            prefix="-"
-                                                            suffix="%"
-                                                        />
+                                                        <OdometerCounter count={Math.min(40, featured.title.length + 12)} prefix="-" suffix="%" />
                                                     </h4>
                                                     <span className="card_case__studies-metric-label">
-                                                        Inventory Cost
+                                                        Iteration friction
                                                     </span>
                                                 </div>
                                             </div>
                                             <div className="d-flex align-items-end justify-content-between mt-auto">
                                                 <div className="card_case__studies-tags">
-                                                    <Link href="#" className="card_case__studies-tag">
-                                                        AI Application
-                                                    </Link>
-                                                    <Link href="#" className="card_case__studies-tag">
-                                                        Data Pipelines
-                                                    </Link>
-                                                    <Link href="#" className="card_case__studies-tag">
-                                                        Enterprise Systems
-                                                    </Link>
-                                                    <Link href="#" className="card_case__studies-tag">
-                                                        Experimental
-                                                    </Link>
+                                                    {(featured.tags.length ? featured.tags : [featured.category]).map((tag) => (
+                                                        <Link key={tag} href="#" className="card_case__studies-tag">
+                                                            {tag}
+                                                        </Link>
+                                                    ))}
                                                 </div>
-                                                <Link
-                                                    href="#"
-                                                    className="card_case__studies-link text-white"
-                                                >
+                                                <Link href={detailLink(featured.slug)} className="card_case__studies-link text-white">
                                                     <span className="text-white text-nowrap">View case</span>
                                                     {PLUS_ICON}
                                                 </Link>
@@ -205,26 +153,9 @@ export default function Section1() {
                                         </div>
                                         <div className="card_case__studies-right">
                                             <div className="card_case__studies-thumb anim-zoomin">
-                                                <Link href="#">
-                                                    <Image
-                                                        src="/assets/imgs/pages/img-86.webp"
-                                                        alt="AI-Driven Demand Forecasting System"
-                                                        width={800}
-                                                        height={500}
-                                                        className="img-cover"
-                                                    />
+                                                <Link href={detailLink(featured.slug)}>
+                                                    <Image src={featured.img} alt={featured.title} width={800} height={500} className="img-cover" />
                                                 </Link>
-                                                <div className="card_case__studies-play p-relative postbox-play-btn">
-                                                    <a
-                                                        className="popup-video size-100"
-                                                        href="https://www.youtube.com/watch?v=VCPGMjCW0is"
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        aria-label="Play video"
-                                                    >
-                                                        <span className="text-white">{PLAY_ICON}</span>
-                                                    </a>
-                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -261,6 +192,7 @@ export default function Section1() {
                         </div>
                     )}
                 </PortfolioFilterSort>
+                ) : null}
             </div>
         </section>
     );

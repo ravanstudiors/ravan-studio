@@ -53,7 +53,7 @@ function SocialGrid() {
             {socialLinks.map((item) => (
                 <li key={item.label}>
                     <a href={item.href} className="at-offcanvas-social__link" aria-label={item.ariaLabel}>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height={item.h ?? 18} viewBox={item.viewBox ?? "0 0 18 18"} fill="none" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                             <path fillRule="evenodd" clipRule="evenodd" d={item.path} fill="currentColor" />
                         </svg>
                         <span>{item.label}</span>
@@ -79,6 +79,7 @@ export default function SideBarServer() {
                                     alt="Orisa"
                                     width={30}
                                     height={30}
+                                    style={{ width: "auto", height: "auto" }}
                                 />
                                 <h6 className="fw-700 fz-24 mb-0">Ravan Studio</h6>
                             </Link>
@@ -153,6 +154,7 @@ export default function SideBarServer() {
                                     alt="Orisa"
                                     width={30}
                                     height={30}
+                                    style={{ width: "auto", height: "auto" }}
                                 />
                                 <h6 className="fw-700 fz-24 mb-0">Orisa</h6>
                             </Link>

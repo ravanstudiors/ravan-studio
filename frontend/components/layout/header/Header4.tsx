@@ -24,6 +24,7 @@ export default function Header4() {
                           height={30}
                           src="/assets/imgs/template/logo/favicon.svg"
                           alt="Orisa"
+                          style={{ width: "auto", height: "auto" }}
                         />
                         <h6 className="fw-700 fz-24 mb-0">Ravan Studio</h6>
                       </Link>

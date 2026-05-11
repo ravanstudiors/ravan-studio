@@ -17,6 +17,12 @@ export type PortfolioCard3Props = {
     metricPrefix: string;
     metricValue: string;
     metricLabel: string;
+    /** When set (e.g. category name), replaces the numeric odometer in the overlay. */
+    metricHeadline?: string;
+    /** Displayed after the animated number (defaults to "%" for legacy case-study cards). */
+    metricSuffix?: string;
+    /** Footer CTA label (defaults to “View case”). */
+    footerLinkLabel?: string;
     tags: string[];
 };
 
@@ -29,6 +35,9 @@ export default function PortfolioCard3({
     metricPrefix,
     metricValue,
     metricLabel,
+    metricHeadline,
+    metricSuffix = "%",
+    footerLinkLabel = "View case",
     tags,
 }: PortfolioCard3Props) {
     return (
@@ -50,11 +59,13 @@ export default function PortfolioCard3({
                     </Link>
                     <div className="card_case__studies-metric-overlay">
                         <h4 className="card_case__studies-metric-value mb-0">
-                            <OdometerCounter
-                                count={Number(metricValue) || 0}
-                                prefix={metricPrefix}
-                                suffix="%"
-                            />
+                            {metricHeadline?.trim() ? (
+                                <span className="d-inline-block fw-bold lh-sm text-white" style={{ fontSize: "clamp(1.25rem, 3vw, 2rem)" }}>
+                                    {metricHeadline.trim()}
+                                </span>
+                            ) : (
+                                <OdometerCounter count={Number(metricValue) || 0} prefix={metricPrefix} suffix={metricSuffix} />
+                            )}
                         </h4>
                         <span className="card_case__studies-metric-label">{metricLabel}</span>
                     </div>
@@ -71,7 +82,7 @@ export default function PortfolioCard3({
                         <Link href={link}>{title}</Link>
                     </h5>
                     <Link href={link} className="card_case__studies-link text-white">
-                        <span className="text-white text-nowrap">View case</span>
+                        <span className="text-white text-nowrap">{footerLinkLabel}</span>
                         {PLUS_ICON}
                     </Link>
                 </div>

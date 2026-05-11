@@ -15,6 +15,11 @@ const nextConfig = {
         hostname: 'localhost',
         port: '3001',
       },
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+        port: '3002',
+      },
     ],
     unoptimized: true,
   },

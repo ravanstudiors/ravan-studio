@@ -1,104 +1,19 @@
 "use client";
 
 import PortfolioCard1, { type PortfolioCard1Tag } from "@/components/cards/PortfolioCard1";
-import PortfolioFilterSort, { type FilterValue } from "./PortfolioFilterSort";
+import PortfolioFilterSort, { type PortfolioFilterSortItem } from "./PortfolioFilterSort";
+import { usePublicProjects } from "@/hooks/usePublicProjects";
+import { inferPortfolioFilter, type PublicPortfolioListItem } from "@/lib/projectsApi";
 
-type PortfolioItem = {
+type PortfolioItem = PortfolioFilterSortItem & {
     classList: string;
-    category: FilterValue;
     link: string;
     img: string;
     title: string;
     description: string;
+    badgeLabel?: string;
     tags: PortfolioCard1Tag[];
 };
-
-const PORTFOLIO_DATA: PortfolioItem[] = [
-    {
-        classList: "col-xxl-6 col-lg-7",
-        category: "design",
-        link: "/portfolio-details-1",
-        img: "/assets/imgs/pages/img-11.webp",
-        title: "Noirform",
-        description: "Brand art direction & visual identity",
-        tags: [
-            { label: "brand identity", href: "#" },
-            { label: "art direction", href: "#" },
-            { label: "interaction", href: "#" },
-            { label: "experimental", href: "#" },
-        ],
-    },
-    {
-        classList: "col-xxl-6 col-lg-7",
-        category: "photography",
-        link: "/portfolio-details-1",
-        img: "/assets/imgs/pages/img-12.webp",
-        title: "Nebula",
-        description: "UI/UX & product design for digital platforms",
-        tags: [
-            { label: "ui design", href: "#" },
-            { label: "ux research", href: "#" },
-            { label: "product design", href: "#" },
-            { label: "interaction", href: "#" },
-        ],
-    },
-    {
-        classList: "col-xxl-6 col-lg-7",
-        category: "marketing",
-        link: "/portfolio-details-1",
-        img: "/assets/imgs/pages/img-13.webp",
-        title: "Voidline",
-        description: "3D animation & motion branding",
-        tags: [
-            { label: "3d animation", href: "#" },
-            { label: "motion design", href: "#" },
-            { label: "visual storytelling", href: "#" },
-            { label: "cgi", href: "#" },
-        ],
-    },
-    {
-        classList: "col-xxl-6 col-lg-7",
-        category: "marketing",
-        link: "/portfolio-details-1",
-        img: "/assets/imgs/pages/img-14.webp",
-        title: "Lumen",
-        description: "Branding system for modern startups",
-        tags: [
-            { label: "brand strategy", href: "#" },
-            { label: "visual identity", href: "#" },
-            { label: "startup branding", href: "#" },
-            { label: "design system", href: "#" },
-        ],
-    },
-    {
-        classList: "col-xxl-6 col-lg-7",
-        category: "photography",
-        link: "/portfolio-details-1",
-        img: "/assets/imgs/pages/img-170.webp",
-        title: "Globale",
-        description: "Branding system for modern startups",
-        tags: [
-            { label: "brand strategy", href: "#" },
-            { label: "visual identity", href: "#" },
-            { label: "startup branding", href: "#" },
-            { label: "design system", href: "#" },
-        ],
-    },
-    {
-        classList: "col-xxl-6 col-lg-7",
-        category: "photography",
-        link: "/portfolio-details-1",
-        img: "/assets/imgs/pages/img-171.webp",
-        title: "Finteck",
-        description: "Branding system for modern startups",
-        tags: [
-            { label: "brand strategy", href: "#" },
-            { label: "visual identity", href: "#" },
-            { label: "startup branding", href: "#" },
-            { label: "design system", href: "#" },
-        ],
-    },
-];
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -109,7 +24,45 @@ const ARROW_SVG = (
     </svg>
 );
 
+function mapToItems(projects: PublicPortfolioListItem[]): PortfolioItem[] {
+    return projects.map((p) => ({
+        classList: "col-xxl-6 col-lg-7",
+        category: inferPortfolioFilter(p.category),
+        link: `/portfolio-details-1/${encodeURIComponent(p.slug)}`,
+        img: p.img,
+        title: p.title,
+        description: p.description || p.title,
+        badgeLabel: p.tags.length ? p.tags[0] : undefined,
+        tags: (p.tags.length ? p.tags : [p.category]).slice(0, 4).map((label) => ({ label, href: "#" })),
+    }));
+}
+
 export default function Section1() {
+    const { projects, loading, error } = usePublicProjects();
+    const items = mapToItems(projects);
+
+    if (loading) {
+        return (
+            <section className="sec-1-portfolio-1 overflow-hidden pt-150 pb-110 border-bottom-100">
+                <div className="container py-120 text-center">
+                    <p className="neutral-900 fz-font-lg mb-0">Loading projects...</p>
+                </div>
+            </section>
+        );
+    }
+
+    if (error || !items.length) {
+        return (
+            <section className="sec-1-portfolio-1 overflow-hidden pt-150 pb-110 border-bottom-100">
+                <div className="container py-120 text-center">
+                    <p className="neutral-900 fz-font-lg mb-15">
+                        {error || "No published projects yet. Publish a project as Live in the admin to see it here."}
+                    </p>
+                </div>
+            </section>
+        );
+    }
+
     return (
         <section className="sec-1-portfolio-1 overflow-hidden pt-150 pb-110 border-bottom-100">
             <div className="container pb-60">
@@ -119,23 +72,25 @@ export default function Section1() {
                     </div>
                     <div className="col-xxl-3 col-lg-5 ms-lg-auto">
                         <p className="fz-font-lg neutral-900 text-lg-end">
-                            A thoughtful selection of work shaped by simplicity and meaningful outcomes.
+                            A thoughtful selection of work shaped by simplicity and meaningful outcomes — synced from your
+                            admin.
                         </p>
                     </div>
                 </div>
             </div>
             <div className="container">
-                <PortfolioFilterSort items={PORTFOLIO_DATA}>
+                <PortfolioFilterSort items={items}>
                     {(visibleItems, { hasMore, onLoadMore }) => (
                         <div className="row g-4 justify-content-center">
                             {visibleItems.map((item, idx) => (
                                 <PortfolioCard1
-                                    key={`${item.title}-${idx}`}
+                                    key={`${item.link}-${idx}`}
                                     classList={item.classList}
                                     link={item.link}
                                     img={item.img}
                                     title={item.title}
                                     description={item.description}
+                                    badgeLabel={item.badgeLabel}
                                     tags={item.tags}
                                 />
                             ))}
