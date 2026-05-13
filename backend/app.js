@@ -21,7 +21,6 @@ const clientRoutes = require('./routes/clients');
 const resourceRoutes = require('./routes/resources');
 const profileRoutes = require('./routes/profile');
 const { postPublicContact } = require('./routes/contactPublic');
-const { postResourceDownloadRequest } = require('./routes/resourceDownloadPublic');
 
 // Data and DB Imports
 const { navigationItems } = require('./data/projects');
@@ -486,8 +485,7 @@ app.get('/api/resources', async (req, res) => {
       featured: !!r.featured,
       tags: parseProjectTagsJson(r.tags),
       coverImageUrl: absPublicAssetUrl(req, r.coverImageUrl) || defaultCover,
-      externalUrl: r.externalUrl || null,
-      downloadUrl: r.downloadUrl || null,
+      hasPdf: !!r.pdfFileName,
       publishedAt: r.publishedAt ? r.publishedAt.toISOString() : null,
       seoTitle: r.seoTitle,
       seoDescription: r.seoDescription
@@ -522,8 +520,7 @@ app.get('/api/resources/:slug', async (req, res) => {
       authorRole: r.authorRole || null,
       authorAvatarUrl: absPublicAssetUrl(req, r.authorAvatarUrl),
       coverImageUrl: absPublicAssetUrl(req, r.coverImageUrl) || defaultCover,
-      externalUrl: r.externalUrl || null,
-      downloadUrl: r.downloadUrl || null,
+      hasPdf: !!r.pdfFileName,
       publishedAt: r.publishedAt ? r.publishedAt.toISOString() : null,
       seoTitle: r.seoTitle,
       seoDescription: r.seoDescription,
@@ -540,7 +537,99 @@ app.get('/api/resources/:slug', async (req, res) => {
   }
 });
 
-app.post('/api/resources/:slug/request-download', postResourceDownloadRequest);
+// Direct PDF download endpoint
+app.get('/api/resources/:slug/download-pdf', async (req, res) => {
+  try {
+    const fs = require('fs');
+    const path = require('path');
+
+    const slug = decodeURIComponent(String(req.params.slug || '').trim());
+    if (!slug) {
+      return res.status(400).json({ success: false, message: 'Invalid resource slug.' });
+    }
+
+    const resource = await prisma.resource.findUnique({ where: { slug } });
+    
+    if (!resource) {
+      return res.status(404).json({ success: false, message: 'Resource not found.' });
+    }
+
+    if (resource.status !== 'PUBLISHED') {
+      return res.status(404).json({ success: false, message: 'Resource is not published.' });
+    }
+
+    if (!resource.pdfFileName) {
+      return res.status(404).json({ success: false, message: 'PDF file not available for this resource.' });
+    }
+
+    const filePath = path.join(__dirname, 'public', 'uploads', resource.pdfFileName);
+    
+    if (!fs.existsSync(filePath)) {
+      console.error(`PDF file not found at path: ${filePath}`);
+      return res.status(404).json({ success: false, message: 'PDF file not found on server.' });
+    }
+
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(resource.title)}.pdf"`);
+    return res.sendFile(filePath, (err) => {
+      if (err && !res.headersSent) {
+        console.error('Error sending file:', err);
+        res.status(500).json({ success: false, message: 'Failed to download PDF file.' });
+      }
+    });
+  } catch (error) {
+    console.error('Download PDF error:', error);
+    if (!res.headersSent) {
+      return res.status(500).json({ success: false, message: 'Internal server error.' });
+    }
+  }
+});
+
+// Save email download to database
+app.post('/api/resources/:slug/save-download-email', async (req, res) => {
+  try {
+    const slug = decodeURIComponent(String(req.params.slug || '').trim());
+    const rawEmail = req.body?.email;
+    const email =
+      typeof rawEmail === 'string'
+        ? rawEmail.trim().toLowerCase()
+        : String(rawEmail || '')
+            .trim()
+            .toLowerCase();
+
+    if (!slug || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({
+        success: false,
+        message: 'A valid email address and resource slug are required.',
+      });
+    }
+
+    const resource = await prisma.resource.findUnique({ where: { slug } });
+    if (!resource || resource.status !== 'PUBLISHED') {
+      return res.status(404).json({ success: false, message: 'Resource not found.' });
+    }
+
+    // Save email download to database
+    await prisma.savedEmailDownload.create({
+      data: {
+        email,
+        resourceName: resource.title,
+        resourceSlug: resource.slug,
+      },
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: `Email saved. Download will be processed.`,
+    });
+  } catch (error) {
+    console.error('Failed to save email download:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Something went wrong. Please try again shortly.',
+    });
+  }
+});
 
 // Public contact form → ClientSubmission (+ optional SMTP notifications)
 app.post('/api/contact', postPublicContact);

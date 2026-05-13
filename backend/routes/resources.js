@@ -41,6 +41,53 @@ const resourceCoverUpload = multer({
   },
 });
 
+const resourcePdfStorage = multer.diskStorage({
+  destination(req, file, cb) {
+    cb(null, "public/uploads/");
+  },
+  filename(req, file, cb) {
+    const ext = path.extname(file.originalname) || ".pdf";
+    cb(null, `resource-pdf-${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`);
+  },
+});
+
+// Combined storage router for both image and PDF files
+const combinedUpload = multer({
+  storage: multer.diskStorage({
+    destination(req, file, cb) {
+      cb(null, "public/uploads/");
+    },
+    filename(req, file, cb) {
+      if (file.fieldname === "coverImage") {
+        const ext = path.extname(file.originalname) || ".webp";
+        cb(null, `resource-cover-${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`);
+      } else if (file.fieldname === "pdfFile") {
+        const ext = path.extname(file.originalname) || ".pdf";
+        cb(null, `resource-pdf-${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`);
+      } else {
+        cb(new Error("Unknown file field"));
+      }
+    },
+  }),
+  limits: { fileSize: 50 * 1024 * 1024 },
+  fileFilter(req, file, cb) {
+    if (file.fieldname === "coverImage" && file.mimetype.startsWith("image/")) {
+      cb(null, true);
+    } else if (file.fieldname === "pdfFile" && file.mimetype === "application/pdf") {
+      cb(null, true);
+    } else if (file.fieldname === "coverImage") {
+      cb(new Error("Only image uploads are allowed for the cover."));
+    } else if (file.fieldname === "pdfFile") {
+      cb(new Error("Only PDF uploads are allowed."));
+    } else {
+      cb(new Error("Unexpected field: " + file.fieldname));
+    }
+  },
+}).fields([
+  { name: "coverImage", maxCount: 1 },
+  { name: "pdfFile", maxCount: 1 },
+]);
+
 const seedResources = [
   {
     title: "Technical SEO Audit Checklist",
@@ -289,8 +336,13 @@ function readBody(req, existing = null) {
   const status = ["DRAFT", "SCHEDULED", "PUBLISHED"].includes(b.status) ? b.status : "DRAFT";
 
   let coverImageUrl = existing?.coverImageUrl || null;
-  if (req.file) {
-    coverImageUrl = `/uploads/${req.file.filename}`;
+  if (req.files && req.files.coverImage && req.files.coverImage.length > 0) {
+    coverImageUrl = `/uploads/${req.files.coverImage[0].filename}`;
+  }
+
+  let pdfFileName = existing?.pdfFileName || null;
+  if (req.files && req.files.pdfFile && req.files.pdfFile.length > 0) {
+    pdfFileName = `${req.files.pdfFile[0].filename}`;
   }
 
   const excerpt = String(b.excerpt || "").trim();
@@ -302,17 +354,16 @@ function readBody(req, existing = null) {
     assetType: String(b.assetType || "ARTICLE").trim() || "ARTICLE",
     tagsJson: tagsToJson(b.tags),
     coverImageUrl,
+    pdfFileName,
     status,
-    externalUrl: String(b.externalUrl || "").trim() || null,
-    downloadUrl: String(b.downloadUrl || "").trim() || null,
   };
 }
 
 router.post("/new", (req, res, next) => {
-  resourceCoverUpload.single("coverImage")(req, res, (err) => {
+  combinedUpload(req, res, (err) => {
     if (err) {
       console.error(err);
-      return res.status(400).send(err.message || "Invalid cover image.");
+      return res.status(400).send(err.message || "File upload error.");
     }
     next();
   });
@@ -339,13 +390,12 @@ router.post("/new", (req, res, next) => {
         authorRole: null,
         authorAvatarUrl: null,
         coverImageUrl: d.coverImageUrl,
+        pdfFileName: d.pdfFileName,
         readTimeMinutes: 8,
         status: d.status,
         publishedAt,
         seoTitle: null,
         seoDescription: null,
-        externalUrl: d.externalUrl,
-        downloadUrl: d.downloadUrl,
         featured: false,
         difficulty: null,
         audience: null,
@@ -362,10 +412,10 @@ router.post("/new", (req, res, next) => {
 });
 
 router.post("/:slug/edit", (req, res, next) => {
-  resourceCoverUpload.single("coverImage")(req, res, (err) => {
+  combinedUpload(req, res, (err) => {
     if (err) {
       console.error(err);
-      return res.status(400).send(err.message || "Invalid cover image.");
+      return res.status(400).send(err.message || "File upload error.");
     }
     next();
   });
@@ -399,13 +449,12 @@ router.post("/:slug/edit", (req, res, next) => {
         authorRole: null,
         authorAvatarUrl: null,
         coverImageUrl: merged.coverImageUrl,
+        pdfFileName: merged.pdfFileName,
         readTimeMinutes: existing.readTimeMinutes,
         status: merged.status,
         publishedAt,
         seoTitle: existing.seoTitle,
         seoDescription: existing.seoDescription,
-        externalUrl: merged.externalUrl,
-        downloadUrl: merged.downloadUrl,
         featured: existing.featured,
         difficulty: null,
         audience: null,

@@ -77,13 +77,27 @@ function mapSubmissionRow(s) {
 router.get("/", async (req, res) => {
   try {
     await ensureSeedSubmissions();
-    const submissions = await prisma.clientSubmission.findMany({ orderBy: { createdAt: "desc" } });
+    const [submissions, savedEmails] = await Promise.all([
+      prisma.clientSubmission.findMany({ orderBy: { createdAt: "desc" } }),
+      prisma.savedEmailDownload.findMany({ orderBy: { downloadedAt: "desc" } }),
+    ]);
+    
     const formSubmissions = submissions.map(mapSubmissionRow);
+    
+    const savedEmailsData = savedEmails.map((record) => ({
+      id: record.id,
+      email: record.email,
+      resourceName: record.resourceName,
+      downloadedAt: record.downloadedAt
+        ? record.downloadedAt.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })
+        : "",
+    }));
 
     return res.render("clients", {
       pageTitle: "Clients",
       navigationItems: getNavigationItems("/clients", req.session.role),
       formSubmissions,
+      savedEmails: savedEmailsData,
     });
   } catch (error) {
     console.error("Failed to load clients:", error);

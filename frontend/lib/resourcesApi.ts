@@ -10,8 +10,7 @@ export type PublishedResourceSummary = {
     featured: boolean;
     tags: string[];
     coverImageUrl: string;
-    externalUrl: string | null;
-    downloadUrl: string | null;
+    hasPdf: boolean;
     publishedAt: string | null;
     seoTitle: string | null;
     seoDescription: string | null;

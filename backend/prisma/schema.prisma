@@ -113,13 +113,12 @@ model Resource {
   authorRole       String?
   authorAvatarUrl  String?
   coverImageUrl    String?
+  pdfFileName      String?
   readTimeMinutes  Int            @default(5)
   status           ResourceStatus @default(DRAFT)
   publishedAt      DateTime?
   seoTitle         String?
   seoDescription   String?
-  externalUrl      String?
-  downloadUrl      String?
   featured         Boolean        @default(false)
   difficulty       String?
   audience         String?
@@ -157,4 +156,15 @@ model ClientSubmission {
   updatedAt        DateTime @updatedAt
 
   @@index([status])
+}
+
+model SavedEmailDownload {
+  id             String   @id @default(cuid())
+  email          String
+  resourceName   String
+  resourceSlug   String
+  downloadedAt   DateTime @default(now())
+
+  @@index([email])
+  @@index([downloadedAt])
 }
