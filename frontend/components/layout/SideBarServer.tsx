@@ -2,22 +2,47 @@ import Image from "next/image";
 import Link from "next/link";
 import MenuClone from "./MenuClone";
 import { OffcanvasMenuMount } from "@/components/layout/MobileMenuCloneContext";
+import {
+  IconBulb,
+  IconPalette,
+  IconCpu,
+  IconTrendingUp,
+  IconWorld,
+} from "@tabler/icons-react";
 
-const AVATARS = [
-    "avatar-10",
-    "avatar-11",
-    "avatar-12",
-    "avatar-13",
-    "avatar-14",
+const ICONS = [
+  { icon: IconBulb, label: "Strategy" },
+  { icon: IconPalette, label: "Creativity" },
+  { icon: IconCpu, label: "Technology" },
+  { icon: IconTrendingUp, label: "Growth" },
+  { icon: IconWorld, label: "Digital" },
 ];
 
 function CloseIconSvg() {
-    return (
-        <svg width="37" height="38" viewBox="0 0 37 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M9.19141 9.80762L27.5762 28.1924" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M9.19141 28.1924L27.5762 9.80761" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-    );
+  return (
+    <svg
+      width="37"
+      height="38"
+      viewBox="0 0 37 38"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M9.19141 9.80762L27.5762 28.1924"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9.19141 28.1924L27.5762 9.80761"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
 
 const socialLinks = [
@@ -48,132 +73,178 @@ const socialLinks = [
 ];
 
 function SocialGrid() {
-    return (
-        <ul className="at-offcanvas-social__grid">
-            {socialLinks.map((item) => (
-                <li key={item.label}>
-                    <a href={item.href} className="at-offcanvas-social__link" aria-label={item.ariaLabel}>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                            <path fillRule="evenodd" clipRule="evenodd" d={item.path} fill="currentColor" />
-                        </svg>
-                        <span>{item.label}</span>
-                    </a>
-                </li>
-            ))}
-        </ul>
-    );
+  return (
+    <ul className="at-offcanvas-social__grid">
+      {socialLinks.map((item) => (
+        <li key={item.label}>
+          <a
+            href={item.href}
+            className="at-offcanvas-social__link"
+            aria-label={item.ariaLabel}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d={item.path}
+                fill="currentColor"
+              />
+            </svg>
+            <span>{item.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export default function SideBarServer() {
-    return (
-        <OffcanvasMenuMount>
-            {/* at-offcanvas-area */}
-            <div className="at-offcanvas-area">
-                <div className="at-offcanvas">
-                    <div className="at-offcanvas-top d-flex align-items-center justify-content-between">
-                        <div className="at-offcanvas-logo">
-                            <Link href="/">
-                                <Image
-                                    data-width="30"
-                                    src="/assets/imgs/template/logo/favicon.svg"
-                                    alt="Orisa"
-                                    width={30}
-                                    height={30}
-                                    style={{ width: "auto", height: "auto" }}
-                                />
-                                <h6 className="fw-700 fz-24 mb-0">Ravan Studio</h6>
-                            </Link>
-                        </div>
-                        <div className="at-offcanvas-close-btn">
-                            <button type="button" className="close-btn close-sidebar" aria-label="Close">
-                                <CloseIconSvg />
-                            </button>
-                        </div>
-                    </div>
-                    <div className="at-offcanvas-content d-none d-xl-block">
-                        <h3 className="at-offcanvas-title">Howdy!</h3>
-                        <p className="fz-font-lg">
-                            We blend strategy, creativity, and technology to help brands grow, connect, and stand out in an ever-evolving digital world.
-                        </p>
-                    </div>
-                    <div className="at-offcanvas-menu d-xl-none pb-50">
-                        <nav />
-                        <MenuClone />
-                    </div>
-                    <div className="at-offcanvas-gallery d-none d-xl-block">
-                        <div className="sec-2-home-5__avatars-row d-flex gap-2">
-                            {AVATARS.map((name) => (
-                                <div key={name} className="sec-2-home-5__avatar-sm at-offcanvas-gallery-img">
-                                    <Image
-                                        className="img-cover"
-                                        src={`/assets/imgs/template/avatar/${name}.webp`}
-                                        alt=""
-                                        width={80}
-                                        height={80}
-                                    />
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                    <div className="at-offcanvas-contact">
-                        <h5 className="at-offcanvas-title sm">Get in touch</h5>
-                        <ul>
-                            <li>
-                                <a className="fz-font-lg" href="tel:(212) 555-7398">(212) 555-7398</a>
-                            </li>
-                            <li>
-                                <a className="fz-font-lg" href="mailto:hello@orisa.com">info@ravan.studio</a>
-                            </li>
-                            <li>
-                                <a className="fz-font-lg" href="#">
-                                    9AM-5PM
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div className="at-offcanvas-social">
-                        <h3 className="at-offcanvas-title sm">Follow Us</h3>
-                        <SocialGrid />
-                    </div>
-                </div>
+  return (
+    <OffcanvasMenuMount>
+      {/* at-offcanvas-area */}
+      <div className="at-offcanvas-area">
+        <div className="at-offcanvas">
+          <div className="at-offcanvas-top d-flex align-items-center justify-content-between">
+            <div className="at-offcanvas-logo">
+              <Link href="/">
+                <Image
+                  data-width="30"
+                  src="/assets/imgs/template/logo/favicon.webp"
+                  alt="Orisa"
+                  width={30}
+                  height={30}
+                  style={{ width: "25px", height: "25px" }}
+                />
+                <h6 className="fw-700 fz-24 mb-0">Ravan Studio</h6>
+              </Link>
             </div>
-
-            <div className="body-overlay sidebar-overlay" aria-hidden="true" />
-
-            {/* at-offcanvas-2-area */}
-            <div className="at-offcanvas-2-area">
-                <div className="offcanvas-bg" />
-                <div className="at-offcanvas-2-wrapper offcanvas-menu sidebar-left">
-                    <div className="at-offcanvas-2-left">
-                        <div className="at-header-logo d-flex justify-content-between align-items-center mb-50">
-                            <Link href="/">
-                                <Image
-                                    className="dark-mode-invert"
-                                    data-width="30"
-                                    src="/assets/imgs/template/logo/favicon.svg"
-                                    alt="Orisa"
-                                    width={30}
-                                    height={30}
-                                    style={{ width: "auto", height: "auto" }}
-                                />
-                                <h6 className="fw-700 fz-24 mb-0">Orisa</h6>
-                            </Link>
-                            <span className="hamburger-close-btn close-sidebar" role="button" tabIndex={0} aria-label="Close">
-                                <CloseIconSvg />
-                            </span>
-                        </div>
-                        <div className="at-offcanvas-menu counter-row">
-                            <nav />
-                        </div>
-                        <div className="at-offcanvas-social">
-                            <SocialGrid />
-                        </div>
-                        <span className="hamburger-close-btn hamburger-mobile-close-btn close-sidebar d-md-none" role="button" tabIndex={0} aria-label="Close">
-                            CLOSE
-                        </span>
-                    </div>
-                </div>
+            <div className="at-offcanvas-close-btn">
+              <button
+                type="button"
+                className="close-btn close-sidebar"
+                aria-label="Close"
+              >
+                <CloseIconSvg />
+              </button>
             </div>
-        </OffcanvasMenuMount>
-    );
+          </div>
+          <div className="at-offcanvas-content d-none d-xl-block">
+            <h3 className="at-offcanvas-title">Howdy!</h3>
+            <p className="fz-font-lg">
+              We blend strategy, creativity, and technology to help brands grow,
+              connect, and stand out in an ever-evolving digital world.
+            </p>
+          </div>
+          <div className="at-offcanvas-menu d-xl-none pb-50">
+            <nav />
+            <MenuClone />
+          </div>
+          <div className="at-offcanvas-gallery d-none d-xl-block">
+            <div className="sec-2-home-5__avatars-row d-flex gap-2">
+              {ICONS.map(({ icon: Icon, label }) => (
+                <div
+                  key={label}
+                  style={{
+                    width: "52px",
+                    height: "52px",
+                    borderRadius: "8px",
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "3px",
+                    backgroundColor: "#f0f0f0",
+                    color: "#333333"
+                  }}
+                >
+                  <Icon size={20} aria-hidden="true" />
+                  <span style={{ fontSize: "9px", letterSpacing: "0.03em" }}>
+                    {label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="at-offcanvas-contact">
+            <h5 className="at-offcanvas-title sm">Get in touch</h5>
+            <ul>
+              <li>
+                <a className="fz-font-lg" href="tel:(212) 555-7398">
+                  (212) 555-7398
+                </a>
+              </li>
+              <li>
+                <a className="fz-font-lg" href="mailto:hello@orisa.com">
+                  info@ravan.studio
+                </a>
+              </li>
+              <li>
+                <a className="fz-font-lg" href="#">
+                  9AM-5PM
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div className="at-offcanvas-social">
+            <h3 className="at-offcanvas-title sm">Follow Us</h3>
+            <SocialGrid />
+          </div>
+        </div>
+      </div>
+
+      <div className="body-overlay sidebar-overlay" aria-hidden="true" />
+
+      {/* at-offcanvas-2-area */}
+      <div className="at-offcanvas-2-area">
+        <div className="offcanvas-bg" />
+        <div className="at-offcanvas-2-wrapper offcanvas-menu sidebar-left">
+          <div className="at-offcanvas-2-left">
+            <div className="at-header-logo d-flex justify-content-between align-items-center mb-50">
+              <Link href="/">
+                <Image
+                  className="dark-mode-invert"
+                  data-width="30"
+                  src="/assets/imgs/template/logo/favicon.webp"
+                  alt="Orisa"
+                  width={30}
+                  height={30}
+                  style={{ width: "25px", height: "25px" }}
+                />
+                <h6 className="fw-700 fz-24 mb-0">Orisa</h6>
+              </Link>
+              <span
+                className="hamburger-close-btn close-sidebar"
+                role="button"
+                tabIndex={0}
+                aria-label="Close"
+              >
+                <CloseIconSvg />
+              </span>
+            </div>
+            <div className="at-offcanvas-menu counter-row">
+              <nav />
+            </div>
+            <div className="at-offcanvas-social">
+              <SocialGrid />
+            </div>
+            <span
+              className="hamburger-close-btn hamburger-mobile-close-btn close-sidebar d-md-none"
+              role="button"
+              tabIndex={0}
+              aria-label="Close"
+            >
+              CLOSE
+            </span>
+          </div>
+        </div>
+      </div>
+    </OffcanvasMenuMount>
+  );
 }

@@ -142,7 +142,7 @@ export default function Section1({ classList }: { classList?: string }) {
               <div className="ripple-image ripples rounded-3 overflow-hidden d-flex justify-content-center justify-content-center">
                 <Image
                   className="rounded-3"
-                  src="/assets/imgs/pages/resources/resources-3.png"
+                  src="/assets/imgs/pages/resources/resources-3.webp"
                   alt="resources"
                   width={400}
                   height={400}

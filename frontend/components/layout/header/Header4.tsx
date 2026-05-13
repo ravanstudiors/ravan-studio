@@ -22,9 +22,9 @@ export default function Header4() {
                         <Image
                           width={30}
                           height={30}
-                          src="/assets/imgs/template/logo/favicon.svg"
+                          src="/assets/imgs/template/logo/favicon.webp"
                           alt="Orisa"
-                          style={{ width: "auto", height: "auto" }}
+                          style={{ width: "25px", height: "25px" }}
                         />
                         <h6 className="fw-700 fz-24 mb-0">Ravan Studio</h6>
                       </Link>

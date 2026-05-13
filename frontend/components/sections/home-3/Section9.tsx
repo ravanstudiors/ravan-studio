@@ -26,7 +26,7 @@ const TEAM = [
   {
     classList: "col-lg-3 col-md-6 pt-md-5",
     linkPost: "/team/zabih-bakhtiari",
-    img: "/assets/imgs/pages/aboutpage/img-17.jpeg",
+    img: "/assets/imgs/pages/aboutpage/img-17.webp",
     name: "Zabih Bakhtiari",
     position: "Co-Founder & Lead Web Developer",
     social: {
@@ -36,7 +36,7 @@ const TEAM = [
   {
     classList: "col-lg-3 col-md-6",
     linkPost: "/team/setara-bakhtiari",
-    img: "/assets/imgs/pages/aboutpage/img-18.jpeg",
+    img: "/assets/imgs/pages/aboutpage/img-18.webp",
     name: "Setara Bakhtiari",
     position: "Co-Founder & Creative Director",
     social: {
@@ -46,7 +46,7 @@ const TEAM = [
   {
     classList: "col-lg-3 col-md-6 pt-md-5",
     linkPost: "/team/freshta-nazari",
-    img: "/assets/imgs/pages/aboutpage/img-19.jpeg",
+    img: "/assets/imgs/pages/aboutpage/img-19.webp",
     name: "Freshta Nazari",
     position: "Co-Founder & Content Strategy",
     social: {
@@ -56,7 +56,7 @@ const TEAM = [
   {
     classList: "col-lg-3 col-md-6",
     linkPost: "/team/tamana-samim",
-    img: "/assets/imgs/pages/aboutpage/img-20.jpeg",
+    img: "/assets/imgs/pages/aboutpage/img-20.webp",
     name: "Tamana Samim",
     position: "Co-Founder & Head of Performance Marketing",
     social: {

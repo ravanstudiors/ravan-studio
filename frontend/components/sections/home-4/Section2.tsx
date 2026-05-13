@@ -141,7 +141,7 @@ const ICON_BUILD = (
 const SERVICES = [
   {
     type: "card-1",
-    background: "/assets/imgs/pages/homepage/img-76.jpg",
+    background: "/assets/imgs/pages/homepage/img-76.webp",
     icon: ICON_STRATEGY,
     title: "Web Application Development",
     description:
@@ -151,7 +151,7 @@ const SERVICES = [
   },
   {
     type: "card-2",
-    background: "/assets/imgs/pages/homepage/img-77.jpg",
+    background: "/assets/imgs/pages/homepage/img-77.webp",
     // imgPosition: "bottom",
     icon: ICON_DESIGN,
     title: "E-Commerce Solutions",
@@ -162,7 +162,7 @@ const SERVICES = [
   },
   {
     type: "card-3",
-    imgTop: "/assets/imgs/pages/homepage/img-78-2.jpg",
+    imgTop: "/assets/imgs/pages/homepage/img-78-2.webp",
     icon: ICON_NETWORK,
     title: "Graphic Design",
     description:
@@ -172,7 +172,7 @@ const SERVICES = [
   },
   {
     type: "card-2",
-    background: "/assets/imgs/pages/homepage/img-79.jpg",
+    background: "/assets/imgs/pages/homepage/img-79.webp",
     imgPosition: "bottom",
     contentPosition: "top-50",
     icon: ICON_BUILD,

@@ -67,18 +67,18 @@ export default function Section8() {
             /> */}
             <Image
               // src="/assets/imgs/pages/homepage/mailLight.png"
-              src="/assets/imgs/pages/homepage/mailLight-2.png"
-              width={400}
-              height={500}
+              src="/assets/imgs/pages/homepage/mailLight-3.webp"
+              width={250}
+              height={450}
               className="w-100 img-dark"
               alt="orisa"
             />
             {/* Dark mode image */}
             <Image
-              src="/assets/imgs/pages/homepage/mailDark.png"
+              src="/assets/imgs/pages/homepage/mailDark.webp"
               // src="/assets/imgs/pages/homepage/mailDark-2.png"
-              width={400}
-              height={500}
+              width={250}
+              height={450}
               className="w-100 img-light"
               alt="orisa"
             />

@@ -168,7 +168,7 @@ export default function Section1() {
               {/* ---> REPLACED WIDTH/HEIGHT WITH NEXT.JS 'FILL' <--- */}
               <Image
                 // src="/assets/imgs/pages/img-55.webp"
-                src="/assets/imgs/pages/servicespage/img-55-2.png"
+                src="/assets/imgs/pages/servicespage/img-55-2.webp"
                 alt="orisa"
                 fill
                 style={{ objectFit: "cover", objectPosition: "center" }}

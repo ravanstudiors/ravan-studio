@@ -25,9 +25,9 @@ const TAG_ARROW_SVG = (
 );
 
 const CARDS_IMGS = [
-      "/assets/imgs/pages/homepage/img-15.jpg",
-    "/assets/imgs/pages/homepage/img-43.png",
-    "/assets/imgs/pages/homepage/img-74.jpg",
+      "/assets/imgs/pages/homepage/img-15.webp",
+    "/assets/imgs/pages/homepage/img-43.webp",
+    "/assets/imgs/pages/homepage/img-74.webp",
 
 
 ];

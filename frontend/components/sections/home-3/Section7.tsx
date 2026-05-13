@@ -63,7 +63,7 @@ export default function Section_WhyChooseRavan() {
               <Image
                 // src="/assets/imgs/pages/bg-img-4.webp"
                 // src="/assets/imgs/pages/img-4.jpeg"
-                src="/assets/imgs/pages/aboutpage/image-2.png"
+                src="/assets/imgs/pages/aboutpage/image-2.webp"
                 alt="Why choose us"
                 width={900}
                 height={600}

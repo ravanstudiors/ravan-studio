@@ -214,7 +214,7 @@ export default function Section4() {
                       className="at-service-card-img rounded-2 fix mt-4 hover-effect-1 d-flex align-items-center justify-content-center"
                       style={{
                         height: "140px",
-                        background: "rgba(0,0,0,0.03)",
+                        background: "rgba(127, 127, 127, 0.3)",
                       }}
                     >
                       <Icon size={52} className="neutral-900" />

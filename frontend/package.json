@@ -12,6 +12,7 @@
     },
     "dependencies": {
         "@lottiefiles/dotlottie-react": "^0.19.2",
+        "@tabler/icons-react": "^3.44.0",
         "bootstrap": "^5.3.3",
         "gsap": "^3.12.7",
         "isotope-layout": "^3.0.6",

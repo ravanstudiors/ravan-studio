@@ -24,10 +24,10 @@ const ICONS = [
 ];
 
 const SLIDES = [
-    { src: "/assets/imgs/pages/aboutpage/img-11.png", alt: "orisa" },
-    { src: "/assets/imgs/pages/aboutpage/img-12.png", alt: "orisa" },
-    { src: "/assets/imgs/pages/aboutpage/img-11.png", alt: "orisa" },
-    { src: "/assets/imgs/pages/aboutpage/img-14.png", alt: "orisa" },
+    { src: "/assets/imgs/pages/aboutpage/img-11.webp", alt: "orisa" },
+    { src: "/assets/imgs/pages/aboutpage/img-12.webp", alt: "orisa" },
+    { src: "/assets/imgs/pages/aboutpage/img-11.webp", alt: "orisa" },
+    { src: "/assets/imgs/pages/aboutpage/img-14.webp", alt: "orisa" },
 ];
 
 export default function Section1() {
@@ -97,8 +97,8 @@ export default function Section1() {
                 <Image
                   src={slide.src}
                   alt={slide.alt}
-                  width={600}
-                  height={530}
+                  width={430}
+                  height={430}
                   className="w-100 rounded-4"
                 />
               </div>

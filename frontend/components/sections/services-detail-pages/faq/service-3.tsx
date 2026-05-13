@@ -82,7 +82,7 @@ export default function Section11({ classList = "" }: { classList?: string }) {
               <div className="rounded-4 overflow-hidden anim-zoomin faq-img-wrap">
                 {/* Light mode image */}
                 <Image
-                  src="/assets/imgs/pages/servicespage/img-21-1.png"
+                  src="/assets/imgs/pages/servicespage/img-21-1.webp"
                   width={600}
                   height={700}
                   className="w-100 img-dark"
@@ -90,7 +90,7 @@ export default function Section11({ classList = "" }: { classList?: string }) {
                 />
                 {/* Dark mode image */}
                 <Image
-                  src="/assets/imgs/pages/servicespage/img-21-2.png"
+                  src="/assets/imgs/pages/servicespage/img-21-2.webo"
                   width={600}
                   height={700}
                   className="w-100 img-light"

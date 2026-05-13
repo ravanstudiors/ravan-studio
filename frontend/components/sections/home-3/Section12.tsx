@@ -1,6 +1,7 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
-
+import { TbBellRinging } from "react-icons/tb";
 // Home 3 Section 12 - Intelligence Network Protocol
 
 const ARROW_SVG = (
@@ -44,13 +45,15 @@ export default function Section12() {
           <div className="row g-4">
             <div className="col-lg-2">
               <div className="ripple-image ripples rounded-3 overflow-hidden d-inline-flex">
-                <Image
+                {/* <Image
+                  // src="/assets/imgs/pages/img-74.webp"
                   src="/assets/imgs/pages/img-74.webp"
                   alt="Intelligence Sync"
                   width={120}
                   height={120}
                   className="img-cover"
-                />
+                /> */}
+                <TbBellRinging size={120} />
               </div>
             </div>
             <div className="col-lg-5">
