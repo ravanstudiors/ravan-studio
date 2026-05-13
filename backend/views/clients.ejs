@@ -146,6 +146,45 @@
           </table>
         </div>
       </section>
+
+      <section class="space-y-6">
+        <div class="flex items-center gap-3">
+          <div class="h-6 w-1 rounded-full bg-secondary"></div>
+          <h3 class="text-lg font-bold text-on-surface">Saved emails</h3>
+          <span class="rounded-full bg-surface-container-low px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant"><%= savedEmails.length %> total</span>
+        </div>
+        <div class="overflow-hidden rounded-xl border border-outline-variant/10 bg-surface-container-low">
+          <table class="w-full border-collapse text-left">
+            <thead class="bg-surface-container-highest/30">
+              <tr>
+                <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Email</th>
+                <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Resource Name</th>
+                <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Download Time</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/10">
+              <% savedEmails.forEach((record, index) => { %>
+              <tr class="<%= index % 2 === 1 ? 'bg-white/20' : '' %> transition-colors hover:bg-white">
+                <td class="px-6 py-5">
+                  <span class="text-sm font-semibold text-on-surface"><%= record.email %></span>
+                </td>
+                <td class="px-6 py-5">
+                  <span class="text-sm text-on-surface-variant"><%= record.resourceName %></span>
+                </td>
+                <td class="px-6 py-5">
+                  <span class="text-sm text-on-surface-variant"><%= record.downloadedAt %></span>
+                </td>
+              </tr>
+              <% }); %>
+              <% if (savedEmails.length === 0) { %>
+              <tr>
+                <td colspan="3" class="px-6 py-12 text-center text-sm text-on-surface-variant">No saved emails yet.</td>
+              </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </main>
 
     <script>

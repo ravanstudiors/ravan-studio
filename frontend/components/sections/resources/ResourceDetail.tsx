@@ -46,7 +46,41 @@ export default function ResourceDetailMarketing({ resource }: Props) {
     const assetTypeLabel = resource.assetType?.replace(/_/g, " ") || "Guide";
     const displayTags = (resource.tags?.length ? resource.tags : ["Resource"]).slice(0, 8);
 
-    async function handleResourceSubmit(e: FormEvent<HTMLFormElement>) {
+    async function downloadPdf() {
+        try {
+            const response = await fetch(`/api/resources/${encodeURIComponent(resource.slug)}/download-pdf`);
+            
+            if (!response.ok) {
+                try {
+                    const data = await response.json();
+                    throw new Error(data.message || `Download failed (${response.status})`);
+                } catch {
+                    throw new Error(`Download failed with status ${response.status}`);
+                }
+            }
+
+            const blob = await response.blob();
+            
+            // Verify we got a PDF
+            if (!blob.type.includes('pdf')) {
+                throw new Error("Invalid file received. Please try again.");
+            }
+
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `${resource.title}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        } catch (error) {
+            console.error("Download error:", error);
+            throw error instanceof Error ? error : new Error("Network error while downloading PDF");
+        }
+    }
+
+    async function handleGetForFree(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
         const trimmed = email.trim().toLowerCase();
         if (!EMAIL_RE.test(trimmed)) {
@@ -56,38 +90,56 @@ export default function ResourceDetailMarketing({ resource }: Props) {
         setSubmitting(true);
         setFormMessage(null);
         try {
-            const res = await fetch(`/api/resources/${encodeURIComponent(resource.slug)}/request-download`, {
+            // Save email first
+            const res = await fetch(`/api/resources/${encodeURIComponent(resource.slug)}/save-download-email`, {
                 method: "POST",
                 headers: { Accept: "application/json", "Content-Type": "application/json" },
                 body: JSON.stringify({ email: trimmed }),
             });
-            const raw = await res.text();
-            let data: { success?: boolean; message?: string } = {};
+
+            if (!res.ok) {
+                try {
+                    const data = await res.json();
+                    setFormMessage({
+                        kind: "error",
+                        text: data.message || "Could not complete the request. Please try again.",
+                    });
+                } catch {
+                    setFormMessage({
+                        kind: "error",
+                        text: `Server error (${res.status}). Please try again.`,
+                    });
+                }
+                return;
+            }
+
             try {
-                data = raw ? (JSON.parse(raw) as { success?: boolean; message?: string }) : {};
+                const data = await res.json();
+                if (!data.success) {
+                    setFormMessage({
+                        kind: "error",
+                        text: data.message || "Could not complete the request. Please try again.",
+                    });
+                    return;
+                }
             } catch {
                 setFormMessage({
                     kind: "error",
-                    text:
-                        "Received an invalid response from the server. Is the backend running and BACKEND_INTERNAL_URL set? (Development: backend on port 3002.)",
+                    text: "Received an invalid response from the server.",
                 });
                 return;
             }
-            if (res.ok && data.success) {
-                setFormMessage({ kind: "success", text: data.message || "Check your inbox for your link." });
-                setEmail("");
-            } else {
-                setFormMessage({
-                    kind: "error",
-                    text:
-                        data.message ||
-                        "Could not complete the request. If the backend is reachable, this may be email (SMTP); check EMAIL_* env vars.",
-                });
-            }
-        } catch {
+
+            // Then download PDF
+            await downloadPdf();
+            
+            setFormMessage({ kind: "success", text: "Email saved and PDF downloaded!" });
+            setEmail("");
+        } catch (error) {
+            const errorMsg = error instanceof Error ? error.message : "An error occurred. Please try again.";
             setFormMessage({
                 kind: "error",
-                text: "Could not reach the app server (fetch failed). Check your connection, that Next.js is running, and BACKEND_INTERNAL_URL points at the Express API.",
+                text: errorMsg,
             });
         } finally {
             setSubmitting(false);
@@ -161,7 +213,8 @@ export default function ResourceDetailMarketing({ resource }: Props) {
                                 </div>
                             </div>
 
-                            <form className="d-flex flex-column gap-3 mt-4" onSubmit={handleResourceSubmit}>
+                            {/* Combined Get For Free Button - Email + Download */}
+                            <form className="d-flex flex-column gap-3 mt-4" onSubmit={handleGetForFree}>
                                 <label htmlFor="resource-download-email" className="visually-hidden">
                                     Enter Your Email
                                 </label>
@@ -184,7 +237,7 @@ export default function ResourceDetailMarketing({ resource }: Props) {
                                     disabled={submitting}
                                     className="resource-detail-free-btn btn py-3 fw-bold rounded-3 text-uppercase w-100 d-flex align-items-center justify-content-center gap-2 bg-black text-white dark:bg-white dark:text-black border-0 transition-colors text-decoration-none"
                                 >
-                                    {submitting ? "Sending…" : "Get For Free"}
+                                    {submitting ? "Getting…" : "Get For Free"}
                                     {!submitting ? PLUS_ICON : null}
                                 </button>
 

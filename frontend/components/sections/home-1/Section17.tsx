@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import OdometerCounter from "@/components/elements/OdometerCounter";
+import { useState } from "react";
 
 const PLUS_ICON = (
   <svg
@@ -40,17 +41,127 @@ const LOGO_SVG = (
   </svg>
 );
 
-export default function Section17_H1() {
-  const resourceData = {
+interface ResourceData {
+  slug?: string;
+  title: string;
+  img: string;
+  metricValue: string;
+  metricPrefix: string;
+  metricLabel: string;
+  hasPdf?: boolean;
+}
+
+export default function Section17_H1({ resource }: { resource?: ResourceData }) {
+  const resourceData: ResourceData = resource || {
     title: "SEO Audit Template",
     img: "/assets/imgs/pages/img-16.webp",
     metricValue: "85",
     metricPrefix: "+",
     metricLabel: "Efficiency Boost",
+    slug: "seo-audit-template",
+    hasPdf: false,
   };
 
-  // Adjust this value to match your navbar's exact height (in pixels)
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
   const NAVBAR_HEIGHT = 80;
+
+  const downloadPdf = async () => {
+    if (!resourceData.slug) {
+      throw new Error("Resource not available for download");
+    }
+
+    try {
+      const response = await fetch(`/api/resources/${encodeURIComponent(resourceData.slug)}/download-pdf`);
+      
+      if (!response.ok) {
+        try {
+          const data = await response.json();
+          throw new Error(data.message || `Download failed (${response.status})`);
+        } catch {
+          throw new Error(`Download failed with status ${response.status}`);
+        }
+      }
+
+      const blob = await response.blob();
+      
+      // Verify we got a PDF
+      if (!blob.type.includes('pdf')) {
+        throw new Error("Invalid file received. Please try again.");
+      }
+
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${resourceData.title}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (error) {
+      console.error("Download error:", error);
+      throw error instanceof Error ? error : new Error("Network error while downloading PDF");
+    }
+  };
+
+  const handleGetForFree = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!email || !resourceData.slug) {
+      setMessage("Please enter a valid email");
+      return;
+    }
+
+    setIsLoading(true);
+    setMessage("");
+
+    try {
+      // Save email first
+      const response = await fetch(`/api/resources/${encodeURIComponent(resourceData.slug)}/save-download-email`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email }),
+      });
+
+      if (!response.ok) {
+        try {
+          const data = await response.json();
+          setMessage(data.message || "Failed to save email");
+        } catch {
+          setMessage(`Server error (${response.status}). Please try again.`);
+        }
+        return;
+      }
+
+      try {
+        const data = await response.json();
+        if (!data.success) {
+          setMessage(data.message || "Failed to save email");
+          return;
+        }
+      } catch {
+        setMessage("Received invalid response from server");
+        return;
+      }
+
+      // Then download PDF
+      await downloadPdf();
+      
+      setMessage("✓ Email saved and PDF downloaded!");
+      setEmail("");
+      setTimeout(() => setMessage(""), 3000);
+    } catch (error) {
+      const errorMsg = error instanceof Error ? error.message : "An error occurred. Please try again.";
+      console.error("Error:", error);
+      setMessage(errorMsg);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <div
@@ -69,8 +180,8 @@ export default function Section17_H1() {
               </h1>
 
               <p className="fz-font-md fw-500 common-black dark:!text-neutral-300 fs-5 pe-lg-5">
-                Download our professional SEO audit resource. Built for teams
-                looking to scale their organic growth with technical precision.
+                Download our professional resource. Built for teams looking to
+                scale their productivity with technical precision.
               </p>
             </div>
 
@@ -103,27 +214,40 @@ export default function Section17_H1() {
                 </div>
               </div>
 
+              {/* Combined Get For Free Button - Email + Download */}
               <form
                 className="d-flex flex-column gap-3 mt-4"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  console.log("Downloading...");
-                }}
+                onSubmit={handleGetForFree}
               >
                 <input
                   type="email"
                   className="form-control py-3 px-4 rounded-3 border bg-white dark:bg-neutral-900 dark:border-neutral-700 dark:text-white"
                   placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   required
                 />
 
                 <button
                   type="submit"
+                  disabled={isLoading}
                   className="btn py-3 fw-bold rounded-3 text-uppercase w-100 d-flex align-items-center justify-content-center gap-2
-                  bg-black text-white dark:bg-white dark:text-black border-0 transition-colors"
+                  bg-black text-white dark:bg-white dark:text-black border-0 transition-colors disabled:opacity-50"
                 >
-                  Download Free {PLUS_ICON}
+                  {isLoading ? "Getting…" : "Get For Free"} {PLUS_ICON}
                 </button>
+
+                {message && (
+                  <div
+                    className={`text-sm text-center p-2 rounded ${
+                      message.includes("✓")
+                        ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
+                        : "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200"
+                    }`}
+                  >
+                    {message}
+                  </div>
+                )}
               </form>
             </div>
           </div>
