@@ -332,6 +332,9 @@ app.get('/api/blogs/:slug', async (req, res) => {
       img: blog.coverImageUrl && blog.coverImageUrl.startsWith('/uploads') 
         ? `${req.protocol}://${req.get('host')}${blog.coverImageUrl}` 
         : blog.coverImageUrl || defaultCover,
+      authorAvatarUrl: blog.authorAvatarUrl && blog.authorAvatarUrl.startsWith('/uploads')
+        ? `${req.protocol}://${req.get('host')}${blog.authorAvatarUrl}`
+        : blog.authorAvatarUrl || null,
       image2: blog.image2Url && blog.image2Url.startsWith('/uploads')
         ? `${req.protocol}://${req.get('host')}${blog.image2Url}`
         : blog.image2Url,

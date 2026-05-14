@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
+import AuthorAvatar from "@/components/AuthorAvatar";
 
 const CHEVRON_SVG = (
     <svg xmlns="http://www.w3.org/2000/svg" width="6" height="11" viewBox="0 0 6 11" fill="none">
@@ -58,6 +59,7 @@ type BlogDetail = {
     image2?: string;
     image3?: string;
     image4?: string;
+    authorAvatarUrl?: string | null;
 };
 
 export default function BlogDetailClient() {
@@ -138,15 +140,11 @@ export default function BlogDetailClient() {
                         </h2>
                         <div className="d-flex flex-column flex-md-row align-items-md-end gap-2 justify-content-between pt-30">
                             <div className="d-flex align-items-center gap-2">
-                                <div className="size-56 rounded-circle overflow-hidden">
-                                    <Image
-                                        className="img-cover"
-                                        src="/assets/imgs/template/avatar/avatar-21.webp"
-                                        alt={blog.author}
-                                        width={56}
-                                        height={56}
-                                    />
-                                </div>
+                                <AuthorAvatar 
+                                    name={blog.author} 
+                                    avatarUrl={blog.authorAvatarUrl}
+                                    size={56}
+                                />
                                 <div>
                                     <h6 className="mb-0">{blog.author}</h6>
                                     <span className="nav-menu__item fz-font-sm neutral-500">
