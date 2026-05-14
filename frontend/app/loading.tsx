@@ -55,8 +55,8 @@ export default function Loading() {
             <div className="page-loader" ref={loaderRef}>
                 <div className="page-loader-logo hide-animation">
                     <Image
-                        alt="orisa"
-                        src="/assets/imgs/template/logo/logo-w.svg"
+                        alt="Ravan Studio Logo"
+                        src="/assets/imgs/template/logo/favicon.webp"
                         width={100}
                         height={30}
                     />

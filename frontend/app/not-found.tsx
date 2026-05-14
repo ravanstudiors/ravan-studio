@@ -88,7 +88,7 @@ export default function NotFound() {
                                 </span>
                             </Link>
                         </div>
-                        <div className="col-lg-5 pt-lg-0 pt-100 d-none d-lg-block">
+                        {/* <div className="col-lg-5 pt-lg-0 pt-100 d-none d-lg-block">
                             <div className="card_case__studies-avatar fix anim-zoomin">
                                 <Image
                                     data-speed=".8"
@@ -100,7 +100,7 @@ export default function NotFound() {
 
                                 />
                             </div>
-                        </div>
+                        </div> */}
                     </div>
                 </div>
             </section>
