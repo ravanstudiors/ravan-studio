@@ -51,7 +51,7 @@ export default function ArticleCard2({
                 </Link>
             </div>
             <div className="blog-card-2__right">
-                <p className="blog-card-2__excerpt" dangerouslySetInnerHTML={{ __html: excerpt }}></p>
+                <p className="blog-card-2__excerpt">{excerpt}</p>
                 <p className="blog-card-2__meta">
                     <span className="blog-card-2__meta-text">By </span>
                     <Link href={linkAuthor} className="blog-card-2__author">

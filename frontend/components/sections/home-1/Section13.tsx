@@ -1,10 +1,6 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import Link from "next/link";
 import RevealText from "@/components/effects/RevealText";
 import ArticleCard1 from "@/components/cards/ArticleCard1";
-import { fetchBlogs, type BlogListItem } from "@/lib/blogsApi";
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -15,110 +11,90 @@ const ARROW_SVG = (
     </svg>
 );
 
+const BLOG_ITEMS = [
+  {
+    classList: "col-lg-3 col-md-6 col-12",
+    linkPost: "/services/ecommerce-solutions",
+    linkAuthor: "/team-details",
+    img: "/assets/imgs/pages/img-23.webp",
+    title:
+      "WooCommerce vs Custom E-Commerce: Which Is Right for Your Business?",
+    author: "Ravan Studio",
+    date: "E-Commerce Strategy",
+  },
+  {
+    classList: "col-lg-3 col-md-6 col-12",
+    linkPost: "/services/wordpress-solutions",
+    linkAuthor: "/team-details",
+    img: "/assets/imgs/pages/img-24.webp",
+    title: "Why Your WordPress Site Is Slow (And How to Fix It)",
+    author: "Ravan Studio",
+    date: "Technical SEO",
+  },
+  {
+    classList: "col-lg-3 col-md-6 col-12",
+    linkPost: "/services/seo-optimization",
+    linkAuthor: "/team-details",
+    img: "/assets/imgs/pages/img-25.webp",
+    title: "What Is Semantic SEO and Why It Matters More Than Keywords",
+    author: "Ravan Studio",
+    date: "SEO Strategy",
+  },
+];
+
 export default function Section13() {
-    const [blogs, setBlogs] = useState<BlogListItem[]>([]);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        async function loadBlogs() {
-            try {
-                const fetchedBlogs = await fetchBlogs(1, 3);
-                setBlogs(fetchedBlogs);
-            } catch (error) {
-                console.error('Error loading blogs:', error);
-            } finally {
-                setLoading(false);
-            }
-        }
-
-        loadBlogs();
-    }, []);
-
-    // Show loading state or fallback to empty
-    if (loading) {
-        return (
-            <div className="at-sec13-thumb fix w-100 scale-up-img p-relative pt-120 pb-120">
-                <div className="container">
-                    <div className="row align-items-end mb-50">
-                        <div className="col-lg-8 col-xxl-6">
-                            <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
-                                <span className="text-uppercase">
-                                    <span className="text-1">INSIGHTS</span>
-                                    <span className="text-2">INSIGHTS</span>
-                                </span>
-                                <i>
-                                    {ARROW_SVG}
-                                    {ARROW_SVG}
-                                </i>
-                            </span>
-                            <h2 className="alt-section-title lh-1 neutral-900 fw-700 mb-30 reveal-text mb-0">
-                                <RevealText>
-                                    Thinking That Moves the Industry Forward.
-                                </RevealText>
-                            </h2>
-                        </div>
-                    </div>
-                    <div className="row">
-                        <p>Loading insights...</p>
-                    </div>
-                </div>
-            </div>
-        );
-    }
-
     return (
-        <div className="at-sec13-thumb fix w-100 scale-up-img p-relative pt-120 pb-120">
-            <div className="container">
-                <div className="row align-items-end mb-50">
-                    <div className="col-lg-8 col-xxl-6">
-                        <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
-                            <span className="text-uppercase">
-                                <span className="text-1">INSIGHTS</span>
-                                <span className="text-2">INSIGHTS</span>
-                            </span>
-                            <i>
-                                {ARROW_SVG}
-                                {ARROW_SVG}
-                            </i>
-                        </span>
-                        <h2 className="alt-section-title lh-1 neutral-900 fw-700 mb-30 reveal-text mb-0">
-                            <RevealText>
-                                Thinking That Moves the Industry Forward.
-                            </RevealText>
-                        </h2>
-                    </div>
-                    <div className="ms-auto col-auto">
-                        <div className="at-btn-group at_fade_anim" data-delay=".4">
-                            <Link className="at-btn-circle" href="/archive-1">
-                                {ARROW_SVG}
-                            </Link>
-
-                            <Link className="at-btn z-index-1" href="/archive-1">
-                                Read All Insights
-                            </Link>
-
-                            <Link className="at-btn-circle" href="/archive-1">
-                                {ARROW_SVG}
-                            </Link>
-                        </div>
-                    </div>
-                </div>
-                <div className="row">
-                    {blogs.map((blog) => (
-                        <ArticleCard1
-                            key={blog.id}
-                            classList="col-lg-3 col-md-6 col-12"
-                            category={blog.category}
-                            linkPost={blog.linkPost}
-                            linkAuthor={blog.linkAuthor}
-                            img={blog.img}
-                            title={blog.title}
-                            author={blog.author}
-                            date={blog.date}
-                        />
-                    ))}
-                </div>
+      <div className="at-sec13-thumb fix w-100 scale-up-img p-relative pt-120 pb-120">
+        <div className="container">
+          <div className="row align-items-end mb-50">
+            <div className="col-lg-8 col-xxl-6">
+              <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
+                <span className="text-uppercase">
+                  <span className="text-1">INSIGHTS</span>
+                  <span className="text-2">INSIGHTS</span>
+                </span>
+                <i>
+                  {ARROW_SVG}
+                  {ARROW_SVG}
+                </i>
+              </span>
+              <h2 className="alt-section-title lh-1 neutral-900 fw-700 mb-30 reveal-text mb-0">
+                <RevealText>
+                  Thinking That Moves the Industry Forward.
+                </RevealText>
+              </h2>
             </div>
+            <div className="ms-auto col-auto">
+              <div className="at-btn-group at_fade_anim" data-delay=".4">
+                <Link className="at-btn-circle" href="/archive-1">
+                  {ARROW_SVG}
+                </Link>
+
+                <Link className="at-btn z-index-1" href="/archive-1">
+                  Read All Insights
+                </Link>
+
+                <Link className="at-btn-circle" href="/archive-1">
+                  {ARROW_SVG}
+                </Link>
+              </div>
+            </div>
+          </div>
+          <div className="row">
+            {BLOG_ITEMS.map((item) => (
+              <ArticleCard1
+                key={item.title}
+                classList={item.classList}
+                linkPost={item.linkPost}
+                linkAuthor={item.linkAuthor}
+                img={item.img}
+                title={item.title}
+                author={item.author}
+                date={item.date}
+              />
+            ))}
+          </div>
         </div>
+      </div>
     );
 }

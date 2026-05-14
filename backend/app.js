@@ -328,7 +328,6 @@ app.get('/api/blogs/:slug', async (req, res) => {
       content: blog.content,
       category: blog.category,
       author: blog.authorName,
-      authorAvatarUrl: blog.authorAvatarUrl || null,
       date: formatDate(blog.publishedAt),
       img: blog.coverImageUrl && blog.coverImageUrl.startsWith('/uploads') 
         ? `${req.protocol}://${req.get('host')}${blog.coverImageUrl}` 
@@ -441,7 +440,10 @@ app.get('/api/projects/:slug', async (req, res) => {
       tags: parseProjectTagsJson(p.tags),
       imageUrl: absPublicAssetUrl(req, p.imageUrl) || defaultCover,
       image2: absPublicAssetUrl(req, p.image2Url),
-      image3: absPublicAssetUrl(req, p.image3Url)
+      image3: absPublicAssetUrl(req, p.image3Url),
+      image4: absPublicAssetUrl(req, p.image4Url),
+      image5: absPublicAssetUrl(req, p.image5Url),
+      image6: absPublicAssetUrl(req, p.image6Url)
     };
 
     return res.json({ success: true, project: mapped });
