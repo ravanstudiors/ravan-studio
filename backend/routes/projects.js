@@ -19,7 +19,7 @@ const storage = multer.diskStorage({
   }
 });
 
-const imageFields = ['coverImage', 'image2', 'image3', 'image4', 'image5', 'image6'];
+const imageFields = ['coverImage', 'image2', 'image3'];
 
 const upload = multer({
   storage,
@@ -114,9 +114,6 @@ function mapDbProjectToView(project) {
     outcome: project.outcome,
     image2Url: project.image2Url,
     image3Url: project.image3Url,
-    image4Url: project.image4Url,
-    image5Url: project.image5Url,
-    image6Url: project.image6Url,
     projectUrl: project.projectUrl || '',
     tags: normalizeTags(project.tags)
   };
@@ -168,9 +165,6 @@ function projectToFormData(project) {
     image: project.imageUrl || '',
     image2: project.image2Url || '',
     image3: project.image3Url || '',
-    image4: project.image4Url || '',
-    image5: project.image5Url || '',
-    image6: project.image6Url || '',
     tags: normalizeTags(project.tags).join(', '),
     introduction: project.introduction || '',
     challengeApproach: project.challengeApproach || '',
@@ -197,15 +191,6 @@ function applyUploadedImages(req, defaults) {
         break;
       case 'image3':
         next.image3Url = urlPath;
-        break;
-      case 'image4':
-        next.image4Url = urlPath;
-        break;
-      case 'image5':
-        next.image5Url = urlPath;
-        break;
-      case 'image6':
-        next.image6Url = urlPath;
         break;
       default:
         break;
@@ -259,9 +244,6 @@ router.get('/new', (req, res) => {
       image: '',
       image2: '',
       image3: '',
-      image4: '',
-      image5: '',
-      image6: '',
       tags: '',
       introduction: '',
       challengeApproach: '',
@@ -297,10 +279,7 @@ router.post('/new', projectImageUpload, async (req, res) => {
   const images = applyUploadedImages(req, {
     imageUrl: defaultProjectImage,
     image2Url: null,
-    image3Url: null,
-    image4Url: null,
-    image5Url: null,
-    image6Url: null
+    image3Url: null
   });
 
   try {
@@ -318,9 +297,6 @@ router.post('/new', projectImageUpload, async (req, res) => {
         imageUrl: images.imageUrl,
         image2Url: images.image2Url,
         image3Url: images.image3Url,
-        image4Url: images.image4Url,
-        image5Url: images.image5Url,
-        image6Url: images.image6Url,
         accentTone: selectedStatus === 'LIVE' ? 'secondary' : 'muted',
         tags: JSON.stringify(parsedTags)
       }
@@ -395,10 +371,7 @@ router.post('/:slug/edit', projectImageUpload, async (req, res) => {
     const images = applyUploadedImages(req, {
       imageUrl: existingProject.imageUrl || defaultProjectImage,
       image2Url: existingProject.image2Url,
-      image3Url: existingProject.image3Url,
-      image4Url: existingProject.image4Url,
-      image5Url: existingProject.image5Url,
-      image6Url: existingProject.image6Url
+      image3Url: existingProject.image3Url
     });
 
     await prisma.project.update({
@@ -416,9 +389,6 @@ router.post('/:slug/edit', projectImageUpload, async (req, res) => {
         imageUrl: images.imageUrl,
         image2Url: images.image2Url,
         image3Url: images.image3Url,
-        image4Url: images.image4Url,
-        image5Url: images.image5Url,
-        image6Url: images.image6Url,
         accentTone: selectedStatus === 'LIVE' ? 'secondary' : 'muted',
         tags: JSON.stringify(parsedTags)
       }

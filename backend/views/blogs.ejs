@@ -130,7 +130,7 @@
                 <span class="text-[10px] uppercase tracking-widest text-on-surface-variant"><%= blog.category %></span>
               </div>
               <h4 class="mb-3 text-lg font-bold transition-colors group-hover:text-primary"><%= blog.title %></h4>
-              <p class="mb-6 text-sm leading-relaxed text-on-surface-variant"><%= blog.excerpt %></p>
+              <p class="mb-6 text-sm leading-relaxed text-on-surface-variant"><%- blog.excerpt %></p>
               <div class="mt-auto flex items-center justify-between">
                 <div class="flex items-center gap-3">
                   <% if (blog.avatar) { %>

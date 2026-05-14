@@ -113,8 +113,45 @@
                 </div>
                 <div>
                   <label class="mb-2 block px-1 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Content Excerpt</label>
-                  <textarea name="excerpt" class="w-full resize-none rounded-md border-none bg-surface-container-low px-4 py-3 text-sm leading-relaxed focus:ring-2 focus:ring-primary/20" placeholder="A brief summary for card previews and social sharing..." rows="3"><%= blog.excerpt || '' %></textarea>
                 </div>
+                <div class="flex flex-col bg-white rounded-xl overflow-hidden border border-surface-container-high/20">
+                  <div class="flex flex-wrap items-center gap-1 border-b border-surface-container-high/30 bg-surface-container-low/30 px-4 py-3 toolbar" data-section="excerpt">
+                    <!-- Text Formatting -->
+                    <div class="flex items-center rounded-md bg-white p-1 shadow-sm gap-0.5">
+                      <button type="button" title="Bold (Ctrl+B)" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_bold</span></button>
+                      <button type="button" title="Italic (Ctrl+I)" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_italic</span></button>
+                      <button type="button" title="Underline (Ctrl+U)" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_underlined</span></button>
+                      <button type="button" title="Strikethrough" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">strikethrough_s</span></button>
+                    </div>
+                    
+                    <div class="h-6 w-px bg-outline-variant/40"></div>
+                    
+                    <!-- Headers & Blocks -->
+                    <div class="flex items-center rounded-md bg-white p-1 shadow-sm gap-0.5">
+                      <button type="button" title="Heading 1" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_h1</span></button>
+                      <button type="button" title="Heading 2" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_h2</span></button>
+                      <button type="button" title="Blockquote" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_quote</span></button>
+                    </div>
+                    
+                    <div class="h-6 w-px bg-outline-variant/40"></div>
+                    
+                    <!-- Lists -->
+                    <div class="flex items-center rounded-md bg-white p-1 shadow-sm gap-0.5">
+                      <button type="button" title="Bullet List" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_list_bulleted</span></button>
+                      <button type="button" title="Numbered List" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">format_list_numbered</span></button>
+                    </div>
+                    
+                    <div class="h-6 w-px bg-outline-variant/40"></div>
+                    
+                    <!-- Links & Code -->
+                    <div class="flex items-center rounded-md bg-white p-1 shadow-sm gap-0.5">
+                      <button type="button" title="Insert Link" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">link</span></button>
+                      <button type="button" title="Code" class="rounded p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container-high"><span class="material-symbols-outlined text-lg">code</span></button>
+                    </div>
+                  </div>
+                  <div class="prose max-w-none flex-1 p-4 text-on-surface min-h-[300px]" contenteditable="true" id="excerpt-editor" data-section="excerpt" style="white-space: pre-wrap; word-wrap: break-word; outline: none; font-size: 15px; line-height: 1.6;"><%= blog.excerpt || '' %></div>
+                </div>
+                <input type="hidden" name="excerpt" id="excerpt-input" value="<%= blog.excerpt || '' %>" />
               </div>
             </section>
 
@@ -443,6 +480,7 @@
       // Sync content sections with hidden inputs
       function syncAllSections() {
         // Get content from each editor - preserve formatting (HTML)
+        const excerptContent = document.getElementById('excerpt-editor')?.innerHTML || '';
         const section1Content = document.getElementById('contentSection1-editor')?.innerHTML || '';
         const section2Content = document.getElementById('contentSection2-editor')?.innerHTML || '';
         const section3Content = document.getElementById('contentSection3-editor')?.innerHTML || '';
@@ -460,12 +498,16 @@
           return text;
         }
         
+        const cleanExcerpt = cleanContent(excerptContent);
         const cleanSection1 = cleanContent(section1Content);
         const cleanSection2 = cleanContent(section2Content);
         const cleanSection3 = cleanContent(section3Content);
         
         // Create combined content with delimiter
         const combinedContent = `${cleanSection1}|||SECTION_BREAK|||${cleanSection2}|||SECTION_BREAK|||${cleanSection3}`;
+        
+        // Sync excerpt
+        document.getElementById('excerpt-input').value = cleanExcerpt;
         
         // Sync individual sections
         document.getElementById('contentSection1-input').value = cleanSection1;
@@ -484,8 +526,8 @@
         contentInput.value = combinedContent;
       }
 
-      // Setup all three content editors
-      ['contentSection1', 'contentSection2', 'contentSection3'].forEach((sectionId) => {
+      // Setup all editors (excerpt + three content sections)
+      ['excerpt', 'contentSection1', 'contentSection2', 'contentSection3'].forEach((sectionId) => {
         const editor = document.getElementById(`${sectionId}-editor`);
         const input = document.getElementById(`${sectionId}-input`);
         
@@ -513,10 +555,17 @@
         }
       });
       
-      // Setup toolbar buttons for all sections
+      // Setup toolbar buttons for all sections (excerpt + 3 content sections)
       document.querySelectorAll('.toolbar').forEach((toolbar) => {
-        const sectionNum = toolbar.getAttribute('data-section');
-        const editor = document.getElementById(`contentSection${sectionNum}-editor`);
+        const sectionId = toolbar.getAttribute('data-section');
+        let editor;
+        
+        // Map section ID to editor ID
+        if (sectionId === 'excerpt') {
+          editor = document.getElementById('excerpt-editor');
+        } else {
+          editor = document.getElementById(`contentSection${sectionId}-editor`);
+        }
         
         if (!editor) return;
         

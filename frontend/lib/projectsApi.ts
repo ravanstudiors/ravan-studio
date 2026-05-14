@@ -22,9 +22,6 @@ export type PublicPortfolioProjectDetail = PublicPortfolioListItem & {
     imageUrl: string;
     image2: string | null;
     image3: string | null;
-    image4: string | null;
-    image5: string | null;
-    image6: string | null;
 };
 
 /** Map CMS category → grid filter slug (Technology … Marketing). */

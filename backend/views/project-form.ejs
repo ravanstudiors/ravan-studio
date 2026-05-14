@@ -235,9 +235,9 @@
               <section class="relative space-y-6 overflow-hidden rounded-xl bg-surface-container-lowest p-6">
                 <div class="absolute bottom-0 left-0 top-0 w-1 bg-[#ffba25]"></div>
                 <h3 class="text-sm font-bold tracking-tight text-[#151c22]">Additional Images (Optional)</h3>
-                <p class="mb-4 text-[10px] text-on-surface-variant">Upload up to five more images for the public portfolio detail carousel.</p>
+                <p class="mb-4 text-[10px] text-on-surface-variant">Upload up to two more images for the public portfolio detail carousel.</p>
 
-                <% [2, 3, 4, 5, 6].forEach(function (n) { 
+                <% [2, 3].forEach(function (n) { 
                      var pk = 'image' + n;
                      var field = pk;
                      var url = project[field] || '';
@@ -477,7 +477,7 @@
           });
         }
 
-        ['image2', 'image3', 'image4', 'image5', 'image6'].forEach(function (imageNum) {
+        ['image2', 'image3'].forEach(function (imageNum) {
           const imageInput = document.getElementById(imageNum + 'Input');
           const imagePreview = document.querySelector('.' + imageNum + 'Preview');
           const imagePlaceholder = document.querySelector('.' + imageNum + 'Placeholder');
