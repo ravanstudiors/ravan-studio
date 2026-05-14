@@ -117,7 +117,7 @@ export default function SideBarServer() {
                 <Image
                   data-width="30"
                   src="/assets/imgs/template/logo/favicon.webp"
-                  alt="Orisa"
+                  alt="logo"
                   width={30}
                   height={30}
                   style={{ width: "25px", height: "25px" }}
@@ -209,15 +209,15 @@ export default function SideBarServer() {
             <div className="at-header-logo d-flex justify-content-between align-items-center mb-50">
               <Link href="/">
                 <Image
-                  className="dark-mode-invert"
+                  // className="dark-mode-invert"
                   data-width="30"
                   src="/assets/imgs/template/logo/favicon.webp"
-                  alt="Orisa"
+                  alt="Logo"
                   width={30}
                   height={30}
                   style={{ width: "25px", height: "25px" }}
                 />
-                <h6 className="fw-700 fz-24 mb-0">Orisa</h6>
+                <h6 className="fw-700 fz-24 mb-0">Ravan Studio</h6>
               </Link>
               <span
                 className="hamburger-close-btn close-sidebar"
@@ -248,3 +248,4 @@ export default function SideBarServer() {
     </OffcanvasMenuMount>
   );
 }
+
