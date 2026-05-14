@@ -6,12 +6,6 @@ const COLUMNS = [
     {
         dataSpeed: ".1",
         images: [
-            // "/assets/imgs/pages/img-140.webp",
-            // "/assets/imgs/pages/img-142.webp",
-            // "/assets/imgs/pages/img-143.webp",
-            // "/assets/imgs/pages/img-146.webp",
-            // "/assets/imgs/pages/img-140.webp",
-            // "/assets/imgs/pages/img-139.webp",
             "/assets/imgs/pages/servicespage/images/img-140.webp",
             "/assets/imgs/pages/servicespage/images/img-142.webp",
             "/assets/imgs/pages/servicespage/images/img-143.webp",
@@ -23,12 +17,6 @@ const COLUMNS = [
     {
         dataSpeed: ".8",
         images: [
-            // "/assets/imgs/pages/img-147.webp",
-            // "/assets/imgs/pages/img-144.webp",
-            // "/assets/imgs/pages/img-138.webp",
-            // "/assets/imgs/pages/img-146.webp",
-            // "/assets/imgs/pages/img-148.webp",
-            // "/assets/imgs/pages/img-149.webp",
             "/assets/imgs/pages/servicespage/images/img-147.webp",
             "/assets/imgs/pages/servicespage/images/img-144.webp",
             "/assets/imgs/pages/servicespage/images/img-138.webp",
@@ -40,12 +28,6 @@ const COLUMNS = [
     {
         dataSpeed: ".1",
         images: [
-            // "/assets/imgs/pages/img-126.webp",
-            // "/assets/imgs/pages/img-146.webp",
-            // "/assets/imgs/pages/img-147.webp",
-            // "/assets/imgs/pages/img-5.webp",
-            // "/assets/imgs/pages/img-142.webp",
-            // "/assets/imgs/pages/img-151.webp",
             "/assets/imgs/pages/servicespage/images/img-126.webp",
             "/assets/imgs/pages/servicespage/images/img-146.webp",
             "/assets/imgs/pages/servicespage/images/img-147.webp",

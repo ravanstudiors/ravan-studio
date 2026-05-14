@@ -127,27 +127,12 @@ export default function Section7() {
               </div>
             </div>
             <div className="col-lg-2 col-md-3 align-self-end ms-auto d-none d-md-block">
-              {/* <div className="at-about-svg-wrap"> */}
-                {/* {DECO_SVG_1}
+              <div className="at-about-svg-wrap">
+                {DECO_SVG_1}
                 {DECO_SVG_2}
-                {DECO_SVG_3} */}
-              {/* </div> */}
-              <Image
-  width={25}
-  height={25}
-  src="/assets/imgs/template/logo/favicon.webp"
-  alt="logo"
-  style={{ width: "150px", height: "150px" }}
-  className="img-light"
-/>
-<Image
-  width={25}
-  height={25}
-  src="/assets/imgs/template/logo/favicon-dark.webp"
-  alt="logo"
-  style={{ width: "150px", height: "150px" }}
-  className="img-dark"
-/>
+                {DECO_SVG_3}
+              </div>
+
             </div>
           </div>
           <div className="row align-items-end g-4">

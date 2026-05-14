@@ -114,14 +114,23 @@ export default function SideBarServer() {
           <div className="at-offcanvas-top d-flex align-items-center justify-content-between">
             <div className="at-offcanvas-logo">
               <Link href="/">
-                <Image
-                  data-width="30"
-                  src="/assets/imgs/template/logo/favicon.webp"
-                  alt="logo"
-                  width={30}
-                  height={30}
-                  style={{ width: "25px", height: "25px" }}
-                />
+ <Image
+                                  // src="/assets/imgs/pages/homepage/mailLight.png"
+                                  src="/assets/imgs/template/logo/favicon.webp"
+                                  width={25}
+                                  height={25}
+                                  className="img-light"
+                                  alt="logo"
+                                />
+                                {/* Dark mode image */}
+                                <Image
+                                  src="/assets/imgs/template/logo/favicon-dark.webp"
+                                  // src="/assets/imgs/pages/homepage/mailDark-2.png"
+                                  width={25}
+                                  height={25}
+                                  className="img-dark"
+                                  alt="logo"
+                                />
                 <h6 className="fw-700 fz-24 mb-0">Ravan Studio</h6>
               </Link>
             </div>
@@ -161,7 +170,7 @@ export default function SideBarServer() {
                     justifyContent: "center",
                     gap: "3px",
                     backgroundColor: "#f0f0f0",
-                    color: "#333333"
+                    color: "#333333",
                   }}
                 >
                   <Icon size={20} aria-hidden="true" />
@@ -209,13 +218,21 @@ export default function SideBarServer() {
             <div className="at-header-logo d-flex justify-content-between align-items-center mb-50">
               <Link href="/">
                 <Image
-                  // className="dark-mode-invert"
-                  data-width="30"
+                  // src="/assets/imgs/pages/homepage/mailLight.png"
                   src="/assets/imgs/template/logo/favicon.webp"
-                  alt="Logo"
-                  width={30}
-                  height={30}
-                  style={{ width: "25px", height: "25px" }}
+                  width={25}
+                  height={25}
+                  className="img-light"
+                  alt="logo"
+                />
+                {/* Dark mode image */}
+                <Image
+                  src="/assets/imgs/template/logo/favicon-dark.webp"
+                  // src="/assets/imgs/pages/homepage/mailDark-2.png"
+                  width={25}
+                  height={25}
+                  className="img-dark"
+                  alt="logo"
                 />
                 <h6 className="fw-700 fz-24 mb-0">Ravan Studio</h6>
               </Link>
@@ -248,4 +265,3 @@ export default function SideBarServer() {
     </OffcanvasMenuMount>
   );
 }
-

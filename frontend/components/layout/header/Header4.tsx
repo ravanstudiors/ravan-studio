@@ -30,13 +30,23 @@ export default function Header4() {
                 <div className="col-xxl-3 col-lg-1 col-6">
                   <div className="at-header-logo flex-shrink-0">
                     <Link href="/">
-                      <Image
-                        width={30}
-                        height={30}
-                        src="/assets/imgs/template/logo/favicon.webp"
-                        alt="Orisa"
-                        style={{ width: "25px", height: "25px" }}
-                      />
+ <Image
+                                  // src="/assets/imgs/pages/homepage/mailLight.png"
+                                  src="/assets/imgs/template/logo/favicon.webp"
+                                  width={25}
+                                  height={25}
+                                  className="img-light"
+                                  alt="logo"
+                                />
+                                {/* Dark mode image */}
+                                <Image
+                                  src="/assets/imgs/template/logo/favicon-dark.webp"
+                                  // src="/assets/imgs/pages/homepage/mailDark-2.png"
+                                  width={25}
+                                  height={25}
+                                  className="img-dark"
+                                  alt="logo"
+                                />
                       <h6 className="fw-700 fz-24 mb-0">Ravan Studio</h6>
                     </Link>
                   </div>

@@ -80,8 +80,8 @@ export default function Section1() {
         <div className="at-item-anime-area">
           <SwiperDynamic
             className="swiper about-me-slider-active"
-            slidesPerView={2}
-            spaceBetween={24}
+            slidesPerView={2.3}
+            spaceBetween={30}
             loop={true}
             breakpoints={{
               576: { slidesPerView: 1, spaceBetween: 24 },

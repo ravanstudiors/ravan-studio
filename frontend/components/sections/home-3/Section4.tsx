@@ -310,7 +310,7 @@ export default function Section4() {
                 </li>
               ))}
             </ul>
-            {/* <div className="row p-relative z-n1 pt-250 d-none d-lg-block">
+            <div className="row p-relative z-n1 pt-250 d-none d-lg-block">
                             <div className="col-lg-2 offset-lg-7">
                                 <div className="at-about-svg-wrap">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="57" height="91" viewBox="0 0 57 91" fill="none">
@@ -324,7 +324,7 @@ export default function Section4() {
                                     </svg>
                                 </div>
                             </div>
-                        </div> */}
+                        </div>
           </div>
           <div className="col-lg-8 offset-xxl-1 p-relative">
             <div className="scroll-section vertical-section section">

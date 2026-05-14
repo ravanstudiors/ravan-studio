@@ -15,14 +15,32 @@ export default function Header2() {
               <div className="col-xl-2 col-6">
                 <div className="at-header-logo">
                   <Link href="/">
-                    <Image
+                    {/* <Image
                       width={25}
                       height={25}
                       src="/assets/imgs/template/logo/favicon.webp"
                       // frontend\public\assets\imgs\template\logo\favicon.png
                       alt="logo"
+                      
                       style={{ width: "25px", height: "25px" }}
-                    />
+                    /> */}
+                                <Image
+                                  // src="/assets/imgs/pages/homepage/mailLight.png"
+                                  src="/assets/imgs/template/logo/favicon.webp"
+                                  width={25}
+                                  height={25}
+                                  className="img-light"
+                                  alt="logo"
+                                />
+                                {/* Dark mode image */}
+                                <Image
+                                  src="/assets/imgs/template/logo/favicon-dark.webp"
+                                  // src="/assets/imgs/pages/homepage/mailDark-2.png"
+                                  width={25}
+                                  height={25}
+                                  className="img-dark"
+                                  alt="logo"
+                                />
                     <h6 className="fw-700 fz-24 mb-0">Ravan Studio</h6>
                   </Link>
                 </div>
