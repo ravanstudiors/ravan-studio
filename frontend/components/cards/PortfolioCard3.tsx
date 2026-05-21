@@ -87,6 +87,21 @@ export default function PortfolioCard3({
                     </Link>
                 </div>
             </div>
+            <style jsx>{`
+                :global(.card_case__studies-visual) {
+                    position: relative;
+                    width: 100%;
+                    aspect-ratio: 3 / 2;
+                    overflow: hidden;
+                    display: block;
+                }
+
+                :global(.card_case__studies-visual img) {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+            `}</style>
         </div>
     );
 }

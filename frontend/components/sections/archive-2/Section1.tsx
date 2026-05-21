@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import ArticleCard1 from "@/components/cards/ArticleCard1";
 import Sidebar from "@/components/elements/sidebar";
+import { getBackendBaseUrl } from "@/lib/backendApi";
 
 // archive-2 section 1 – The Journal with filter, blog grid (ArticleCard1), load more, sidebar
 // GSAP ScrollTrigger: sticky pin for .sidebar_right when viewport >= 992px
@@ -21,7 +22,7 @@ const LOAD_MORE_STEP = 6;
 
 type CategoryFilter = "" | "design" | "photography" | "marketing";
 
-const BLOG_POSTS: Array<{
+interface BlogPost {
     category: CategoryFilter;
     classList: string;
     linkPost: string;
@@ -30,136 +31,50 @@ const BLOG_POSTS: Array<{
     title: string;
     author: string;
     date: string;
-}> = [
-        {
-            category: "photography",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-23.webp",
-            title: "Designing Digital Experiences That Connect Brands and People",
-            author: "Olivia",
-            date: "July 3, 2026",
-        },
-        {
-            category: "design",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-24.webp",
-            title: "From Concept to Launch: Building Products That Truly Matter",
-            author: "Daniel",
-            date: "July 8, 2026",
-        },
-        {
-            category: "marketing",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-25.webp",
-            title: "Creating impactful interfaces through thoughtful design systems",
-            author: "Emma",
-            date: "July 12, 2026",
-        },
-        {
-            category: "design",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-192.webp",
-            title: "Why strong visual identity is the foundation of modern brands",
-            author: "Lucas",
-            date: "July 17, 2026",
-        },
-        {
-            category: "photography",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-193.webp",
-            title: "Designing with purpose: turning strategy into meaningful experiences",
-            author: "Olivia",
-            date: "July 3, 2026",
-        },
-        {
-            category: "design",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-194.webp",
-            title: "The role of design in building trust in digital products",
-            author: "Daniel",
-            date: "July 8, 2026",
-        },
-        {
-            category: "marketing",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-195.webp",
-            title: "How thoughtful UX shapes long-term brand loyalty",
-            author: "Emma",
-            date: "July 12, 2026",
-        },
-        {
-            category: "marketing",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-196.webp",
-            title: "Beyond aesthetics: designing interfaces that drive real value",
-            author: "Lucas",
-            date: "July 17, 2026",
-        },
-        {
-            category: "photography",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-197.webp",
-            title: "Building scalable design systems for growing brands",
-            author: "Olivia",
-            date: "July 3, 2026",
-        },
-        {
-            category: "design",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-198.webp",
-            title: "The intersection of design, technology, and business strategy",
-            author: "Daniel",
-            date: "July 8, 2026",
-        },
-        {
-            category: "marketing",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-199.webp",
-            title: "Crafting user journeys that feel effortless and human",
-            author: "Emma",
-            date: "July 12, 2026",
-        },
-        {
-            category: "photography",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-200.webp",
-            title: "From idea to experience: translating vision into digital products",
-            author: "Lucas",
-            date: "July 17, 2026",
-        },
-    ];
+}
 
 type MatchMediaContext = { revert: () => void };
 
 export default function Section1() {
+    const [blogs, setBlogs] = useState<BlogPost[]>([]);
+    const [loading, setLoading] = useState(true);
     const [activeFilter, setActiveFilter] = useState<CategoryFilter>("");
     const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
     const sectionRef = useRef<HTMLElement | null>(null);
     const matchMediaRef = useRef<MatchMediaContext | null>(null);
+
+    // Fetch blogs from backend
+    useEffect(() => {
+        const fetchBlogs = async () => {
+            try {
+                const response = await fetch(`${getBackendBaseUrl()}/api/blogs?pageSize=100&page=1`);
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success && data.blogs && Array.isArray(data.blogs)) {
+                        const mappedBlogs: BlogPost[] = data.blogs.map((blog: any) => ({
+                            category: (blog.category?.toLowerCase() || "design") as CategoryFilter,
+                            classList: "col-lg-6 col-md-6 col-12",
+                            linkPost: `/blog-details/${blog.slug}`,
+                            linkAuthor: "/team-details",
+                            img: blog.coverImageUrl || "/assets/imgs/pages/img-23.webp",
+                            title: blog.title,
+                            author: blog.authorName,
+                            date: blog.publishedAt 
+                                ? new Date(blog.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+                                : new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+                        }));
+                        setBlogs(mappedBlogs);
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to fetch blogs:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchBlogs();
+    }, []);
 
     useEffect(() => {
         let mounted = true;
@@ -218,9 +133,9 @@ export default function Section1() {
     }, [visibleCount, activeFilter]);
 
     const filteredPosts = useMemo(() => {
-        if (!activeFilter) return BLOG_POSTS;
-        return BLOG_POSTS.filter((post) => post.category === activeFilter);
-    }, [activeFilter]);
+        if (!activeFilter) return blogs;
+        return blogs.filter((post) => post.category === activeFilter);
+    }, [blogs, activeFilter]);
 
     const displayedPosts = useMemo(
         () => filteredPosts.slice(0, visibleCount),
@@ -257,74 +172,89 @@ export default function Section1() {
                         <h1 className="fz-ds-1 lh-1 fw-500 mb-lg-0 mb-4">Blog & Resources</h1>
                     </div>
                     <div className="col-xxl-4 col-xl-5 col-12 ms-auto text-lg-end">
-                        <div className="filter-portfolio d-flex flex-wrap align-items-center justify-content-lg-end gap-2">
-                            <button
-                                type="button"
-                                className={`at-btn filter-btn btn-sm${activeFilter === "design" ? " active" : ""}`}
-                                data-filter="design"
-                                onClick={() => handleFilter(activeFilter === "design" ? "" : "design")}
-                            >
-                                UI / UX Design
-                            </button>
-                            <button
-                                type="button"
-                                className={`at-btn filter-btn btn-sm${activeFilter === "photography" ? " active" : ""}`}
-                                data-filter="photography"
-                                onClick={() =>
-                                    handleFilter(activeFilter === "photography" ? "" : "photography")
-                                }
-                            >
-                                Photography
-                            </button>
-                            <button
-                                type="button"
-                                className={`at-btn filter-btn btn-sm${activeFilter === "marketing" ? " active" : ""}`}
-                                data-filter="marketing"
-                                onClick={() =>
-                                    handleFilter(activeFilter === "marketing" ? "" : "marketing")
-                                }
-                            >
-                                Digital Marketing
-                            </button>
-                        </div>
+                        {!loading && blogs.length > 0 && (
+                            <div className="filter-portfolio d-flex flex-wrap align-items-center justify-content-lg-end gap-2">
+                                <button
+                                    type="button"
+                                    className={`at-btn filter-btn btn-sm${activeFilter === "design" ? " active" : ""}`}
+                                    data-filter="design"
+                                    onClick={() => handleFilter(activeFilter === "design" ? "" : "design")}
+                                >
+                                    UI / UX Design
+                                </button>
+                                <button
+                                    type="button"
+                                    className={`at-btn filter-btn btn-sm${activeFilter === "photography" ? " active" : ""}`}
+                                    data-filter="photography"
+                                    onClick={() =>
+                                        handleFilter(activeFilter === "photography" ? "" : "photography")
+                                    }
+                                >
+                                    Photography
+                                </button>
+                                <button
+                                    type="button"
+                                    className={`at-btn filter-btn btn-sm${activeFilter === "marketing" ? " active" : ""}`}
+                                    data-filter="marketing"
+                                    onClick={() =>
+                                        handleFilter(activeFilter === "marketing" ? "" : "marketing")
+                                    }
+                                >
+                                    Digital Marketing
+                                </button>
+                            </div>
+                        )}
                     </div>
                 </div>
                 <div className="row pt-80">
                     <div className="col-lg-8 pb-lg-0 pb-80">
-                        <div className="row">
-                            {displayedPosts.map((post, i) => (
-                                <ArticleCard1
-                                    key={`${post.category}-${post.img}-${i}`}
-                                    classList={post.classList}
-                                    category={post.category}
-                                    linkPost={post.linkPost}
-                                    linkAuthor={post.linkAuthor}
-                                    img={post.img}
-                                    title={post.title}
-                                    author={post.author}
-                                    date={post.date}
-                                />
-                            ))}
-                            {hasMore && (
-                                <div className="col-12 mt-40">
-                                    <button
-                                        type="button"
-                                        className="at-btn"
-                                        onClick={handleLoadMore}
-                                    >
-                                        <span>
-                                            <span className="text-1">LOAD MORE POSTS</span>
-                                            <span className="text-2">LOAD MORE POSTS</span>
-                                        </span>
-                                        <i>
-                                            {ARROW_SVG}
-                                            {ARROW_SVG}
-                                        </i>
-                                    </button>
+                        {loading ? (
+                            <div className="row">
+                                <div className="col-12 text-center py-80">
+                                    <p className="neutral-500">Loading articles...</p>
                                 </div>
-                            )}
-                        </div>
-                    </div>
+                            </div>
+                        ) : blogs.length === 0 ? (
+                            <div className="row">
+                                <div className="col-12 text-center py-80">
+                                    <p className="neutral-500">No articles found. Check back soon!</p>
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="row">
+                                {displayedPosts.map((post, i) => (
+                                    <ArticleCard1
+                                        key={`${post.category}-${post.img}-${i}`}
+                                        classList={post.classList}
+                                        category={post.category}
+                                        linkPost={post.linkPost}
+                                        linkAuthor={post.linkAuthor}
+                                        img={post.img}
+                                        title={post.title}
+                                        author={post.author}
+                                        date={post.date}
+                                    />
+                                ))}
+                                {hasMore && (
+                                    <div className="col-12 mt-40">
+                                        <button
+                                            type="button"
+                                            className="at-btn"
+                                            onClick={handleLoadMore}
+                                        >
+                                            <span>
+                                                <span className="text-1">LOAD MORE POSTS</span>
+                                                <span className="text-2">LOAD MORE POSTS</span>
+                                            </span>
+                                            <i>
+                                                {ARROW_SVG}
+                                                {ARROW_SVG}
+                                            </i>
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        )}
                     <div className="col-lg-4 ps-lg-5">
                         <Sidebar />
                     </div>

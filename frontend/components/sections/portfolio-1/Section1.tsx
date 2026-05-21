@@ -10,9 +10,10 @@ type PortfolioItem = PortfolioFilterSortItem & {
     link: string;
     img: string;
     title: string;
-    description: string;
+    hoverText: string;
     badgeLabel?: string;
     tags: PortfolioCard1Tag[];
+    
 };
 
 const ARROW_SVG = (
@@ -31,7 +32,7 @@ function mapToItems(projects: PublicPortfolioListItem[]): PortfolioItem[] {
         link: `/portfolio-details-1/${encodeURIComponent(p.slug)}`,
         img: p.img,
         title: p.title,
-        description: p.description || p.title,
+        hoverText: p.description || "",
         badgeLabel: p.tags.length ? p.tags[0] : undefined,
         tags: (p.tags.length ? p.tags : [p.category]).slice(0, 4).map((label) => ({ label, href: "#" })),
     }));
@@ -89,7 +90,7 @@ export default function Section1() {
                                     link={item.link}
                                     img={item.img}
                                     title={item.title}
-                                    description={item.description}
+                                    hoverText={item.hoverText}
                                     badgeLabel={item.badgeLabel}
                                     tags={item.tags}
                                 />

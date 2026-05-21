@@ -14,31 +14,12 @@ const ARROW_SVG = (
     </svg>
 );
 
-const FALLBACK_BLOG_POSTS = [
-    {
-        img: "/assets/imgs/pages/img-190.webp",
-        linkPost: "/blog-details",
-        title:
-            "Beyond the Accuracy Score: Why Scalability is the True Metric of Production AI",
-        author: "Olivia",
-        authorHref: "/team-details",
-        date: "July 3, 2026",
-    },
-    {
-        img: "/assets/imgs/pages/img-191.webp",
-        linkPost: "/blog-details",
-        title:
-            "Optimizing Real-Time Detection: Strategies for Reducing Latency in Edge Computing",
-        author: "Lucas",
-        authorHref: "/team-details",
-        date: "July 17, 2026",
-    },
-];
+
 
 async function Section1() {
     // Fetch featured blogs from backend
     let featuredBlog = null;
-    let additionalBlogs = FALLBACK_BLOG_POSTS;
+    let additionalBlogs: any[] = [];
     try {
         const response = await fetch(`${getBackendBaseUrl()}/api/blogs?pageSize=3&page=1`, {
             next: { revalidate: 60 } // Revalidate every 60 seconds

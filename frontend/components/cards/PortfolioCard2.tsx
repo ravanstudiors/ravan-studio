@@ -71,6 +71,30 @@ export default function PortfolioCard2({
                     {PLUS_SVG}
                 </Link>
             </div>
+            <style jsx>{`
+                :global(.alt-portfolio-item) {
+                    max-width: 600px;
+                    height: 100%;
+                }
+
+                :global(.alt-portfolio-thumb) {
+                    position: relative !important;
+                    width: 100%;
+                    aspect-ratio: 3 / 2;
+                    overflow: hidden;
+                    display: block !important;
+                }
+
+                :global(.alt-portfolio-thumb img) {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+
+                :global(.alt-portfolio-btn .content) {
+                    max-width: 90%;
+                }
+            `}</style>
         </div>
     );
 }
