@@ -248,7 +248,10 @@ app.get('/api/blogs', async (req, res) => {
 
     const blogs = await prisma.blog.findMany({
       where: whereClause,
-      orderBy: { publishedAt: 'desc' },
+      orderBy: [
+        { featured: 'desc' },    // Featured blogs first
+        { publishedAt: 'desc' }  // Then by published date
+      ],
       skip,
       take: pageSize
     });
@@ -402,7 +405,7 @@ app.get('/api/projects', async (req, res) => {
         slug: p.slug,
         title: p.title,
         category: p.category,
-        description,
+        description: introPlain || '',
         featured: !!p.featured,
         tags: parseProjectTagsJson(p.tags),
         img
@@ -647,7 +650,8 @@ app.get('/dashboard', requireAuth, authorize(['SUPER_ADMIN', 'ADMIN']), async (r
       resourceCount,
       formsSubmittedCount,
       recentSubmissions,
-      velocityProjectsRaw
+      velocityProjectsRaw,
+      draftBlogsCount
     ] = await Promise.all([
       prisma.project.count(),
       prisma.blog.count(),
@@ -672,7 +676,8 @@ app.get('/dashboard', requireAuth, authorize(['SUPER_ADMIN', 'ADMIN']), async (r
           featured: true,
           updatedAt: true
         }
-      })
+      }),
+      prisma.blog.count({ where: { status: 'DRAFT' } })
     ]);
 
     const nowMs = Date.now();
@@ -784,6 +789,7 @@ app.get('/dashboard', requireAuth, authorize(['SUPER_ADMIN', 'ADMIN']), async (r
     res.locals.formsBarPct = formsBarPct;
     res.locals.recentLeads = recentLeads;
     res.locals.velocityProjects = velocityProjects;
+    res.locals.draftBlogsCount = draftBlogsCount;
 
     return res.render('dashboard');
   } catch (error) {

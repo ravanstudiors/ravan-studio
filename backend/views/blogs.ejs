@@ -164,31 +164,10 @@
         <% }) %>
       </div>
 
-      <% const pager = pagination || { currentPage: 1, totalPages: 1 }; %>
-      <div class="mt-16 flex items-center justify-center gap-2 border-t border-outline-variant/30 pt-8">
-        <a
-          href="/blogs?page=<%= Math.max(1, pager.currentPage - 1) %>"
-          class="flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high <%= pager.currentPage === 1 ? 'pointer-events-none opacity-40' : '' %>"
-        >
-          <span class="material-symbols-outlined">chevron_left</span>
-        </a>
-
-        <% for (let page = 1; page <= pager.totalPages; page += 1) { %>
-          <a
-            href="/blogs?page=<%= page %>"
-            class="flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold transition-colors <%= page === pager.currentPage ? 'bg-primary text-white' : 'text-on-surface-variant hover:bg-surface-container-high' %>"
-          >
-            <%= page %>
-          </a>
-        <% } %>
-
-        <a
-          href="/blogs?page=<%= Math.min(pager.totalPages, pager.currentPage + 1) %>"
-          class="flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high <%= pager.currentPage === pager.totalPages ? 'pointer-events-none opacity-40' : '' %>"
-        >
-          <span class="material-symbols-outlined">chevron_right</span>
-        </a>
-      </div>
+      <%- include('partials/pagination', { 
+        pagination,
+        baseUrl: '/blogs'
+      }) %>
     </main>
 
     <script>

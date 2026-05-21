@@ -4,9 +4,7 @@ const navigationItems = [
   { label: 'Blog', icon: 'edit_note', href: '/blogs' },
   { label: 'Resources', icon: 'menu_book', href: '/resources' },
   { label: 'Team', icon: 'groups', href: '/team' },
-  { label: 'Services', icon: 'layers', href: '/services' },
-  { label: 'Clients', icon: 'handshake', href: '/clients' },
-  { label: 'Settings', icon: 'settings', href: '/settings' }
+  { label: 'Services', icon: 'layers', href: '/services' }
 ];
 
 const tabs = ['All Projects', 'Featured', 'Archived'];

@@ -109,7 +109,7 @@
             <span class="material-symbols-outlined text-primary">article</span>
           </div>
           <p class="text-4xl font-black text-on-surface mb-1"><%= (typeof counts !== 'undefined' && counts && counts.blogs != null) ? counts.blogs : 0 %></p>
-          <p class="text-xs text-primary font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-xs">auto_awesome</span>8 Drafts pending</p>
+          <p class="text-xs text-primary font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-xs">auto_awesome</span><%= (typeof draftBlogsCount !== 'undefined' && draftBlogsCount != null) ? draftBlogsCount : 0 %> <%= (typeof draftBlogsCount !== 'undefined' && draftBlogsCount === 1) ? 'Draft' : 'Drafts' %> pending</p>
         </div>
         <div class="bg-surface-container-lowest p-6 rounded-xl relative overflow-hidden group hover:shadow-lg transition-all duration-300">
           <div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
@@ -197,8 +197,8 @@
           </div>
         </div>
         <div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col">
-          <h2 class="text-xl font-bold text-on-surface tracking-tight mb-1">Social Pulse</h2>
-          <p class="text-sm text-on-surface-variant mb-8">Omnichannel engagement overview.</p>
+          <h2 class="text-xl font-bold text-on-surface tracking-tight mb-1">Social Media</h2>
+          <p class="text-sm text-on-surface-variant mb-8">Engagement Overview.</p>
           <div class="space-y-6 flex-grow">
             <div class="relative p-6 rounded-xl bg-surface-container-low overflow-hidden group">
               <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity"><span class="material-symbols-outlined text-6xl">work</span></div>
@@ -231,7 +231,7 @@
       <section class="bg-surface-container-lowest rounded-xl overflow-hidden">
         <div class="p-8 border-b border-outline-variant/20 flex justify-between items-center">
           <div>
-            <h2 class="text-xl font-bold text-on-surface tracking-tight">Project Velocity</h2>
+            <h2 class="text-xl font-bold text-on-surface tracking-tight">Projects</h2>
             <p class="text-sm text-on-surface-variant">Latest projects by last update. Progress is estimated from each project&rsquo;s status.</p>
           </div>
           <a href="/projects" class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">

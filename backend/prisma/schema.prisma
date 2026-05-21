@@ -7,41 +7,26 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum ProjectStatus {
-  LIVE
-  IN_PROGRESS
-  STALLED
-  ARCHIVED
-}
-
-enum Role {
-  SUPER_ADMIN
-  ADMIN
-  EDITOR
-}
-
 model Project {
   id                String        @id @default(cuid())
   category          String
   title             String
   slug              String        @unique
-  projectUrl        String?
-  status            ProjectStatus  @default(IN_PROGRESS)
+  status            ProjectStatus @default(IN_PROGRESS)
+  imageUrl          String?
+  accentTone        String?       @default("secondary")
+  tags              String        @default("[]")
+  featured          Boolean       @default(false)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
   introduction      String?
   challengeApproach String?
   solution          String?
   outcome           String?
-  imageUrl          String?
   image2Url         String?
   image3Url         String?
-  image4Url         String?
-  image5Url         String?
-  image6Url         String?
-  accentTone        String?        @default("secondary")
-  tags              String         @default("[]")
-  featured          Boolean        @default(false)
-  createdAt         DateTime       @default(now())
-  updatedAt         DateTime       @updatedAt
+  projectUrl        String?
+  
 }
 
 model TeamMember {
@@ -55,12 +40,6 @@ model TeamMember {
   updatedAt   DateTime @updatedAt
 }
 
-enum BlogStatus {
-  DRAFT
-  SCHEDULED
-  PUBLISHED
-}
-
 model Blog {
   id              String     @id @default(cuid())
   title           String
@@ -72,14 +51,15 @@ model Blog {
   authorName      String
   authorAvatarUrl String?
   coverImageUrl   String?
-  image2Url       String?
-  image3Url       String?
-  image4Url       String?
   status          BlogStatus @default(DRAFT)
   readTimeMinutes Int        @default(5)
   publishedAt     DateTime?
+  featured        Boolean    @default(false)
   createdAt       DateTime   @default(now())
   updatedAt       DateTime   @updatedAt
+  image2Url       String?
+  image3Url       String?
+  image4Url       String?
 }
 
 model Service {
@@ -94,39 +74,35 @@ model Service {
   updatedAt   DateTime @updatedAt
 }
 
-enum ResourceStatus {
-  DRAFT
-  SCHEDULED
-  PUBLISHED
-}
-
 model Resource {
-  id               String         @id @default(cuid())
-  title            String
-  slug             String         @unique
-  excerpt          String
-  content          String
-  category         String
-  assetType        String         @default("ARTICLE")
-  tags             String         @default("[]")
-  authorName       String
-  authorRole       String?
-  authorAvatarUrl  String?
-  coverImageUrl    String?
-  pdfFileName      String?
-  readTimeMinutes  Int            @default(5)
-  status           ResourceStatus @default(DRAFT)
-  publishedAt      DateTime?
-  seoTitle         String?
-  seoDescription   String?
-  featured         Boolean        @default(false)
-  difficulty       String?
-  audience         String?
-  keyTakeaways     String?
-  versionLabel     String?
-  prerequisites    String?
-  createdAt        DateTime       @default(now())
-  updatedAt        DateTime       @updatedAt
+  id              String         @id @default(cuid())
+  title           String
+  slug            String         @unique
+  excerpt         String
+  content         String
+  category        String
+  assetType       String         @default("ARTICLE")
+  tags            String         @default("[]")
+  authorName      String
+  authorRole      String?
+  authorAvatarUrl String?
+  coverImageUrl   String?
+  pdfFileName     String?
+  readTimeMinutes Int            @default(5)
+  status          ResourceStatus @default(DRAFT)
+  publishedAt     DateTime?
+  seoTitle        String?
+  seoDescription  String?
+  featured        Boolean        @default(false)
+  difficulty      String?
+  audience        String?
+  keyTakeaways    String?
+  versionLabel    String?
+  prerequisites   String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  externalUrl String?
+  downloadUrl String?
 
   @@index([status])
   @@index([slug])
@@ -137,8 +113,7 @@ model Admin {
   email     String   @unique
   password  String
   name      String?
-  // Update this line:
-  role      Role     @default(ADMIN) 
+  role      Role     @default(ADMIN)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -149,7 +124,7 @@ model ClientSubmission {
   email            String
   subject          String
   phone            String
-  status           String   @default("NEW") // NEW | READ
+  status           String   @default("NEW")
   message          String
   submittedAtLabel String?
   createdAt        DateTime @default(now())
@@ -159,12 +134,37 @@ model ClientSubmission {
 }
 
 model SavedEmailDownload {
-  id             String   @id @default(cuid())
-  email          String
-  resourceName   String
-  resourceSlug   String
-  downloadedAt   DateTime @default(now())
+  id           String   @id @default(cuid())
+  email        String
+  resourceName String
+  resourceSlug String
+  downloadedAt DateTime @default(now())
 
   @@index([email])
   @@index([downloadedAt])
+}
+
+enum ProjectStatus {
+  LIVE
+  IN_PROGRESS
+  STALLED
+  ARCHIVED
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+}
+
+enum BlogStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+}
+
+enum ResourceStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
 }

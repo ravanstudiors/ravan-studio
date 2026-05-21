@@ -100,14 +100,6 @@
             <dl class="space-y-3 text-sm">
               <dt class="font-bold uppercase tracking-wider text-on-surface-variant">Author</dt>
               <dd><%= resource.authorName %><%= resource.authorRole ? ' — ' + resource.authorRole : '' %></dd>
-              <dt class="font-bold uppercase tracking-wider text-on-surface-variant">Audience</dt>
-              <dd class="text-on-surface-variant"><%= resource.audience || '—' %></dd>
-              <dt class="font-bold uppercase tracking-wider text-on-surface-variant">Difficulty</dt>
-              <dd class="text-on-surface-variant"><%= resource.difficulty || '—' %></dd>
-              <dt class="font-bold uppercase tracking-wider text-on-surface-variant">Prerequisites</dt>
-              <dd class="text-on-surface-variant"><%= resource.prerequisites || '—' %></dd>
-              <dt class="font-bold uppercase tracking-wider text-on-surface-variant">Read time</dt>
-              <dd><%= resource.readTimeMinutes %> minutes</dd>
               <dt class="font-bold uppercase tracking-wider text-on-surface-variant">Tags</dt>
               <dd class="flex flex-wrap gap-1">
                 <% (resource.tagsList || []).forEach((t) => { %>
@@ -115,12 +107,6 @@
                 <% }) %>
               </dd>
             </dl>
-          </div>
-
-          <div class="rounded-xl bg-surface-container-low p-6 text-sm">
-            <h3 class="mb-2 font-bold uppercase tracking-wider text-on-surface-variant">SEO preview</h3>
-            <p class="font-semibold text-primary"><%= resource.seoTitle || resource.title %></p>
-            <p class="mt-2 text-on-surface-variant"><%= resource.seoDescription || resource.excerpt %></p>
           </div>
         </aside>
       </div>

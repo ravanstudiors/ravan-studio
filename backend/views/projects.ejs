@@ -260,19 +260,11 @@
         }
       </script>
 
-      <div class="mt-16 flex items-center justify-center gap-4">
-        <button class="flex h-10 w-10 items-center justify-center rounded-full bg-surface-container-low text-on-surface-variant transition-colors hover:bg-surface-container-high">
-          <span class="material-symbols-outlined">chevron_left</span>
-        </button>
-        <div class="flex gap-2">
-          <button class="flex h-10 w-10 items-center justify-center rounded-full bg-primary font-bold text-white">1</button>
-          <button class="flex h-10 w-10 items-center justify-center rounded-full font-medium transition-colors hover:bg-surface-container-low">2</button>
-          <button class="flex h-10 w-10 items-center justify-center rounded-full font-medium transition-colors hover:bg-surface-container-low">3</button>
-        </div>
-        <button class="flex h-10 w-10 items-center justify-center rounded-full bg-surface-container-low text-on-surface-variant transition-colors hover:bg-surface-container-high">
-          <span class="material-symbols-outlined">chevron_right</span>
-        </button>
-      </div>
+      <%- include('partials/pagination', { 
+        pagination,
+        baseUrl: '/projects',
+        activeTab: activeTab
+      }) %>
     </main>
   </body>
 </html>

@@ -202,19 +202,31 @@ function applyUploadedImages(req, defaults) {
 
 router.get('/', async (req, res) => {
   try {
-    const dbProjects = await prisma.project.findMany({
-      orderBy: { createdAt: 'desc' }
-    });
-    const allProjects = dbProjects.map(mapDbProjectToView);
-    const featuredProjects = dbProjects
-      .filter(p => p.status === 'LIVE')
-      .map(mapDbProjectToView);
-    const archivedProjects = dbProjects
-      .filter(p => p.status === 'ARCHIVED')
-      .map(mapDbProjectToView);
-
+    const pageSize = 6;
+    const rawPage = Number.parseInt(req.query.page, 10);
+    const currentPage = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
+    
     const url = require('url');
     const activeTab = (url.parse(req.url, true).query.tab || 'All Projects');
+
+    // Get all projects for featured/archived/table views
+    const allDbProjects = await prisma.project.findMany({
+      orderBy: { createdAt: 'desc' }
+    });
+
+    // Get paginated projects for "All Projects" tab
+    const totalProjects = allDbProjects.length;
+    const totalPages = Math.max(1, Math.ceil(totalProjects / pageSize));
+    const safePage = Math.min(currentPage, totalPages);
+    const skip = (safePage - 1) * pageSize;
+    
+    const paginatedDbProjects = allDbProjects.slice(skip, skip + pageSize);
+
+    // Map projects
+    const allProjects = paginatedDbProjects.map(mapDbProjectToView);
+    const allProjectsForFiltering = allDbProjects.map(mapDbProjectToView);
+    const featuredProjects = allProjectsForFiltering.filter(p => p.statusTone === 'live');
+    const archivedProjects = allProjectsForFiltering.filter(p => p.statusTone === 'stalled');
 
     res.render('projects', {
       pageTitle: 'Project Command',
@@ -223,7 +235,11 @@ router.get('/', async (req, res) => {
       archivedProjects,
       tabs,
       navigationItems: getNavigationItems('/projects', req.session.role),
-      activeTab
+      activeTab,
+      pagination: {
+        currentPage: safePage,
+        totalPages
+      }
     });
   } catch (error) {
     console.error('Failed to load projects:', error);

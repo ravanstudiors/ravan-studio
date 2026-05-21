@@ -108,12 +108,28 @@ async function ensureSeedServices() {
 
 router.get('/', async (req, res) => {
   try {
+    const pageSize = 6;
+    const rawPage = Number.parseInt(req.query.page, 10);
+    const currentPage = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
+
     await ensureSeedServices();
-    const services = await prisma.service.findMany({ orderBy: { createdAt: 'asc' } });
+    const allServices = await prisma.service.findMany({ orderBy: { createdAt: 'asc' } });
+
+    const totalServices = allServices.length;
+    const totalPages = Math.max(1, Math.ceil(totalServices / pageSize));
+    const safePage = Math.min(currentPage, totalPages);
+    const skip = (safePage - 1) * pageSize;
+
+    const services = allServices.slice(skip, skip + pageSize);
+
     return res.render('services', {
       pageTitle: 'Service Inventory',
       navigationItems: getNavigationItems('/services', req.session.role),
-      services: services.map((s) => ({ ...s, image: s.imageUrl || defaultImage }))
+      services: services.map((s) => ({ ...s, image: s.imageUrl || defaultImage })),
+      pagination: {
+        currentPage: safePage,
+        totalPages
+      }
     });
   } catch (error) {
     console.error('Failed to load services:', error);

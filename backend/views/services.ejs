@@ -120,6 +120,11 @@
           </article>
         <% }) %>
       </div>
+
+      <%- include('partials/pagination', { 
+        pagination,
+        baseUrl: '/services'
+      }) %>
     </main>
 
     <script>

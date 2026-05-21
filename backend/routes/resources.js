@@ -228,13 +228,7 @@ async function uniqueResourceSlug(desiredSlug, excludeId = null) {
   }
 }
 
-async function ensureSeedResources() {
-  const n = await prisma.resource.count();
-  if (n > 0) return;
-  for (const row of seedResources) {
-    await prisma.resource.create({ data: row });
-  }
-}
+
 
 function mapResourceDetail(r, options = {}) {
   const plain = { ...r };
@@ -250,21 +244,30 @@ function mapResourceDetail(r, options = {}) {
 
 router.get("/", async (req, res) => {
   try {
-    await ensureSeedResources();
-    const [rows, publishedCount, draftCount, featuredCount] = await Promise.all([
+    const pageSize = 6;
+    const rawPage = Number.parseInt(req.query.page, 10);
+    const currentPage = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
+
+    const [allRows, publishedCount, draftCount, featuredCount] = await Promise.all([
       prisma.resource.findMany({ orderBy: { updatedAt: "desc" } }),
       prisma.resource.count({ where: { status: "PUBLISHED" } }),
       prisma.resource.count({ where: { status: "DRAFT" } }),
       prisma.resource.count({ where: { featured: true } }),
     ]);
 
+    const totalResources = allRows.length;
+    const totalPages = Math.max(1, Math.ceil(totalResources / pageSize));
+    const safePage = Math.min(currentPage, totalPages);
+    const skip = (safePage - 1) * pageSize;
+
+    const rows = allRows.slice(skip, skip + pageSize);
     const resources = rows.map((r) => mapResourceDetail(r));
-    const total = rows.length;
+    const total = totalResources;
     const avgRead =
       total === 0
         ? 0
         : Math.round(
-            rows.reduce((s, x) => s + x.readTimeMinutes, 0) / total,
+            allRows.reduce((s, x) => s + x.readTimeMinutes, 0) / total,
           );
 
     return res.render("resources", {
@@ -278,6 +281,10 @@ router.get("/", async (req, res) => {
         featured: featuredCount,
         avgReadTime: avgRead,
       },
+      pagination: {
+        currentPage: safePage,
+        totalPages
+      }
     });
   } catch (e) {
     console.error(e);
@@ -295,41 +302,49 @@ router.get("/new", (req, res) => {
   });
 });
 
-router.get("/:slug/edit", async (req, res) => {
-  try {
-    await ensureSeedResources();
-    const r = await prisma.resource.findUnique({ where: { slug: req.params.slug } });
-    if (!r) return res.status(404).send("Resource not found.");
-    const tagsCsv = parseTagsJson(r.tags).join(", ");
-
-    return res.render("resource-form", {
-      pageTitle: `Edit · ${r.title}`,
-      navigationItems: getNavigationItems("/resources", req.session.role),
-      resource: { ...mapResourceDetail(r), tagsCsv },
-      formAction: `/resources/${r.slug}/edit`,
-      submitLabel: "Save changes",
-    });
-  } catch (e) {
-    console.error(e);
-    return res.status(500).send("Failed to load edit form.");
-  }
-});
-
+// GET view resource detail page
 router.get("/:slug", async (req, res) => {
   try {
-    await ensureSeedResources();
-    const r = await prisma.resource.findUnique({ where: { slug: req.params.slug } });
-    if (!r) return res.status(404).send("Resource not found.");
+    const decodedSlug = decodeURIComponent(req.params.slug);
+    const resource = await prisma.resource.findUnique({ where: { slug: decodedSlug } });
+    if (!resource) {
+      return res.status(404).render("error", { message: "Resource not found" });
+    }
     return res.render("resource-detail", {
-      pageTitle: r.title,
+      pageTitle: resource.title,
       navigationItems: getNavigationItems("/resources", req.session.role),
-      resource: mapResourceDetail(r, { previewContent: true }),
+      resource: mapResourceDetail(resource),
     });
   } catch (e) {
     console.error(e);
     return res.status(500).send("Failed to load resource.");
   }
 });
+
+// GET edit resource form
+router.get("/:slug/edit", async (req, res) => {
+  try {
+    const decodedSlug = decodeURIComponent(req.params.slug);
+    const resource = await prisma.resource.findUnique({ where: { slug: decodedSlug } });
+    if (!resource) {
+      return res.status(404).render("error", { message: "Resource not found" });
+    }
+    return res.render("resource-form", {
+      pageTitle: `Edit "${resource.title}"`,
+      navigationItems: getNavigationItems("/resources", req.session.role),
+      resource: mapResourceDetail(resource),
+      formAction: `/resources/${resource.slug}/edit`,
+      submitLabel: "Update resource",
+    });
+  } catch (e) {
+    console.error(e);
+    return res.status(500).send("Failed to load resource.");
+  }
+});
+
+
+
+
 
 function readBody(req, existing = null) {
   const b = req.body;

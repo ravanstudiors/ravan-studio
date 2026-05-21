@@ -134,6 +134,11 @@
       <% if (resources.length === 0) { %>
       <div class="rounded-xl border border-dashed border-outline-variant/40 p-12 text-center text-on-surface-variant">No resources yet. Create one to start.</div>
       <% } %>
+
+      <%- include('partials/pagination', { 
+        pagination,
+        baseUrl: '/resources'
+      }) %>
     </main>
     <script>
       function toggleProfileDropdown() {

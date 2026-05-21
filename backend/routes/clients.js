@@ -18,46 +18,6 @@ function getNavigationItems(currentPath, userRole) {
 
 const router = express.Router();
 
-const seedSubmissions = [
-  {
-    name: "David Miller",
-    email: "david.m@nexus-corp.net",
-    subject: "E-commerce Integration Inquiry",
-    phone: "+1 (555) 902-1134",
-    status: "NEW",
-    message:
-      "We need help connecting our storefront, inventory sync, and CRM into one consistent workflow before Q1.",
-    submittedAtLabel: "Today, 11:14 AM",
-  },
-  {
-    name: "Sophia Grant",
-    email: "s.grant@creative-studio.io",
-    subject: "Partnership Opportunity",
-    phone: "+1 (555) 441-2290",
-    status: "READ",
-    message:
-      "We would like to explore a design and development partnership for a set of client launches in the next quarter.",
-    submittedAtLabel: "Yesterday, 3:42 PM",
-  },
-  {
-    name: "Julian Voss",
-    email: "voss@green-tech.de",
-    subject: "Sustainable Web Solutions",
-    phone: "+49 30 123456",
-    status: "READ",
-    message:
-      "Our company is searching for a team that can redesign our digital presence around sustainability goals and performance.",
-    submittedAtLabel: "Oct 23, 9:08 AM",
-  },
-];
-
-async function ensureSeedSubmissions() {
-  const submissionsCount = await prisma.clientSubmission.count();
-  if (submissionsCount === 0) {
-    await prisma.clientSubmission.createMany({ data: seedSubmissions });
-  }
-}
-
 function mapSubmissionRow(s) {
   return {
     id: s.id,
@@ -76,7 +36,6 @@ function mapSubmissionRow(s) {
 
 router.get("/", async (req, res) => {
   try {
-    await ensureSeedSubmissions();
     const [submissions, savedEmails] = await Promise.all([
       prisma.clientSubmission.findMany({ orderBy: { createdAt: "desc" } }),
       prisma.savedEmailDownload.findMany({ orderBy: { downloadedAt: "desc" } }),
@@ -120,7 +79,6 @@ router.post("/submissions/delete", async (req, res) => {
 
 router.get("/submissions/:id", async (req, res) => {
   try {
-    await ensureSeedSubmissions();
     const submission = await prisma.clientSubmission.findUnique({
       where: { id: String(req.params.id || "") },
     });
@@ -149,7 +107,11 @@ router.get("/submissions/:id", async (req, res) => {
 
 router.post("/submissions/:id/read", async (req, res) => {
   const id = String(req.params.id || "");
-  await prisma.clientSubmission.update({ where: { id }, data: { status: "READ" } });
+  try {
+    await prisma.clientSubmission.update({ where: { id }, data: { status: "READ" } });
+  } catch (error) {
+    console.error("Failed to mark submission as read:", error);
+  }
   return res.redirect(`/clients/submissions/${encodeURIComponent(id)}`);
 });
 

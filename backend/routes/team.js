@@ -124,15 +124,30 @@ function mapMember(member) {
 
 router.get('/', async (req, res) => {
   try {
+    const pageSize = 6;
+    const rawPage = Number.parseInt(req.query.page, 10);
+    const currentPage = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
+
     await ensureSeedTeamMembers();
-    const members = await prisma.teamMember.findMany({
+    const allMembers = await prisma.teamMember.findMany({
       orderBy: [{ highlighted: 'desc' }, { createdAt: 'asc' }]
     });
+
+    const totalMembers = allMembers.length;
+    const totalPages = Math.max(1, Math.ceil(totalMembers / pageSize));
+    const safePage = Math.min(currentPage, totalPages);
+    const skip = (safePage - 1) * pageSize;
+
+    const members = allMembers.slice(skip, skip + pageSize);
 
     return res.render('team', {
       pageTitle: 'Team Collective',
       navigationItems: getNavigationItems('/team', req.session.role),
-      teamMembers: members.map(mapMember)
+      teamMembers: members.map(mapMember),
+      pagination: {
+        currentPage: safePage,
+        totalPages
+      }
     });
   } catch (error) {
     console.error('Failed to load team members:', error);

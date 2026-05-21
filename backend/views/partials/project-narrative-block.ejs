@@ -1,9 +1,17 @@
 <% const safeVal = typeof value !== 'undefined' && value !== null ? value : ''; %>
+<% const charLimit = fieldName === 'introduction' ? 50 : null; %>
 <div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-8">
   <div class="absolute bottom-0 left-0 top-0 w-1 bg-[#ffba25]"></div>
-  <h3 class="mb-6 flex items-center gap-2 text-lg font-bold text-[#151c22]">
-    <span class="material-symbols-outlined text-[#0b5f8c]">article</span>
-    <%= title %>
+  <h3 class="mb-6 flex items-center justify-between gap-2">
+    <span class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-[#0b5f8c]">article</span>
+      <span class="text-lg font-bold text-[#151c22]"><%= title %></span>
+    </span>
+    <% if (charLimit) { %>
+      <span id="charCount-<%= fieldName %>" class="text-sm font-semibold text-slate-500">
+        <span class="char-current">0</span> / <span class="char-limit"><%= charLimit %></span>
+      </span>
+    <% } %>
   </h3>
   <div class="flex flex-col overflow-hidden rounded-xl border border-outline-variant/20 bg-white">
     <%- include('./rich-text-toolbar', { section }) %>
@@ -12,8 +20,74 @@
       contenteditable="true"
       id="projectSection<%= section %>-editor"
       data-section="<%= section %>"
+      data-field-name="<%= fieldName %>"
+      data-char-limit="<%= charLimit || '' %>"
       style="white-space: pre-wrap; word-wrap: break-word; outline: none; font-size: 15px; line-height: 1.6;"
     ></div>
   </div>
   <input type="hidden" name="<%= fieldName %>" id="projectSection<%= section %>-input" value="<%= safeVal %>" />
+  <% if (charLimit) { %>
+    <p class="mt-2 text-xs text-slate-400">
+      Maximum <strong><%= charLimit %></strong> characters for <%= title.toLowerCase() %>
+    </p>
+  <% } %>
 </div>
+
+<script>
+  // Character limit and countdown for introduction field
+  (function() {
+    const editor = document.getElementById('projectSection<%= section %>-editor');
+    const input = document.getElementById('projectSection<%= section %>-input');
+    const charCountEl = document.getElementById('charCount-<%= fieldName %>');
+    const charLimit = <%= charLimit || 'null' %>;
+
+    if (!editor || !charLimit) return;
+
+    // Initialize with existing content
+    const plainText = input.value.replace(/<[^>]*>/g, '').trim();
+    editor.textContent = plainText;
+    updateCharCount();
+
+    // Update character count on input
+    editor.addEventListener('input', function() {
+      updateCharCount();
+    });
+
+    function updateCharCount() {
+      const text = editor.textContent;
+      const charCount = text.length;
+      
+      if (charCountEl) {
+        const charCurrentEl = charCountEl.querySelector('.char-current');
+        if (charCurrentEl) {
+          charCurrentEl.textContent = charCount;
+          
+          // Change color based on limit
+          if (charCount >= charLimit) {
+            charCountEl.style.color = '#dc2626'; // red
+            charCountEl.style.fontWeight = 'bold';
+          } else if (charCount >= charLimit * 0.8) {
+            charCountEl.style.color = '#ea580c'; // orange
+          } else {
+            charCountEl.style.color = '#64748b'; // slate
+          }
+        }
+      }
+
+      // Enforce limit - remove excess characters
+      if (charCount > charLimit) {
+        editor.textContent = text.substring(0, charLimit);
+        // Move cursor to end
+        const range = document.createRange();
+        const sel = window.getSelection();
+        range.selectNodeContents(editor);
+        range.collapse(false);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+
+      // Update hidden input
+      input.value = editor.textContent;
+    }
+  })();
+</script>

@@ -183,6 +183,11 @@
             <a href="/team/new" class="mt-4 text-[0.6875rem] font-extrabold uppercase tracking-widest text-primary transition-colors hover:text-primary-container">Send Invitation</a>
           </article>
         </div>
+
+        <%- include('partials/pagination', { 
+          pagination,
+          baseUrl: '/team'
+        }) %>
       </section>
     </main>
 

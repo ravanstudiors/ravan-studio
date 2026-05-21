@@ -173,13 +173,13 @@
               <div class="w-full aspect-[21/9] bg-surface-container-high rounded-xl overflow-hidden editorial-shadow">
                 <img 
                   alt="Project Cover" 
-                  class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" 
+                  class="w-full h-full object-cover transition-all duration-700" 
                   src="<%= project.image %>"
                 />
               </div>
 
-              <!-- Case study sections -->
-              <div class="space-y-10">
+              <!-- Case study sections - All together in one div -->
+              <div class="rounded-xl bg-surface-container-lowest p-10 editorial-shadow space-y-8">
                 <% const narrativeSections = [
                   { title: 'Introduction', body: project.introduction },
                   { title: 'Challenge and Approach', body: project.challengeApproach },
@@ -188,8 +188,8 @@
                 ]; %>
                 <% narrativeSections.forEach(function(sec) { %>
                   <% if (sec.body && String(sec.body).trim()) { %>
-                    <div class="rounded-xl bg-surface-container-lowest p-10 editorial-shadow">
-                      <h3 class="mb-6 text-2xl font-black tracking-tight text-on-surface"><%= sec.title %></h3>
+                    <div class="border-b border-outline-variant/20 pb-8 last:border-b-0 last:pb-0">
+                      <h3 class="mb-4 text-xl font-black tracking-tight text-on-surface"><%= sec.title %></h3>
                       <div class="prose prose-slate max-w-none space-y-4 whitespace-pre-wrap text-on-surface-variant leading-relaxed [&_a]:text-primary [&_h1]:text-on-surface [&_h2]:text-on-surface"><%- sec.body %></div>
                     </div>
                   <% } %>
@@ -233,15 +233,6 @@
                 <h4 class="text-xs font-black uppercase tracking-widest text-on-surface">Project Controls</h4>
               </div>
               <div class="space-y-5">
-                <div class="flex items-center justify-between">
-                  <div class="space-y-0.5">
-                    <p class="text-sm font-bold">Visibility</p>
-                    <p class="text-[10px] text-on-surface-variant uppercase tracking-tight">Public on web</p>
-                  </div>
-                  <div class="w-12 h-6 bg-primary rounded-full relative px-1 flex items-center justify-end">
-                    <div class="w-4 h-4 bg-white rounded-full"></div>
-                  </div>
-                </div>
                 <div class="space-y-1.5">
                   <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Project Date</label>
                   <div class="relative">

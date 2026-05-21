@@ -267,6 +267,25 @@
               </p>
             </section>
 
+            <section class="rounded-xl bg-surface-container-lowest p-6">
+              <h3 class="mb-4 text-sm font-bold tracking-tight">Post Settings</h3>
+              <div class="space-y-4">
+                <div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg">
+                  <input 
+                    type="checkbox" 
+                    name="featured" 
+                    id="featured-checkbox" 
+                    class="w-4 h-4 rounded border-outline-variant/30 focus:ring-2 focus:ring-primary/20" 
+                    <%= blog && blog.featured ? 'checked' : '' %>
+                  />
+                  <div class="flex-1">
+                    <label for="featured-checkbox" class="text-sm font-bold text-on-surface cursor-pointer">Featured Post</label>
+                    <p class="text-[10px] text-on-surface-variant mt-0.5">Display this post on the blog homepage</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
             <section class="space-y-6 rounded-xl bg-surface-container-lowest p-6">
               <h3 class="mb-4 text-sm font-bold tracking-tight">Additional Images (Optional)</h3>
               <p class="text-[10px] text-on-surface-variant mb-4">Upload up to 3 additional images for your blog detail page. Leave blank to skip.</p>
