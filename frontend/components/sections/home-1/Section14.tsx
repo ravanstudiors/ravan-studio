@@ -118,13 +118,13 @@ export default function Section_HowWeWork() {
               data-fade-from="bottom"
               data-ease="bounce"
             >
-              <Link className="at-btn-circle" href="/services-1">
+              <Link className="at-btn-circle" href="/services">
                 {ARROW_SVG}
               </Link>
-              <Link className="at-btn z-index-1" href="/services-1">
+              <Link className="at-btn z-index-1" href="/services">
                 Check Our Services
               </Link>
-              <Link className="at-btn-circle" href="/services-1">
+              <Link className="at-btn-circle" href="/services">
                 {ARROW_SVG}
               </Link>
             </div>

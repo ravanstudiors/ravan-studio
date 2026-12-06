@@ -9,6 +9,7 @@ import {
   IconTrendingUp,
   IconWorld,
 } from "@tabler/icons-react";
+import { FaWhatsapp } from "react-icons/fa6";
 
 const ICONS = [
   { icon: IconBulb, label: "Strategy" },
@@ -79,6 +80,8 @@ function SocialGrid() {
         <li key={item.label}>
           <a
             href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
             className="at-offcanvas-social__link"
             aria-label={item.ariaLabel}
           >
@@ -114,23 +117,23 @@ export default function SideBarServer() {
           <div className="at-offcanvas-top d-flex align-items-center justify-content-between">
             <div className="at-offcanvas-logo">
               <Link href="/">
- <Image
-                                  // src="/assets/imgs/pages/homepage/mailLight.png"
-                                  src="/assets/imgs/template/logo/favicon.webp"
-                                  width={25}
-                                  height={25}
-                                  className="img-light"
-                                  alt="logo"
-                                />
-                                {/* Dark mode image */}
-                                <Image
-                                  src="/assets/imgs/template/logo/favicon-dark.webp"
-                                  // src="/assets/imgs/pages/homepage/mailDark-2.png"
-                                  width={25}
-                                  height={25}
-                                  className="img-dark"
-                                  alt="logo"
-                                />
+                <Image
+                  // src="/assets/imgs/pages/homepage/mailLight.png"
+                  src="/assets/imgs/template/logo/favicon.webp"
+                  width={25}
+                  height={25}
+                  className="img-light"
+                  alt="logo"
+                />
+                {/* Dark mode image */}
+                <Image
+                  src="/assets/imgs/template/logo/favicon-dark.webp"
+                  // src="/assets/imgs/pages/homepage/mailDark-2.png"
+                  width={25}
+                  height={25}
+                  className="img-dark"
+                  alt="logo"
+                />
                 <h6 className="fw-700 fz-24 mb-0">Ravan Studio</h6>
               </Link>
             </div>
@@ -168,15 +171,12 @@ export default function SideBarServer() {
                     flexDirection: "column",
                     alignItems: "center",
                     justifyContent: "center",
-                    gap: "3px",
+                    gap: "2px",
                     backgroundColor: "#f0f0f0",
                     color: "#333333",
                   }}
                 >
-                  <Icon size={20} aria-hidden="true" />
-                  <span style={{ fontSize: "9px", letterSpacing: "0.03em" }}>
-                    {label}
-                  </span>
+                  <Icon size={26} aria-hidden="true" />
                 </div>
               ))}
             </div>
@@ -185,12 +185,18 @@ export default function SideBarServer() {
             <h5 className="at-offcanvas-title sm">Get in touch</h5>
             <ul>
               <li>
-                <a className="fz-font-lg" href="tel:(212) 555-7398">
-                  (212) 555-7398
+                <a
+                  className="fz-font-lg d-inline-flex align-items-center gap-2"
+                  href="https://wa.me/923138618778"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaWhatsapp size={18} aria-hidden />
+                  +923138618778
                 </a>
               </li>
               <li>
-                <a className="fz-font-lg" href="mailto:hello@orisa.com">
+                <a className="fz-font-lg" href="mailto:info@ravan.studio">
                   info@ravan.studio
                 </a>
               </li>

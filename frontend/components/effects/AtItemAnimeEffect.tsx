@@ -8,6 +8,9 @@ type Killable = { kill?: () => void };
 /**
  * GSAP ScrollTrigger: each `.at-item-anime-area` scroll-scrubs `.at-item-anime.marque` **inside that area only**
  * so portfolio detail sliders work after navigation and coexist with other pages.
+ *
+ * Slides inside `.about-me-slider-active` are skipped so Swiper drag/loop transforms stay intact.
+ * About page uses one wrapper-level `.marque` around the whole slider instead.
  */
 export default function AtItemAnimeEffect() {
     const pathname = usePathname();
@@ -46,9 +49,10 @@ export default function AtItemAnimeEffect() {
 
                 areas.forEach((triggerElement) => {
                     const nodes = triggerElement.querySelectorAll<HTMLElement>(selectorMarqueInside);
-                    if (nodes.length === 0) return;
-
-                    const arr = Array.from(nodes);
+                    const arr = Array.from(nodes).filter(
+                        (node) => !node.closest(".about-me-slider-active")
+                    );
+                    if (arr.length === 0) return;
                     gsap.set(arr, { x: "35%" });
 
                     const tl = gsap.timeline({

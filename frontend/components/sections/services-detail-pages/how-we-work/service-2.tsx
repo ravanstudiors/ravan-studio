@@ -74,17 +74,18 @@ const SCROLL_SVG = (
 // ];
 
 import {
-  FaClipboardList,      // ✅ exists in fa6 (same name!)
-  FaDiagramProject,     // ✅ replaces FaProjectDiagram
-  FaCode,               // ✅ exists in fa6 (same name!)
-  FaFileLines,          // ✅ replaces FaFileAlt
+  FaClipboardList, // ✅ exists in fa6 (same name!)
+  FaDiagramProject, // ✅ replaces FaProjectDiagram
+  FaCode, // ✅ exists in fa6 (same name!)
+  FaFileLines, // ✅ replaces FaFileAlt
 } from "react-icons/fa6";
 
 export const STEPS = [
   {
     num: "01",
     title: "Scope",
-    description: "Requirements, data models, and API contracts defined upfront.",
+    description:
+      "Requirements, data models, and API contracts defined upfront.",
     icon: FaClipboardList,
     cardClass:
       "at-service-card hover-up card-1 no-before rounded-2 overflow-hidden p-relative bg-neutral-0 z-index-3",

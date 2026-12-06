@@ -38,7 +38,7 @@ const SCROLL_SVG = (
 
 import {
   FaLightbulb,
- FaCompassDrafting,
+  FaCompassDrafting,
   FaHammer,
   FaRocket,
 } from "react-icons/fa6";
@@ -56,7 +56,7 @@ export const STEPS = [
     num: "02",
     title: "Architect",
     description: "Sitemap, wireframes, and tech stack agreed before build.",
-    icon:  FaCompassDrafting,
+    icon: FaCompassDrafting,
     cardClass:
       "at-service-card hover-up card-2 rounded-2 overflow-hidden p-relative bg-neutral-0",
   },

@@ -98,34 +98,38 @@ export default function Section11({ classList = "" }: { classList?: string }) {
           <div className="col-lg-5 order-2 order-lg-1">
             <div className="alt-faq-title-wrap mb-40">
               <div className="rounded-4 overflow-hidden anim-zoomin faq-img-wrap">
-                {/* Light mode image */}
-                <Image
-                  src="/assets/imgs/pages/servicespage/img-21-1.webp"
-                  width={600}
-                  height={700}
-                  className="w-100 img-dark"
-                  alt="orisa"
-                />
-                {/* Dark mode image */}
-                <Image
-                  src="/assets/imgs/pages/servicespage/img-21-2.webp"
-                  width={600}
-                  height={700}
-                  className="w-100 img-light"
-                  alt="orisa"
-                />
+                <div className="img-dark">
+                  <Image
+                    src="/assets/imgs/pages/servicespage/img-21-1.webp"
+                    width={1024}
+                    height={1024}
+                    className="w-100"
+                    style={{ width: "100%", height: "auto" }}
+                    alt="orisa"
+                  />
+                </div>
+                <div className="img-light">
+                  <Image
+                    src="/assets/imgs/pages/servicespage/img-21-2.webp"
+                    width={2048}
+                    height={2048}
+                    className="w-100"
+                    style={{ width: "100%", height: "auto" }}
+                    alt="orisa"
+                  />
+                </div>
               </div>
               <h6 className="mb-15 pt-50">Still no luck? We can help!</h6>
               <p className="at-faq-dec mb-35">Let us know how we can assist</p>
 
               <div className="at-btn-group at_fade_anim">
-                <Link className="at-btn-circle" href="/contact-1">
+                <Link className="at-btn-circle" href="/contact">
                   {BTN_CIRCLE_ARROW_SVG}
                 </Link>
-                <Link className="at-btn z-index-1" href="/contact-1">
+                <Link className="at-btn z-index-1" href="/contact">
                   Contact Us
                 </Link>
-                <Link className="at-btn-circle" href="/contact-1">
+                <Link className="at-btn-circle" href="/contact">
                   {BTN_CIRCLE_ARROW_SVG}
                 </Link>
               </div>

@@ -7,7 +7,7 @@ interface PaginationProps {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
-  /** Optional base path for links (e.g. "/archive-1"). If not set, uses "#" with onClick only. */
+  /** Optional base path for links (e.g. "/blog"). If not set, uses "#" with onClick only. */
   basePath?: string;
 }
 

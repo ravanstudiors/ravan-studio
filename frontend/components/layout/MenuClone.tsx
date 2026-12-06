@@ -83,7 +83,8 @@ export default function MenuClone() {
         const isOpen = li.classList.contains("active");
         li.classList.toggle("active");
         const menuCloseBtn = li.querySelector("button.at-menu-close");
-        if (menuCloseBtn) menuCloseBtn.setAttribute("aria-expanded", String(!isOpen));
+        if (menuCloseBtn)
+          menuCloseBtn.setAttribute("aria-expanded", String(!isOpen));
         if (isOpen) {
           slideUp(sub);
         } else {
@@ -102,7 +103,9 @@ export default function MenuClone() {
         const link =
           target.closest(".has-dropdown > a") ||
           target.closest("li.has-dropdown ul li.menu-item-has-children > a");
-        const li = (btn?.parentElement || link?.closest("li.has-dropdown") || link?.closest("li")) as Element | null;
+        const li = (btn?.parentElement ||
+          link?.closest("li.has-dropdown") ||
+          link?.closest("li")) as Element | null;
         if (!li) return;
         const sub = li.querySelector(".at-submenu");
         if (!sub) return;

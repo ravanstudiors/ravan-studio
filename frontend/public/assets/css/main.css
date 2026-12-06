@@ -103,6 +103,18 @@ li,
   border-bottom-right-radius: 16px;
   border-bottom-left-radius: 16px;
   padding: 3px 0;
+  width: auto;
+}
+
+.topbar .container {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 1400px) {
+  .topbar .container {
+    max-width: min(100%, 1750px);
+  }
 }
 
 .category-tag {
@@ -265,11 +277,34 @@ li,
 }
 
 .page-loader .page-loader-logo {
-  display: inline;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translateX(-50%) translateY(-50%);
+  width: max-content;
+  min-width: 0;
+  z-index: 2;
+  color: #fff;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.page-loader .page-loader-logo img {
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px;
+  object-fit: contain;
+  display: block;
+}
+
+.ravan-footer-logo-mark {
+  object-fit: contain;
+  display: block;
 }
 
 .bar {
@@ -1058,7 +1093,7 @@ li,
   --at-grey-3: #b6bcc6;
   --at-grey-4: #f6f6f6;
   --at-grey-5: #d7cdcd;
-  --at-theme-primary: #F0460E;
+  --at-theme-primary:  #F4AF00;
   --at-gradient-primary: linear-gradient(90deg, #a020f0 0%, #00ffd1 100%);
 }
 
@@ -1169,6 +1204,75 @@ h6,
     width: 50% !important;
   }
 }
+/* Blog / rich-text article body typography.
+   The h1-h6 rules above are sized for hero sections (70-84px) — far too
+   large for headings inside a paragraph of body text. Scope a sane,
+   visually distinct scale to rendered article content specifically. */
+.blog-article-content h1,
+.blog-article-content h2,
+.blog-article-content h3,
+.blog-article-content h4,
+.blog-article-content h5,
+.blog-article-content h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--at-neutral-900);
+  margin-top: 40px;
+  margin-bottom: 16px;
+}
+.blog-article-content > *:first-child {
+  margin-top: 0;
+}
+.blog-article-content h1 {
+  font-size: 36px;
+}
+.blog-article-content h2 {
+  font-size: 30px;
+}
+.blog-article-content h3 {
+  font-size: 24px;
+}
+.blog-article-content h4 {
+  font-size: 20px;
+}
+.blog-article-content h5 {
+  font-size: 18px;
+}
+.blog-article-content h6 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.blog-article-content p,
+.blog-article-content div {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--at-neutral-500);
+}
+.blog-article-content ul,
+.blog-article-content ol {
+  margin-bottom: 20px;
+  padding-left: 24px;
+}
+.blog-article-content li {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+.blog-article-content blockquote {
+  border-left: 3px solid var(--at-neutral-900);
+  padding-left: 20px;
+  margin: 30px 0;
+  font-style: italic;
+}
+.blog-article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
 ul {
   margin: 0px;
   padding: 0px;
@@ -3903,6 +4007,7 @@ input[type=color] {
   left: 56px;
   top: 34px;
 }
+
 .at-about-thumb {
   border-radius: 16px;
   overflow: hidden;
@@ -5299,11 +5404,11 @@ input[type=color] {
 /*  sec-1-home-4 (Orisa AI Solutions Hero)
 /*----------------------------------------*/
 .sec-1-home-4-wrap {
-  padding-top: 140px;
+  padding-top: 0;
 }
 @media only screen and (min-width: 576px) and (max-width: 767px), (max-width: 574.98px) {
   .sec-1-home-4-wrap {
-    padding-top: 100px;
+    padding-top: 0;
   }
 }
 .sec-1-home-4-wrap .sec-1-home-4 {
@@ -6988,13 +7093,10 @@ input[type=color] {
   overflow: hidden;
 }
 @media only screen and (max-width: 767.98px) {
-  .alt-faq-title-wrap .faq-img-wrap {
-    height: 220px;
-  }
   .alt-faq-title-wrap .faq-img-wrap img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
   }
 }
 .at-faq-number {
@@ -9045,6 +9147,18 @@ input[type=color] {
   background-color: #1D1D1D;
   border-radius: 50px;
 }
+/* Outline twin of .at-btn — same size/shape/hover-swap wiring, just an
+   unfilled border instead of a solid fill, for a secondary action sitting
+   next to a primary .at-btn (e.g. "Contact us" beside "Go home"). */
+.at-btn--outline {
+  background-color: transparent;
+  color: #1D1D1D;
+  border: 1.5px solid #1D1D1D;
+}
+.at-btn--outline:hover {
+  color: #1D1D1D;
+  background-color: rgba(29, 29, 29, 0.05);
+}
 .at-btn:hover {
   color: #FEFEFE;
 }
@@ -9978,3 +10092,80 @@ body.at-magic-cursor #magic-cursor {
 
 [data-bs-theme="dark"] .img-light { display: none; }
 [data-bs-theme="dark"] .img-dark  { display: block; }
+
+.home-3-section-8__mail {
+  width: min(100%, 260px);
+  margin-left: auto;
+  margin-right: auto;
+}
+.home-3-section-8__mail img {
+  width: 100%;
+  height: auto !important;
+  object-fit: contain;
+}
+
+@media (min-width: 576px) {
+  .home-3-section-8__mail {
+    width: min(100%, 300px);
+  }
+}
+
+@media (min-width: 992px) {
+  .home-3-section-8__col-image {
+    align-self: stretch;
+  }
+
+  .home-3-section-8__mail {
+    width: 90%;
+    max-width: 90%;
+    flex: 0 1 90%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+/* Home: tighter gap between Projects and How We Work on mobile */
+@media (max-width: 991.98px) {
+  .mg-portfolio-area + .how-we-work-section {
+    padding-top: 2.5rem;
+  }
+
+  .mg-portfolio-area:has(+ .how-we-work-section) {
+    padding-bottom: 1.75rem;
+  }
+
+  .mg-portfolio-area:has(+ .how-we-work-section) .mg-portfolio-item-wrap {
+    margin-bottom: 0.75rem;
+  }
+
+  .mg-portfolio-area:has(+ .how-we-work-section) .mg-portfolio-item:last-child {
+    margin-bottom: 1.5rem !important;
+  }
+}
+
+/* ── 404 page illustration ─────────────────────────────────────────────── */
+.notfound-illustration {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  animation: notfound-bob 5s ease-in-out infinite;
+}
+.notfound-illustration__float-a {
+  animation: notfound-bob 4s ease-in-out infinite;
+  transform-origin: center;
+}
+.notfound-illustration__float-b {
+  animation: notfound-bob 4.5s ease-in-out infinite reverse;
+  transform-origin: center;
+}
+@keyframes notfound-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notfound-illustration,
+  .notfound-illustration__float-a,
+  .notfound-illustration__float-b {
+    animation: none;
+  }
+}

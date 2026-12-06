@@ -1,4 +1,5 @@
 import React from "react";
+import Script from "next/script";
 import "@/public/assets/css/vendors/bootstrap.min.css";
 import "@/public/assets/css/vendors/swiper-bundle.min.css";
 import "@/public/assets/css/vendors/nice-select.css";
@@ -19,8 +20,9 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Ravan Studio | Web Development $ Digital Marketing Agency",
-  description: "A web Development and digital markerting agency. We provide various services such as custom web development, e-commerce solutions, Graphic Design, SEO, Integration, and more",
+  metadataBase: new URL("https://ravan.studio"),
+  title: "Ravan Studio | Web Development & Digital Marketing Agency",
+  description: "A web development and digital marketing agency. We provide various services such as custom web development, e-commerce solutions, graphic design, SEO, integration, and more",
 };
 
 export default function RootLayout({
@@ -29,13 +31,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
-        <link
-          href="/assets/css/vendors/font-awesome-pro.css"
-          rel="stylesheet"
-        />
-        <script src="/scripts/theme-init.js" />
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link href="/assets/css/vendors/font-awesome-pro.css" rel="stylesheet" />
+        <Script src="/scripts/theme-init.js" strategy="beforeInteractive" />
       </head>
 
       <body className={dmSans.variable}>

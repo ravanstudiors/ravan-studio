@@ -12,6 +12,7 @@ export type PublishedResourceSummary = {
     coverImageUrl: string;
     hasPdf: boolean;
     publishedAt: string | null;
+    updatedAt: string;
     seoTitle: string | null;
     seoDescription: string | null;
 };

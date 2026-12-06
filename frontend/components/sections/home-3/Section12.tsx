@@ -89,9 +89,7 @@ export default function Section12() {
                   <span
                     className="me-2 text-white d-none d-xl-inline"
                     style={{ fontSize: "12px" }}
-                  >
-                    
-                  </span>
+                  ></span>
                   {ARROW_SUBMIT_SVG}
                 </button>
               </div>

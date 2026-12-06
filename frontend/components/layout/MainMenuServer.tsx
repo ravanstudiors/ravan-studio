@@ -2,32 +2,31 @@ import Link from "next/link";
 import { MainMenuRootList } from "@/components/layout/MobileMenuCloneContext";
 
 export default function MainMenuServer() {
+  return (
+    <MainMenuRootList>
+      <li>
+        <Link href="/">Home</Link>
+      </li>
+      <li>
+        <Link href="/services">Services</Link>
+      </li>
+      <li>
+        <Link href="/portfolio">Portfolio</Link>
+      </li>
+      <li>
+        <Link href="/about">About</Link>
+      </li>
+      <li>
+        <Link href="/blog">Blog</Link>
+      </li>
+      <li>
+        <Link href="/resources">Resources</Link>
+      </li>
+      <li>
+        <Link href="/contact">Contact</Link>
+      </li>
 
-    return (
-      <MainMenuRootList>
-        <li>
-          <Link href="/">Home</Link>
-        </li>
-        <li>
-          <Link href="/services-1">Services</Link>
-        </li>
-        <li>
-          <Link href="portfolio-2">Portfolio</Link>
-        </li>
-        <li>
-          <Link href="/about-1">About</Link>
-        </li>
-        <li>
-          <Link href="/archive-1">Blog</Link>
-        </li>
-        <li>
-          <Link href="/resources">Resources</Link>
-        </li>
-        <li>
-          <Link href="/contact-1">Contact</Link>
-        </li>
-
-        {/* <li className="has-dropdown">
+      {/* <li className="has-dropdown">
                 <Link href="#">Page</Link>
                 <div className="at-submenu submenu at-megamenu">
                     <div className="row">
@@ -40,9 +39,9 @@ export default function MainMenuServer() {
                                     </svg>
                                 </div>
                                 <ul>
-                                    <li><Link href="/about-1">About 01</Link></li>
-                                    <li><Link href="/about-2">About 02</Link></li>
-                                    <li><Link href="/about-3">About 03</Link></li>
+                                    <li><Link href="/about">About 01</Link></li>
+                                    <li><Link href="/about">About 02</Link></li>
+                                    <li><Link href="/about">About 03</Link></li>
                                 </ul>
                             </div>
                         </div>
@@ -55,9 +54,9 @@ export default function MainMenuServer() {
                                     </svg>
                                 </div>
                                 <ul>
-                                    <li><Link href="/services-1">Service 01</Link></li>
-                                    <li><Link href="/services-2">Service 02</Link></li>
-                                    <li><Link href="/services-3">Service 03</Link></li>
+                                    <li><Link href="/services">Service 01</Link></li>
+                                    <li><Link href="/services">Service 02</Link></li>
+                                    <li><Link href="/services">Service 03</Link></li>
                                     <li><Link href="/services-details">Service Details</Link></li>
                                 </ul>
                             </div>
@@ -85,14 +84,14 @@ export default function MainMenuServer() {
             <li className="has-dropdown">
                 <Link href="#">Portfolio</Link>
                 <ul className="at-submenu submenu">
-                    <li><Link href="/portfolio-1">Portfolio 01</Link></li>
-                    <li><Link href="/portfolio-2">Portfolio 02</Link></li>
-                    <li><Link href="/portfolio-3">Portfolio 03</Link></li>
-                    <li><Link href="/portfolio-4">Portfolio 04</Link></li>
-                    <li><Link href="/portfolio-5">Portfolio 05</Link></li>
-                    <li><Link href="/portfolio-6">Portfolio 06</Link></li>
-                    <li><Link href="/portfolio-details-1">Portfolio Details 01</Link></li>
-                    <li><Link href="/portfolio-details-2">Portfolio Details 02</Link></li>
+                    <li><Link href="/portfolio">Portfolio 01</Link></li>
+                    <li><Link href="/portfolio">Portfolio 02</Link></li>
+                    <li><Link href="/portfolio">Portfolio 03</Link></li>
+                    <li><Link href="/portfolio">Portfolio 04</Link></li>
+                    <li><Link href="/portfolio">Portfolio 05</Link></li>
+                    <li><Link href="/portfolio">Portfolio 06</Link></li>
+                    <li><Link href="/portfolio">Portfolio Details 01</Link></li>
+                    <li><Link href="/portfolio">Portfolio Details 02</Link></li>
                 </ul>
             </li>
             <li className="has-dropdown">
@@ -107,20 +106,20 @@ export default function MainMenuServer() {
             <li className="has-dropdown">
                 <Link href="#">News</Link>
                 <ul className="at-submenu submenu">
-                    <li><Link href="/archive-1">Blog 01</Link></li>
-                    <li><Link href="/archive-2">Blog 02</Link></li>
-                    <li><Link href="/archive-3">Blog 03</Link></li>
-                    <li><Link href="/archive-4">Blog 04</Link></li>
+                    <li><Link href="/blog">Blog 01</Link></li>
+                    <li><Link href="/blog">Blog 02</Link></li>
+                    <li><Link href="/blog">Blog 03</Link></li>
+                    <li><Link href="/blog">Blog 04</Link></li>
                     <li><Link href="/blog-details">Post Details</Link></li>
                 </ul>
             </li>
             <li className="has-dropdown">
                 <Link href="#">Contact</Link>
                 <ul className="at-submenu submenu">
-                    <li><Link href="/contact-1">Contact 01</Link></li>
-                    <li><Link href="/contact-2">Contact 02</Link></li>
+                    <li><Link href="/contact">Contact</Link></li>
+                    <li><Link href="/contact">Contact 02</Link></li>
                 </ul>
             </li> */}
-      </MainMenuRootList>
-    );
+    </MainMenuRootList>
+  );
 }

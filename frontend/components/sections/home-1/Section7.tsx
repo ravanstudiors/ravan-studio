@@ -1,6 +1,4 @@
-import Link from "next/link";
 import Image from "next/image";
-import RevealText from "@/components/effects/RevealText";
 
 const ARROW_SVG = (
   <svg
@@ -65,39 +63,6 @@ const DECO_SVG_3 = (
   </svg>
 );
 
-const STAT_SVG_1 = (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="40"
-    height="40"
-    viewBox="0 0 40 40"
-    fill="none"
-  >
-    <path
-      fillRule="evenodd"
-      clipRule="evenodd"
-      d="M30 20H20V30L20 40H10L0 30L10 20H0V0H10L20 10V1.90735e-06L30 0L40 10L30 20ZM20 10V20H10L20 10Z"
-      fill="currentColor"
-    />
-    <path d="M30 20H40V40H30L20 30L30 20Z" fill="currentColor" />
-  </svg>
-);
-
-const STAT_SVG_2 = (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="38"
-    height="38"
-    viewBox="0 0 38 38"
-    fill="none"
-  >
-    <path d="M38 12L31 19L19 7L26 0H38V12Z" fill="currentColor" />
-    <path d="M7 19L19 7L12 0H0V12L7 19Z" fill="currentColor" />
-    <path d="M19 31L12 38H0V26L7 19V31H19Z" fill="currentColor" />
-    <path d="M19 31H31V19L38 26V38H26L19 31Z" fill="currentColor" />
-  </svg>
-);
-
 export default function Section7() {
   return (
     <div className="container-2200">
@@ -117,12 +82,10 @@ export default function Section7() {
                     {ARROW_SVG}
                   </i>
                 </span>
-                <h2 className="at-section-title reveal-text mb-10">
-                  <RevealText>
-                    Why
-                    <br />
-                    Ravan Studio?
-                  </RevealText>
+                <h2 className="at-section-title mb-10">
+                  Why Brands Choose
+                  <br />
+                  Ravan Studio
                 </h2>
               </div>
             </div>
@@ -132,28 +95,24 @@ export default function Section7() {
                 {DECO_SVG_2}
                 {DECO_SVG_3}
               </div>
-
             </div>
           </div>
+
           <div className="row align-items-end g-4">
             <div className="col-lg-6 col-md-9 col-12">
-              <div className="d-flex flex-column">
-                <div className="at-image-hover p-relative rounded-4 overflow-hidden">
-                  <div className="anim-zoomin">
-                    <Image
-                      className="zoom-blur-image img-cover"
-                      src="/assets/imgs/pages/homepage/team.webp"
-                      alt="team"
-                      width={600}
-                      height={400}
-                    />
-                    <div className="content">
-                      <h6 className="common-white position-absolute bottom-0 start-0 m-4">
-                        Great digital experiences begin with a conversation.
-                        Let&apos;s talk.
-                      </h6>
-                    </div>
-                  </div>
+              <div className="at-image-hover p-relative rounded-4 overflow-hidden">
+                <Image
+                  className="zoom-blur-image img-cover w-100"
+                  src="/assets/imgs/pages/homepage/team.webp"
+                  alt="team"
+                  width={600}
+                  height={400}
+                />
+                <div className="content">
+                  <h6 className="common-white position-absolute bottom-0 start-0 m-4">
+                    Great digital experiences begin with a conversation.
+                    Let&apos;s talk.
+                  </h6>
                 </div>
               </div>
             </div>
@@ -161,67 +120,62 @@ export default function Section7() {
               <div className="row g-2">
                 <div className="col-lg-11 col-md-8 col-12">
                   <h6
-                    className="reveal-text neutral-800 mb-40"
+                    className="neutral-800 mb-40"
                     style={{ maxWidth: "100%" }}
                   >
-                    <RevealText>
-                      The word Ravan — ناور — means flowing in Persian. Fluid,
-                      effortless, always forward. We chose this name because it
-                      describes the standard we hold ourselves to: software that
-                      does not frustrate, design that does not confuse, and SEO
-                      that does not plateau. Everything we build is engineered
-                      to move.
-                    </RevealText>
+                    Ravan Studio is built for businesses that need one team to
+                    connect strategy, design, development, and SEO. We plan the
+                    system before we build it, keep every decision visible, and
+                    measure the work by rankings, conversions, and revenue
+                    signals - not by activity alone.
                   </h6>
                 </div>
                 <div className="row g-3">
-                  {/* CARD 1 */}
                   <div className="col-md-6 col-12 d-flex">
                     <div className="hover-unborder w-100">
                       <div className="bg-neutral-0 rounded-4 p-5 h-100 d-flex flex-column justify-content-between">
                         <h6 className="mb-3">One Studio. Full Spectrum.</h6>
                         <p className="fz-font-lg mb-0">
-                          Web dev, design, and SEO — one team, no agency
-                          handoffs between disciplines.
+                          Web development, design, and SEO under one roof - no
+                          agency handoffs, no disconnected strategies.
+                          Everything we build is designed to rank, convert, and
+                          scale.
                         </p>
                       </div>
                     </div>
                   </div>
-
-                  {/* CARD 2 */}
                   <div className="col-md-6 col-12 d-flex">
                     <div className="hover-unborder w-100">
                       <div className="bg-neutral-0 rounded-4 p-5 h-100 d-flex flex-column justify-content-between">
                         <h6 className="mb-3">Strategy Before Execution.</h6>
                         <p className="fz-font-lg mb-0">
                           Every project starts with a structured discovery audit
-                          before a single line is built.
+                          covering your market, competitors, goals, and current
+                          digital presence before a single line is written.
                         </p>
                       </div>
                     </div>
                   </div>
-
-                  {/* CARD 3 */}
                   <div className="col-md-6 col-12 d-flex">
                     <div className="hover-unborder w-100">
                       <div className="bg-neutral-0 rounded-4 p-5 h-100 d-flex flex-column justify-content-between">
                         <h6 className="mb-3">Complete Transparency.</h6>
                         <p className="fz-font-lg mb-0">
-                          Live dashboards, plain-language weekly reports, and a
-                          dedicated project lead.
+                          You get a live project dashboard, a dedicated
+                          point-of-contact, and plain-language weekly updates so
+                          you always know where the project stands.
                         </p>
                       </div>
                     </div>
                   </div>
-
-                  {/* CARD 4 */}
                   <div className="col-md-6 col-12 d-flex">
                     <div className="hover-unborder w-100">
                       <div className="bg-neutral-0 rounded-4 p-5 h-100 d-flex flex-column justify-content-between">
                         <h6 className="mb-3">Outcomes, Not Outputs.</h6>
                         <p className="fz-font-lg mb-0">
-                          We report on rankings, revenue, and conversions — not
-                          hours and deliverables.
+                          We report on rankings, revenue, and conversions - not
+                          hours and deliverables. Every activity has a business
+                          reason.
                         </p>
                       </div>
                     </div>

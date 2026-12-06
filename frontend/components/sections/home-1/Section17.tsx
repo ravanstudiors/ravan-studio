@@ -51,7 +51,11 @@ interface ResourceData {
   hasPdf?: boolean;
 }
 
-export default function Section17_H1({ resource }: { resource?: ResourceData }) {
+export default function Section17_H1({
+  resource,
+}: {
+  resource?: ResourceData;
+}) {
   const resourceData: ResourceData = resource || {
     title: "SEO Audit Template",
     img: "/assets/imgs/pages/img-16.webp",
@@ -74,21 +78,25 @@ export default function Section17_H1({ resource }: { resource?: ResourceData }) 
     }
 
     try {
-      const response = await fetch(`/api/resources/${encodeURIComponent(resourceData.slug)}/download-pdf`);
-      
+      const response = await fetch(
+        `/api/resources/${encodeURIComponent(resourceData.slug)}/download-pdf`
+      );
+
       if (!response.ok) {
         try {
           const data = await response.json();
-          throw new Error(data.message || `Download failed (${response.status})`);
+          throw new Error(
+            data.message || `Download failed (${response.status})`
+          );
         } catch {
           throw new Error(`Download failed with status ${response.status}`);
         }
       }
 
       const blob = await response.blob();
-      
+
       // Verify we got a PDF
-      if (!blob.type.includes('pdf')) {
+      if (!blob.type.includes("pdf")) {
         throw new Error("Invalid file received. Please try again.");
       }
 
@@ -102,7 +110,9 @@ export default function Section17_H1({ resource }: { resource?: ResourceData }) 
       document.body.removeChild(a);
     } catch (error) {
       console.error("Download error:", error);
-      throw error instanceof Error ? error : new Error("Network error while downloading PDF");
+      throw error instanceof Error
+        ? error
+        : new Error("Network error while downloading PDF");
     }
   };
 
@@ -119,13 +129,18 @@ export default function Section17_H1({ resource }: { resource?: ResourceData }) 
 
     try {
       // Save email first
-      const response = await fetch(`/api/resources/${encodeURIComponent(resourceData.slug)}/save-download-email`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email }),
-      });
+      const response = await fetch(
+        `/api/resources/${encodeURIComponent(
+          resourceData.slug
+        )}/save-download-email`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email }),
+        }
+      );
 
       if (!response.ok) {
         try {
@@ -150,12 +165,15 @@ export default function Section17_H1({ resource }: { resource?: ResourceData }) 
 
       // Then download PDF
       await downloadPdf();
-      
+
       setMessage("✓ Email saved and PDF downloaded!");
       setEmail("");
       setTimeout(() => setMessage(""), 3000);
     } catch (error) {
-      const errorMsg = error instanceof Error ? error.message : "An error occurred. Please try again.";
+      const errorMsg =
+        error instanceof Error
+          ? error.message
+          : "An error occurred. Please try again.";
       console.error("Error:", error);
       setMessage(errorMsg);
     } finally {

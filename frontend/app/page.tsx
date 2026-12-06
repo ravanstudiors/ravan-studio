@@ -5,28 +5,31 @@ import Script from "next/script";
 // Metadata for homepage SEO
 export const metadata: Metadata = {
   title: "Ravan Studio | Web Development, Design & SEO Agency",
-  description: "Ravan Studio builds web applications, e-commerce stores, WordPress sites, and brand identities — and grows them through SEO. One studio. Everything flows.",
+  description:
+    "Ravan Studio builds web applications, e-commerce stores, WordPress sites, and brand identities - then grows them through SEO. One studio. Everything flows.",
   alternates: {
     canonical: "https://ravan.studio",
   },
   openGraph: {
-    title: "Ravan Studio — Web Development, Design & SEO That Flows",
-    description: "From full-stack web apps to WooCommerce stores, brand identities, and SEO that compounds — Ravan Studio is the studio that builds and grows your digital presence.",
+    title: "Ravan Studio | Web Development, Design & SEO Agency",
+    description:
+      "From full-stack web apps to WooCommerce stores, brand identities, and SEO that compounds - Ravan Studio builds and grows your digital presence.",
     url: "https://ravan.studio",
     images: [
       {
         url: "https://ravan.studio/images/og-homepage.jpg",
         width: 1200,
         height: 630,
-        alt: "Ravan Studio — Web Development, Design and SEO Agency",
+        alt: "Ravan Studio - Web Development, Design and SEO Agency",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ravan Studio — Web Development, Design & SEO That Flows",
-    description: "From full-stack web apps to WooCommerce stores, brand identities, and SEO that compounds — Ravan Studio is the studio that builds and grows your digital presence.",
+    title: "Ravan Studio | Web Development, Design & SEO Agency",
+    description:
+      "From full-stack web apps to WooCommerce stores, brand identities, and SEO that compounds - Ravan Studio builds and grows your digital presence.",
     images: ["https://ravan.studio/images/og-homepage.jpg"],
   },
 };
@@ -35,15 +38,17 @@ export const metadata: Metadata = {
 import Section1_H2 from "@/components/sections/home-2/Section1";
 import Section2_H2 from "@/components/sections/home-2/Section2";
 import Section1_H4 from "@/components/sections/home-4/Section1";
+import HeroDark from "@/components/sections/home-4/HeroDark";
 
+// Trial redesign: set to false to go back to the previous hero + header.
+const USE_DARK_HERO = false;
 
 // Sections 4 and 6 from Home-1 as requested
 import Section4_H1 from "@/components/sections/home-1/Section4";
 
-
 // Remaining sections for layout stability (Placeholders for next steps)
-import Section3 from "@/components/sections/home-4/Section3"
-import Section6 from "@/components/sections/home-1/Section6"
+import Section3 from "@/components/sections/home-4/Section3";
+import Section6 from "@/components/sections/home-1/Section6";
 import Section7 from "@/components/sections/home-1/Section7";
 import Section9_H3 from "@/components/sections/home-3/Section9";
 import Section9_H2 from "@/components/sections/home-2/Section9";
@@ -58,10 +63,9 @@ export default function Home() {
   return (
     <>
       {/* The Layout component must be updated to reflect the new Navigation Menu */}
-      <Layout headerStyle={4} footerStyle={2}>
+      <Layout headerStyle={4} hideHeader={USE_DARK_HERO} footerStyle={2}>
         {/* Hero Section */}
-        <Section1_H4 />
-
+        {USE_DARK_HERO ? <HeroDark /> : <Section1_H4 />}
 
         {/* Services */}
         <Section2_H4 />
@@ -79,7 +83,8 @@ export default function Home() {
         <Section14_H1 />
 
         {/* Testimonials */}
-        <Section16_H1 />
+        {/* commented out the testimonial as we dont have any currently */}
+        {/* <Section16_H1 /> */}
 
         {/* Blog */}
         <Section13_H1 />
@@ -98,20 +103,26 @@ export default function Home() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Organization",
+            "@type": ["Organization", "ProfessionalService"],
             "@id": "https://ravan.studio/#organization",
             name: "Ravan Studio",
             url: "https://ravan.studio",
             logo: {
               "@type": "ImageObject",
-              url: "https://ravan.studio/images/logo.png",
+              url: "https://ravan.studio/assets/imgs/logo.webp",
               width: 512,
               height: 512,
             },
             description:
-              "Ravan Studio is a web development, graphic design, and SEO agency offering full-stack web apps, backend systems, e-commerce, WordPress, design, and search optimization.",
+              "Ravan Studio is a web development, design, and SEO agency offering full-stack web apps, backend systems, e-commerce, WordPress, brand identity, and search optimization.",
             slogan: "We Build. We Flow. We Grow.",
             foundingDate: "2024",
+            areaServed: "Worldwide",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Karachi",
+              addressCountry: "PK",
+            },
             knowsAbout: [
               "Full-Stack Web Development",
               "Custom Web Applications",
@@ -145,11 +156,16 @@ export default function Home() {
             ],
             contactPoint: {
               "@type": "ContactPoint",
-              email: "hello@ravan.studio",
+              email: "info@ravan.studio",
               contactType: "customer service",
               availableLanguage: ["English", "Persian"],
             },
-            sameAs: ["[ ADD LINKEDIN URL ]", "[ ADD INSTAGRAM URL ]"],
+            sameAs: [
+              "https://www.linkedin.com/company/ravan-studio/",
+              "https://x.com/Ravan_Studio",
+              "https://www.facebook.com/ravanstudio26/",
+              "https://www.instagram.com/ravanstudio.rs",
+            ],
           }),
         }}
       />
@@ -171,7 +187,8 @@ export default function Home() {
               "@type": "SearchAction",
               target: {
                 "@type": "EntryPoint",
-                urlTemplate: "https://ravan.studio/search?q={search_term_string}",
+                urlTemplate:
+                  "https://ravan.studio/search?q={search_term_string}",
               },
               "query-input": "required name=search_term_string",
             },
@@ -192,7 +209,7 @@ export default function Home() {
             url: "https://ravan.studio",
             name: "Ravan Studio | Web Development, Design & SEO Agency",
             description:
-              "Ravan Studio builds web applications, e-commerce stores, WordPress sites, and brand identities — and grows them through SEO. One studio. Everything flows.",
+              "Ravan Studio builds web applications, e-commerce stores, WordPress sites, and brand identities - then grows them through SEO. One studio. Everything flows.",
             isPartOf: { "@id": "https://ravan.studio/#website" },
             about: { "@id": "https://ravan.studio/#organization" },
             primaryImageOfPage: {
@@ -218,7 +235,7 @@ export default function Home() {
             },
             inLanguage: "en-US",
             datePublished: "2025-01-01",
-            dateModified: "2025-01-01",
+            dateModified: "2026-05-27",
           }),
         }}
       />
@@ -240,7 +257,8 @@ export default function Home() {
                 position: 1,
                 item: {
                   "@type": "Service",
-                  "@id": "https://ravan.studio/services/web-application-development",
+                  "@id":
+                    "https://ravan.studio/services/web-application-development",
                   name: "Web Application Development",
                   serviceType: "Web Development",
                   description:
@@ -254,7 +272,8 @@ export default function Home() {
                 position: 2,
                 item: {
                   "@type": "Service",
-                  "@id": "https://ravan.studio/services/backend-system-development",
+                  "@id":
+                    "https://ravan.studio/services/backend-system-development",
                   name: "Backend & System Development",
                   serviceType: "Software Development",
                   description:
@@ -271,7 +290,8 @@ export default function Home() {
                   "@id": "https://ravan.studio/services/ecommerce-solutions",
                   name: "E-Commerce Solutions",
                   serviceType: "E-Commerce Development",
-                  description: "E-commerce websites and WooCommerce development.",
+                  description:
+                    "E-commerce websites and WooCommerce development.",
                   provider: { "@id": "https://ravan.studio/#organization" },
                   areaServed: "Worldwide",
                 },
@@ -281,7 +301,8 @@ export default function Home() {
                 position: 4,
                 item: {
                   "@type": "Service",
-                  "@id": "https://ravan.studio/services/website-enhancements-integrations",
+                  "@id":
+                    "https://ravan.studio/services/website-enhancements-integrations",
                   name: "Website Enhancements & Integrations",
                   serviceType: "Web Integration",
                   description:

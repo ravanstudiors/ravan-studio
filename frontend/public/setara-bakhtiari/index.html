@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setara Bakhtiari — Full-Stack Developer &amp; Artist</title>
+  <meta name="description" content="Setara Bakhtiari is a full-stack developer and artist, building websites and web apps with Python, Django and Next.js.">
+  <meta name="theme-color" content="#5C1A2B">
+  <link rel="icon" href="/setara-bakhtiari/assets/favicon.png" sizes="96x96" type="image/png">
+  <link rel="icon" href="/setara-bakhtiari/assets/favicon.svg" sizes="any" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="/setara-bakhtiari/assets/hero.webp">
+  <link rel="stylesheet" href="/setara-bakhtiari/css/style.css">
+  <script>
+    // The wrapped-letter intro shows on a fresh visit to the page, but not when
+    // arriving at a section (index.html#work, e.g. coming back from a project page).
+    document.documentElement.classList.add("js");
+    if (!location.hash) {
+      document.documentElement.classList.add("wrap-on", "wrap-closed");
+      history.scrollRestoration = "manual"; // the page always opens at the top
+    }
+  </script>
+  <script src="/setara-bakhtiari/js/pixel-portrait.js" defer></script>
+  <script src="/setara-bakhtiari/js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- ========== THE WRAPPED LETTER (intro) ==========
+       Wrapping paper printed with Setara's drawings, sealed with a band.
+       Peel the band (drag it left, or click it) and the paper opens. -->
+  <div class="wrap" id="wrap">
+    <div class="wrap-half wrap-top"><div class="wrap-paper"></div></div>
+    <div class="wrap-half wrap-bottom"><div class="wrap-paper"></div></div>
+    <button class="wrap-band" type="button" aria-label="Peel off the seal to open the portfolio">
+      <span class="band-face band-front" aria-hidden="true">
+        <img class="band-logo" src="/setara-bakhtiari/assets/logo-powder.png" width="1600" height="548" alt="">
+        <img class="band-art" src="/setara-bakhtiari/assets/wrap/band-art.png" width="440" height="620" alt="">
+        <img class="band-logo" src="/setara-bakhtiari/assets/logo-powder.png" width="1600" height="548" alt="">
+      </span>
+      <span class="band-face band-back" aria-hidden="true">
+        <span>hello <i>there!</i></span>
+      </span>
+    </button>
+    <p class="wrap-hint" aria-hidden="true"><span>&larr;</span> peel the seal</p>
+  </div>
+
+  <!-- little drawings, defined once and reused with <use href="#name"> -->
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <symbol id="star" viewBox="0 0 100 150" overflow="visible">
+      <path d="M50 0C54 46 66 68 100 75C66 82 54 104 50 150C46 104 34 82 0 75C34 68 46 46 50 0Z"/>
+    </symbol>
+    <symbol id="clip" viewBox="-3 -2 30 62">
+      <path class="clip-edge" d="M17 18V45a5 5 0 0 1-10 0V12a7.5 7.5 0 0 1 15 0V46a10 10 0 0 1-20 0V18"/>
+      <path class="clip-wire" d="M17 18V45a5 5 0 0 1-10 0V12a7.5 7.5 0 0 1 15 0V46a10 10 0 0 1-20 0V18"/>
+    </symbol>
+    <symbol id="flower-button" viewBox="0 0 100 100">
+      <g class="btn-edge"><circle cx="50" cy="24" r="18"/><circle cx="74.7" cy="42" r="18"/><circle cx="65.3" cy="71" r="18"/><circle cx="34.7" cy="71" r="18"/><circle cx="25.3" cy="42" r="18"/></g>
+      <g class="btn-face"><circle cx="50" cy="24" r="18"/><circle cx="74.7" cy="42" r="18"/><circle cx="65.3" cy="71" r="18"/><circle cx="34.7" cy="71" r="18"/><circle cx="25.3" cy="42" r="18"/><circle cx="50" cy="50" r="20"/></g>
+      <circle class="btn-rim" cx="50" cy="50" r="19"/>
+      <g class="btn-holes"><circle cx="44" cy="44" r="3.6"/><circle cx="56" cy="44" r="3.6"/><circle cx="44" cy="56" r="3.6"/><circle cx="56" cy="56" r="3.6"/></g>
+    </symbol>
+    <symbol id="star-button" viewBox="0 0 100 100">
+      <path class="btn-edge btn-face" d="M50 7L64 33L93 39L73 60L77 90L50 77L23 90L27 60L7 39L36 33Z"/>
+      <circle class="btn-rim" cx="50" cy="53" r="15"/>
+      <g class="btn-holes"><circle cx="45" cy="53" r="3.6"/><circle cx="55" cy="53" r="3.6"/></g>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#about">Skip to content</a>
+
+  <!-- ========== NAV ========== -->
+  <nav class="nav" data-theme="wine" aria-label="Main">
+    <a class="nav-brand" href="#top" aria-label="Setara, back to top">
+      <img class="nav-logo nav-logo--powder" src="/setara-bakhtiari/assets/logo-powder.png" width="1600" height="548" alt="">
+      <img class="nav-logo nav-logo--wine" src="/setara-bakhtiari/assets/logo-wine.png" width="1600" height="548" alt="">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about"><span>/01</span>About</a></li>
+      <li><a href="#experience"><span>/02</span>Experience</a></li>
+      <li><a href="#work"><span>/03</span>Work</a></li>
+      <li><a href="#art"><span>/04</span>Art</a></li>
+      <li><a href="#contact"><span>/05</span>Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="top" data-theme="wine">
+      <div class="hero-photo">
+        <div class="stars" aria-hidden="true">
+          <svg class="star star-1"><use href="#star"/></svg>
+          <svg class="star star-2"><use href="#star"/></svg>
+          <svg class="star star-3"><use href="#star"/></svg>
+          <svg class="star star-4"><use href="#star"/></svg>
+          <svg class="star star-5"><use href="#star"/></svg>
+        </div>
+        <div class="bubble-main">
+          <span class="bubble-circle" aria-hidden="true"></span>
+          <img src="/setara-bakhtiari/assets/hero.webp" width="841" height="829"
+               alt="Setara speaking into a microphone, in a black suit and headscarf, with one hand held open">
+        </div>
+      </div>
+
+      <div class="hero-text">
+        <h1 class="hero-name">
+          <span class="sr-only">Setara Bakhtiari</span>
+          <span class="wordmark" aria-hidden="true">
+            <img class="wordmark-latin" src="/setara-bakhtiari/assets/logo-latin.png" width="1600" height="548" alt="">
+            <img class="wordmark-seen" src="/setara-bakhtiari/assets/logo-seen.png" width="1600" height="548" alt="">
+          </span>
+        </h1>
+        <p class="hero-role">Full-Stack Developer <i>&amp;</i> Artist</p>
+        <p class="hero-intro">
+          I build websites and web apps. When the laptop closes, I paint.
+        </p>
+        <div class="hero-cta">
+          <button class="btn" type="button" data-open-contact>Let's talk</button>
+          <a class="link-arrow" href="#work">See my work <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MARQUEE ========== -->
+    <div class="marquee" data-theme="powder" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Code</span><span>/</span><span><i>Design</i></span><span>/</span>
+        <span>Draw</span><span>/</span><span><i>Build</i></span><span>/</span>
+        <span>Code</span><span>/</span><span><i>Design</i></span><span>/</span>
+        <span>Draw</span><span>/</span><span><i>Build</i></span><span>/</span>
+      </div>
+    </div>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="section" id="about" data-theme="powder">
+      <header class="sec-head reveal">
+        <span class="sec-num">/01</span>
+        <h2 class="sec-title">About</h2>
+        <span class="sec-note">Who I am</span>
+      </header>
+
+      <div class="about">
+        <div class="about-text">
+          <p class="lead reveal">
+            I'm Setara. I write code that <i>helps people</i> and
+            paint ducks that don't.
+          </p>
+          <div class="prose reveal">
+            <p>
+              The back end is usually<b>Python and Django</b>. The front
+              end is whatever the project is in the mood for. I also
+              co-founded <b>Ravan Studio</b>, where we build for clients
+              as a remote team.
+            </p>
+            <p>
+              I also love reading fiction and solving daily puzzles.
+            </p>
+            <p>In my toolbox:</p>
+          </div>
+          <ul class="stack reveal">
+            <li>Python</li>
+            <li>Django</li>
+            <li>Next.js</li>
+            <li>WordPress</li>
+            <li>Illustrator</li>
+            <li>UI/UX design</li>
+          </ul>
+        </div>
+
+        <figure class="pixel-wrap reveal">
+          <canvas class="pixel-portrait" role="img" aria-label="Pixel-art portrait of Setara, smiling, with long dark hair"></canvas>
+          <figcaption>Move your cursor!</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========== EXPERIENCE ========== -->
+    <section class="section" id="experience" data-theme="wine">
+      <header class="sec-head reveal">
+        <span class="sec-num">/02</span>
+        <h2 class="sec-title">Experience</h2>
+        <span class="sec-note">Where I've been</span>
+      </header>
+
+      <div class="jobs reveal">
+        <div class="jobs-tabs" role="tablist" aria-label="Experience">
+          <button role="tab" id="tab-1" aria-controls="job-1" aria-selected="true">Ravan Studio</button>
+          <button role="tab" id="tab-2" aria-controls="job-2" aria-selected="false" tabindex="-1">Safe Minds</button>
+          <button role="tab" id="tab-3" aria-controls="job-3" aria-selected="false" tabindex="-1">Digital Literacy Camp</button>
+          <button role="tab" id="tab-4" aria-controls="job-4" aria-selected="false" tabindex="-1">Color &amp; Code</button>
+        </div>
+
+        <div class="jobs-panels">
+          <article class="job" role="tabpanel" id="job-1" aria-labelledby="tab-1">
+            <h3>Co-founder &amp; Full-Stack Developer <span>@ Ravan Studio</span></h3>
+            <div class="job-body"><div>
+            <p class="job-date">Apr 2026 — Present</p>
+            <ul>
+              <li>Co-founded the studio to learn how to work remotely within a team, build experience, and improve how we build software.</li>
+              <li>Built the front end of the studio's own website with Next.js, collaborating remotely through GitHub.</li>
+            </ul>
+            </div></div>
+          </article>
+
+          <article class="job" role="tabpanel" id="job-2" aria-labelledby="tab-2" hidden>
+            <h3>Project Lead <span>@ Safe Minds</span></h3>
+            <div class="job-body"><div>
+            <p class="job-date">2025 · UNLEASH x RIVET Mindforward Campaign</p>
+            <ul>
+              <li>Selected as one of 15 change makers for an international campaign.</li>
+              <li>Led Safe Minds: free academic mentoring and mental health sessions for students of Flying Wings Online School.</li>
+            </ul>
+            <a class="link-arrow" href="/setara-bakhtiari/work/safe-minds.html">More about Safe Minds <span aria-hidden="true">→</span></a>
+            </div></div>
+          </article>
+
+          <article class="job" role="tabpanel" id="job-3" aria-labelledby="tab-3" hidden>
+            <h3>Head Organizer &amp; Researcher <span>@ Digital Literacy Camp</span></h3>
+            <div class="job-body"><div>
+            <p class="job-date">Jun 2024 — Nov 2024</p>
+            <ul>
+              <li>Co-authored a research paper on how high school students use the internet.</li>
+              <li>Led a month-long digital literacy camp to close the gaps the research found.</li>
+            </ul>
+            </div></div>
+          </article>
+
+          <article class="job" role="tabpanel" id="job-4" aria-labelledby="tab-4" hidden>
+            <h3>Co-founder &amp; Mentor <span>@ Color &amp; Code</span></h3>
+            <div class="job-body"><div>
+            <p class="job-date">2024 · Firdowsi High School</p>
+            <ul>
+              <li>Co-founded a community coding program to empower female students.</li>
+              <li>Taught HTML and CSS for 4.5 hours every week.</li>
+              <li>Shaped the program from the first idea, and handled student outreach.</li>
+            </ul>
+            </div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== WORK ========== -->
+    <section class="section" id="work" data-theme="powder">
+      <header class="sec-head reveal">
+        <span class="sec-num">/03</span>
+        <h2 class="sec-title">Work</h2>
+        <span class="sec-note">Projects</span>
+      </header>
+
+      <!-- To add a project: copy one whole <li>…</li>, then change the link, picture,
+           number, title and year. The button can be #flower-button or #star-button. -->
+      <ol class="folders reveal">
+        <li>
+          <a class="folder" href="/setara-bakhtiari/work/ravan-flow.html">
+            <span class="folder-box">
+              <span class="folder-back"></span>
+              <img class="folder-img" src="/setara-bakhtiari/assets/work/thumb-ravan-flow.webp" width="640" height="400" alt="" loading="lazy">
+              <span class="folder-front"><span>001</span></span>
+              <svg class="folder-clip" aria-hidden="true"><use href="#clip"/></svg>
+              <svg class="folder-button" aria-hidden="true"><use href="#flower-button"/></svg>
+            </span>
+            <b class="folder-title">Ravan Flow</b>
+            <span class="folder-meta">2026 · Full-stack developer</span>
+          </a>
+        </li>
+        <li>
+          <a class="folder" href="/setara-bakhtiari/work/student-registration-system.html">
+            <span class="folder-box">
+              <span class="folder-back"></span>
+              <img class="folder-img" src="/setara-bakhtiari/assets/work/thumb-student-registration-system.webp" width="640" height="400" alt="" loading="lazy">
+              <span class="folder-front"><span>002</span></span>
+              <svg class="folder-clip" aria-hidden="true"><use href="#clip"/></svg>
+              <svg class="folder-button" aria-hidden="true"><use href="#star-button"/></svg>
+            </span>
+            <b class="folder-title">Student Registration System</b>
+            <span class="folder-meta">2026 · Solo project</span>
+          </a>
+        </li>
+        <li>
+          <a class="folder" href="/setara-bakhtiari/work/restaurant-website.html">
+            <span class="folder-box">
+              <span class="folder-back"></span>
+              <img class="folder-img" src="/setara-bakhtiari/assets/work/thumb-restaurant-website.webp" width="640" height="400" alt="" loading="lazy">
+              <span class="folder-front"><span>003</span></span>
+              <svg class="folder-clip" aria-hidden="true"><use href="#clip"/></svg>
+              <svg class="folder-button" aria-hidden="true"><use href="#flower-button"/></svg>
+            </span>
+            <b class="folder-title">Restaurant Website &amp; Dashboard</b>
+            <span class="folder-meta">2026 · Solo project</span>
+          </a>
+        </li>
+        <li>
+          <a class="folder" href="/setara-bakhtiari/work/plumbing-website.html">
+            <span class="folder-box">
+              <span class="folder-back"></span>
+              <img class="folder-img" src="/setara-bakhtiari/assets/work/thumb-plumbing-website.webp" width="640" height="400" alt="" loading="lazy">
+              <span class="folder-front"><span>004</span></span>
+              <svg class="folder-clip" aria-hidden="true"><use href="#clip"/></svg>
+              <svg class="folder-button" aria-hidden="true"><use href="#star-button"/></svg>
+            </span>
+            <b class="folder-title">Plumbing Website</b>
+            <span class="folder-meta">2026 · Solo concept</span>
+          </a>
+        </li>
+        <li>
+          <a class="folder" href="/setara-bakhtiari/work/ravan-studio.html">
+            <span class="folder-box">
+              <span class="folder-back"></span>
+              <img class="folder-img" src="/setara-bakhtiari/assets/work/thumb-ravan-studio.webp" width="640" height="400" alt="" loading="lazy">
+              <span class="folder-front"><span>005</span></span>
+              <svg class="folder-clip" aria-hidden="true"><use href="#clip"/></svg>
+              <svg class="folder-button" aria-hidden="true"><use href="#flower-button"/></svg>
+            </span>
+            <b class="folder-title">Ravan Studio Website</b>
+            <span class="folder-meta">2026 · Web developer</span>
+          </a>
+        </li>
+        <li>
+          <a class="folder" href="/setara-bakhtiari/work/firdowsi-high-school.html">
+            <span class="folder-box">
+              <span class="folder-back"></span>
+              <img class="folder-img" src="/setara-bakhtiari/assets/work/thumb-firdowsi-high-school.webp" width="640" height="400" alt="" loading="lazy">
+              <span class="folder-front"><span>006</span></span>
+              <svg class="folder-clip" aria-hidden="true"><use href="#clip"/></svg>
+              <svg class="folder-button" aria-hidden="true"><use href="#star-button"/></svg>
+            </span>
+            <b class="folder-title">Firdowsi High School Website</b>
+            <span class="folder-meta">2025 · Web developer</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ========== ART ========== -->
+    <section class="section" id="art" data-theme="wine">
+      <header class="sec-head reveal">
+        <span class="sec-num">/04</span>
+        <h2 class="sec-title">Art</h2>
+        <span class="sec-note">The gallery</span>
+      </header>
+
+      <p class="gallery-intro reveal">Paint, pencil and a few birds. Step closer to any piece to read about it.</p>
+
+      <!-- A salon-style wall. Each piece sits at --x / --y (percent of the wall width)
+           and its drawing is --a wide; the frame grows around it, so nothing is cropped. -->
+      <div class="wall">
+        <figure class="piece reveal" style="--x:6.5; --y:4; --w:18">
+          <a class="frame frame--oval" href="/setara-bakhtiari/gallery/peony.html">
+            <img class="art" src="/setara-bakhtiari/assets/art/blue-hair-sm.webp" width="570" height="760" alt="Painting of a girl with blue hair and a pink peony" loading="lazy">
+            <img class="frame-img" src="/setara-bakhtiari/assets/frames/oval.webp" width="506" height="746" alt="" loading="lazy">
+          </a>
+          <figcaption><b>Peony</b> Pencil &amp; watercolour</figcaption>
+        </figure>
+
+        <figure class="piece reveal" style="--x:28.5; --y:0; --a:11">
+          <a class="frame frame--baroque" href="/setara-bakhtiari/gallery/the-bonnet.html">
+            <img class="art" src="/setara-bakhtiari/assets/art/bonnet-sm.webp" width="608" height="760" alt="Pencil drawing of a girl in a bonnet" loading="lazy">
+          </a>
+          <figcaption><b>The Bonnet</b> Graphite on paper</figcaption>
+        </figure>
+
+        <figure class="piece reveal" style="--x:8; --y:37; --a:10">
+          <a class="frame frame--gilt-thin" href="/setara-bakhtiari/gallery/birthday-frog.html">
+            <img class="art" src="/setara-bakhtiari/assets/art/birthday-frog-sm.webp" width="555" height="760" alt="Watercolour of a frog in a party hat holding a birthday cake" loading="lazy">
+          </a>
+          <figcaption><b>Birthday Frog</b> Watercolour, 2026</figcaption>
+        </figure>
+
+        <figure class="piece reveal" style="--x:26.5; --y:27.5; --a:12">
+          <a class="frame frame--tall" href="/setara-bakhtiari/gallery/the-rooster.html">
+            <img class="art" src="/setara-bakhtiari/assets/art/rooster-sm.webp" width="570" height="760" alt="Painting of a rooster against a blue sky" loading="lazy">
+          </a>
+          <figcaption><b>The Rooster</b> Gouache</figcaption>
+        </figure>
+
+        <figure class="piece reveal" style="--x:47.5; --y:10; --a:16">
+          <a class="frame frame--rococo" href="/setara-bakhtiari/gallery/ducks.html">
+            <img class="art" src="/setara-bakhtiari/assets/art/ducks-sm.webp" width="631" height="760" alt="Painting of two white ducks among green reeds" loading="lazy">
+          </a>
+          <figcaption><b>Ducks in the Reeds</b> Gouache</figcaption>
+        </figure>
+
+        <figure class="piece reveal" style="--x:75.5; --y:1.5; --a:12">
+          <a class="frame frame--gilt-thin" href="/setara-bakhtiari/gallery/sketchbook-portrait.html">
+            <img class="art" src="/setara-bakhtiari/assets/art/sketchbook-sm.webp" width="570" height="760" alt="Pencil portrait of a woman in an oval, drawn in a sketchbook" loading="lazy">
+          </a>
+          <figcaption><b>Sketchbook Portrait</b> Graphite in sketchbook</figcaption>
+        </figure>
+
+        <figure class="piece reveal" style="--x:79.5; --y:30; --a:11">
+          <a class="frame frame--tall" href="/setara-bakhtiari/gallery/profile-in-gold.html">
+            <img class="art" src="/setara-bakhtiari/assets/art/profile-sm.webp" width="570" height="760" alt="Painting of a woman in profile with golden light in her hair" loading="lazy">
+          </a>
+          <figcaption><b>Profile in Gold</b> Gouache</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="section contact" id="contact" data-theme="powder">
+      <header class="sec-head reveal">
+        <span class="sec-num">/05</span>
+        <h2 class="sec-title">Contact</h2>
+        <span class="sec-note">Say hi</span>
+      </header>
+
+      <div class="contact-grid">
+        <div class="reveal">
+          <p class="lead">Have a project, a question, or just want to say hi? <i>I'd love to hear from you.</i></p>
+          <button class="btn contact-cta" type="button" data-open-contact>Write me a message</button>
+        </div>
+
+        <ul class="contact-links reveal">
+          <li>
+            <button type="button" data-open-contact>
+              <span class="cl-label">Email</span>
+              <span class="cl-value">baksetara@gmail.com</span>
+              <span class="cl-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/setara-bakhtiari/" target="_blank" rel="noopener">
+              <span class="cl-label">LinkedIn</span>
+              <span class="cl-value">setara-bakhtiari</span>
+              <span class="cl-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <!-- <li>
+            
+            <a href="https://github.com/" target="_blank" rel="noopener">
+              <span class="cl-label">GitHub</span>
+              <span class="cl-value">your-username</span>
+              <span class="cl-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li> -->
+        </ul>
+      </div>
+
+      <!-- laptop illustration, drawn for this site -->
+      <svg class="laptop" viewBox="0 0 420 262" aria-hidden="true">
+        <rect class="ink" x="62" y="4" width="296" height="206" rx="16"/>
+        <rect class="paper" x="76" y="18" width="268" height="174" rx="5"/>
+        <circle class="ink" cx="210" cy="11" r="2" style="fill:var(--bg)"/>
+        <!-- a little code window -->
+        <g class="line">
+          <rect x="92" y="34" width="152" height="122" rx="6"/>
+          <path d="M92 54H244"/>
+          <path d="M106 72H142M152 72H196M118 88H176M118 104H150M160 104H216M118 120H188M106 136H134"/>
+        </g>
+        <g class="ink"><circle cx="103" cy="44" r="3"/><circle cx="114" cy="44" r="3"/><circle cx="125" cy="44" r="3"/></g>
+        <!-- and a drawing next to it -->
+        <rect class="ink" x="226" y="72" width="102" height="104" rx="6"/>
+        <path class="paper" transform="translate(252 86) scale(.5)" d="M50 0C54 46 66 68 100 75C66 82 54 104 50 150C46 104 34 82 0 75C34 68 46 46 50 0Z"/>
+        <path class="paper" transform="translate(238 84) scale(.14)" d="M50 0C54 46 66 68 100 75C66 82 54 104 50 150C46 104 34 82 0 75C34 68 46 46 50 0Z"/>
+        <!-- keyboard deck -->
+        <path class="ink" d="M62 214H358L416 246Q420 258 406 258H14Q0 258 4 246Z"/>
+        <path class="keys" d="M80 222H340M70 229H350M60 236H360"/>
+        <path class="paper" d="M172 243H248L254 251H166Z"/>
+      </svg>
+
+      <footer class="footer">
+        <p>Designed &amp; built by Setara Bakhtiari. © <span class="year">2026</span></p>
+        <a href="#top" class="link-arrow">Back to top <span aria-hidden="true">↑</span></a>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- ========== CONTACT FORM ========== -->
+  <dialog class="contact-dialog" id="contact-dialog" data-theme="wine" aria-labelledby="cd-title">
+    <form class="contact-form" action="https://silentforms.com/api/submit" method="POST" novalidate>
+      <button class="dialog-close" type="button" aria-label="Close">Close ✕</button>
+      <h2 class="dialog-title" id="cd-title">Say <i>hi.</i></h2>
+      <p class="dialog-sub">Tell me a little about what you have in mind and I'll get back to you.</p>
+      <input type="hidden" name="accessKey" value="215031f68fee7df83d819ece501165e037786904995f0ae589ad33541883711d">
+      <div class="sr-only" aria-hidden="true">
+        <input type="text" name="sf_extra" tabindex="-1" autocomplete="off">
+      </div>
+      <label class="field">
+        <span>Your name</span>
+        <input name="name" type="text" autocomplete="name" required>
+      </label>
+      <label class="field">
+        <span>Your email</span>
+        <input name="email" type="email" autocomplete="email" required>
+      </label>
+      <label class="field">
+        <span>Message</span>
+        <textarea name="message" rows="3" required></textarea>
+      </label>
+
+      <div class="form-foot">
+        <button class="btn" type="submit">Send message</button>
+        <p class="form-status" role="status"></p>
+      </div>
+    </form>
+  </dialog>
+
+</body>
+</html>

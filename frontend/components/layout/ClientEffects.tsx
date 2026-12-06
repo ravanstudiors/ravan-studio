@@ -17,24 +17,24 @@ import FadeAnimEffect from "@/components/effects/FadeAnimEffect";
 import ScaleImageScrollEffect from "@/components/effects/ScaleImageScrollEffect";
 
 export default function ClientEffects() {
-    useDataBackground();
-    useCollapse();
-    useImageHoverEffects();
-    return (
-        <>
-            <ParallaxEffect />
-            <RevealTextEffect />
-            <AboutSvgEffect />
-            <PanelPinEffect />
-            <SmoothScrollEffect />
-            <ScrollMoveUpEffect />
-            <ScrollSectionEffects />
-            <ScrollRotateMoveEffect />
-            <AtBrandScrollEffect />
-            <CardAwardPreviewEffect />
-            <AtItemAnimeEffect />
-            <FadeAnimEffect />
-            <ScaleImageScrollEffect />
-        </>
-    );
+  useDataBackground();
+  useCollapse();
+  useImageHoverEffects();
+  return (
+    <>
+      <ParallaxEffect />
+      <RevealTextEffect />
+      <AboutSvgEffect />
+      <PanelPinEffect />
+      <SmoothScrollEffect />
+      <ScrollMoveUpEffect />
+      <ScrollSectionEffects />
+      <ScrollRotateMoveEffect />
+      <AtBrandScrollEffect />
+      <CardAwardPreviewEffect />
+      <AtItemAnimeEffect />
+      <FadeAnimEffect />
+      <ScaleImageScrollEffect />
+    </>
+  );
 }

@@ -34,6 +34,7 @@ interface SwiperDynamicProps {
     observer?: boolean;
     observeParents?: boolean;
     loopAdditionalSlides?: number;
+    loopAddBlankSlides?: boolean;
     /** Pass-through Swiper/React events not listed above when needed */
     onSlideChangeTransitionEnd?: (swiper: any) => void;
 }
@@ -64,6 +65,7 @@ export default function SwiperDynamic(props: SwiperDynamicProps) {
         observer = false,
         observeParents = false,
         loopAdditionalSlides,
+        loopAddBlankSlides,
         onSlideChangeTransitionEnd,
     } = props;
 
@@ -105,6 +107,10 @@ export default function SwiperDynamic(props: SwiperDynamicProps) {
 
     if (loopAdditionalSlides !== undefined) {
         swiperProps.loopAdditionalSlides = loopAdditionalSlides;
+    }
+
+    if (loopAddBlankSlides !== undefined) {
+        swiperProps.loopAddBlankSlides = loopAddBlankSlides;
     }
 
     // Autoplay configuration

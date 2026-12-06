@@ -61,7 +61,11 @@ export default function SmoothScrollEffect() {
       if (!mounted) return;
 
       // 2) ScrollSmoother (optional – Club GSAP; requires wrapper + content)
-      if (smoothWrapper && smoothContent) {
+      // ScrollSmoother is OFF by default: it wraps the whole page in a transformed
+      // container and re-renders it every frame, which is a major source of scroll lag.
+      // Set NEXT_PUBLIC_SMOOTH_SCROLL=true to turn it back on.
+      const smoothScrollEnabled = process.env.NEXT_PUBLIC_SMOOTH_SCROLL === "true";
+      if (smoothScrollEnabled && smoothWrapper && smoothContent) {
         try {
           const ScrollSmootherMod = await import("gsap/ScrollSmoother").catch(() => null);
           const ScrollSmoother = (ScrollSmootherMod as { default?: { create: (opts: object) => ScrollSmootherInstance } })?.default;

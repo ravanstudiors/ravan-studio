@@ -2,103 +2,130 @@
 
 import { useState, useEffect } from "react";
 import ArticleCard1 from "@/components/cards/ArticleCard1";
+import {
+  FALLBACK_BLOGS,
+  USE_BLOG_FALLBACKS,
+  type BlogListItem,
+} from "@/lib/blogsApi";
 
-// blog-details section 2 – Latest News, ArticleCard1 grid
+// blog-details section 2 – Latest News, ArticleCard1 grid (3 per row on lg+)
 
 const ARROW_SVG = (
-    <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path
-            d="M0.21967 9.40717C-0.0732232 9.70006 -0.0732232 10.1749 0.21967 10.4678C0.512563 10.7607 0.987437 10.7607 1.28033 10.4678L0.21967 9.40717ZM10.6875 0.75C10.6875 0.335786 10.3517 2.97145e-09 9.9375 1.50485e-07L3.1875 -2.70983e-07C2.77329 -2.70983e-07 2.4375 0.335786 2.4375 0.75C2.4375 1.16421 2.77329 1.5 3.1875 1.5H9.1875V7.5C9.1875 7.91421 9.52329 8.25 9.9375 8.25C10.3517 8.25 10.6875 7.91421 10.6875 7.5L10.6875 0.75ZM0.75 9.9375L1.28033 10.4678L10.4678 1.28033L9.9375 0.75L9.40717 0.21967L0.21967 9.40717L0.75 9.9375Z"
-            fill="currentColor"
-        />
-    </svg>
+  <svg
+    width="11"
+    height="11"
+    viewBox="0 0 11 11"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M0.21967 9.40717C-0.0732232 9.70006 -0.0732232 10.1749 0.21967 10.4678C0.512563 10.7607 0.987437 10.7607 1.28033 10.4678L0.21967 9.40717ZM10.6875 0.75C10.6875 0.335786 10.3517 2.97145e-09 9.9375 1.50485e-07L3.1875 -2.70983e-07C2.77329 -2.70983e-07 2.4375 0.335786 2.4375 0.75C2.4375 1.16421 2.77329 1.5 3.1875 1.5H9.1875V7.5C9.1875 7.91421 9.52329 8.25 9.9375 8.25C10.3517 8.25 10.6875 7.91421 10.6875 7.5L10.6875 0.75ZM0.75 9.9375L1.28033 10.4678L10.4678 1.28033L9.9375 0.75L9.40717 0.21967L0.21967 9.40717L0.75 9.9375Z"
+      fill="currentColor"
+    />
+  </svg>
 );
 
+const CARD_CLASS = "col-lg-4 col-md-6 col-12";
+
 type BlogPost = {
-    id: string;
-    title: string;
-    category: string;
-    classList: string;
-    linkPost: string;
-    linkAuthor: string;
-    img: string;
-    author: string;
-    date: string;
+  id: string;
+  title: string;
+  category: string;
+  classList: string;
+  linkPost: string;
+  linkAuthor: string;
+  img: string;
+  author: string;
+  date: string;
 };
 
+function mapToPosts(blogs: BlogListItem[]): BlogPost[] {
+  return blogs.slice(0, 3).map((blog) => ({
+    id: blog.id,
+    title: blog.title,
+    category: blog.category,
+    classList: CARD_CLASS,
+    linkPost: blog.linkPost,
+    linkAuthor: blog.linkAuthor,
+    img: blog.img,
+    author: blog.author,
+    date: blog.date,
+  }));
+}
+
 export default function Section2() {
-    const [posts, setPosts] = useState<BlogPost[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+  const [posts, setPosts] = useState<BlogPost[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-    useEffect(() => {
-        const fetchLatestPosts = async () => {
-            try {
-                setIsLoading(true);
-                const response = await fetch('/api/blogs?pageSize=4&page=1');
-                if (!response.ok) throw new Error('Failed to fetch blogs');
-                
-                const data = await response.json();
-                if (data.success && data.blogs) {
-                    const blogsWithClasses = data.blogs.map((blog: any) => ({
-                        ...blog,
-                        classList: "col-lg-3 col-md-6 col-12",
-                    }));
-                    setPosts(blogsWithClasses);
-                }
-            } catch (error) {
-                console.error('Error fetching latest posts:', error);
-                setPosts([]);
-            } finally {
-                setIsLoading(false);
-            }
-        };
+  useEffect(() => {
+    const fetchLatestPosts = async () => {
+      try {
+        setIsLoading(true);
+        const response = await fetch("/api/blogs?pageSize=3&page=1");
+        if (!response.ok) throw new Error("Failed to fetch blogs");
 
-        fetchLatestPosts();
-    }, []);
+        const data = await response.json();
+        if (data.success && Array.isArray(data.blogs) && data.blogs.length > 0) {
+          setPosts(mapToPosts(data.blogs));
+          return;
+        }
 
-    return (
-        <section className="sec-2-blog-details overflow-hidden pt-100 pb-100 bg-neutral-50">
-            <div className="container">
-                <div className="row align-items-center">
-                    <div className="col-lg-2">
-                        <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
-                            <span className="text-uppercase">
-                                <span className="text-1">Latest News</span>
-                                <span className="text-2">Latest News</span>
-                            </span>
-                            <i>
-                                {ARROW_SVG}
-                                {ARROW_SVG}
-                            </i>
-                        </span>
-                    </div>
-                </div>
-                <div className="row pt-20">
-                    {isLoading ? (
-                        <div className="col-12 text-center py-5">
-                            <p>Loading latest posts...</p>
-                        </div>
-                    ) : posts.length > 0 ? (
-                        posts.map((post, i) => (
-                            <ArticleCard1
-                                key={`${post.id}-${i}`}
-                                classList={post.classList}
-                                category={post.category}
-                                linkPost={post.linkPost}
-                                linkAuthor={post.linkAuthor}
-                                img={post.img}
-                                title={post.title}
-                                author={post.author}
-                                date={post.date}
-                            />
-                        ))
-                    ) : (
-                        <div className="col-12 text-center py-5">
-                            <p>No posts available</p>
-                        </div>
-                    )}
-                </div>
+        throw new Error("No blogs returned");
+      } catch (error) {
+        console.error("Error fetching latest posts:", error);
+        // TEMP DEV FALLBACK — remove when API is connected (set USE_BLOG_FALLBACKS=false)
+        setPosts(USE_BLOG_FALLBACKS ? mapToPosts(FALLBACK_BLOGS) : []);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchLatestPosts();
+  }, []);
+
+  return (
+    <section className="sec-2-blog-details overflow-hidden pt-100 pb-100 bg-neutral-50">
+      <div className="container">
+        <div className="row align-items-center">
+          <div className="col-lg-2">
+            <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
+              <span className="text-uppercase">
+                <span className="text-1">Latest News</span>
+                <span className="text-2">Latest News</span>
+              </span>
+              <i>
+                {ARROW_SVG}
+                {ARROW_SVG}
+              </i>
+            </span>
+          </div>
+        </div>
+        <div className="row pt-20">
+          {isLoading ? (
+            <div className="col-12 text-center py-5">
+              <p>Loading latest posts...</p>
             </div>
-        </section>
-    );
+          ) : posts.length > 0 ? (
+            posts.map((post, i) => (
+              <ArticleCard1
+                key={`${post.id}-${i}`}
+                classList={post.classList}
+                category={post.category}
+                linkPost={post.linkPost}
+                linkAuthor={post.linkAuthor}
+                img={post.img}
+                title={post.title}
+                author={post.author}
+                date={post.date}
+              />
+            ))
+          ) : (
+            <div className="col-12 text-center py-5">
+              <p>No posts available</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
 }

@@ -11,10 +11,79 @@ export type PublicPortfolioListItem = {
     featured: boolean;
     tags: string[];
     img: string;
+    updatedAt?: string;
 };
+
+/** Sample projects for home/portfolio preview when the live API is unavailable. */
+export const FALLBACK_PORTFOLIO_PROJECTS: PublicPortfolioListItem[] = [
+    {
+        slug: "seo-ready-wordpress-build",
+        title: "SEO-Ready WordPress Build",
+        category: "Development",
+        description:
+            "A fast, mobile-first WordPress site planned around service pages, metadata, and conversion paths.",
+        featured: true,
+        tags: ["WordPress", "SEO", "Web Development"],
+        img: "/assets/imgs/pages/homepage/img-76.webp",
+    },
+    {
+        slug: "woocommerce-growth-store",
+        title: "WooCommerce Growth Store",
+        category: "Business",
+        description:
+            "A WooCommerce storefront structured for speed, product discovery, and measurable sales growth.",
+        featured: true,
+        tags: ["WooCommerce", "E-Commerce", "CRO"],
+        img: "/assets/imgs/pages/homepage/img-77.webp",
+    },
+    {
+        slug: "brand-identity-system",
+        title: "Brand Identity System",
+        category: "Design",
+        description:
+            "A practical visual identity system covering logo, UI direction, web graphics, and campaign assets.",
+        featured: false,
+        tags: ["Brand Identity", "UI/UX", "Design"],
+        img: "/assets/imgs/pages/homepage/img-78-2.webp",
+    },
+    {
+        slug: "holistic-seo-campaign",
+        title: "Holistic SEO Campaign",
+        category: "Marketing",
+        description:
+            "A semantic SEO program built on technical foundations, topical content hubs, and entity authority.",
+        featured: true,
+        tags: ["SEO", "Content Strategy", "Analytics"],
+        img: "/assets/imgs/pages/img-177.webp",
+    },
+    {
+        slug: "saas-admin-dashboard",
+        title: "SaaS Admin Dashboard",
+        category: "Technology",
+        description:
+            "A full-stack admin dashboard with role-based access, reporting views, and a scalable API layer.",
+        featured: false,
+        tags: ["React", "Node.js", "Dashboard"],
+        img: "/assets/imgs/pages/img-178.webp",
+    },
+    {
+        slug: "custom-web-application",
+        title: "Custom Web Application",
+        category: "Development",
+        description:
+            "A bespoke web application with authentication, CRUD workflows, and a design system aligned to the brand.",
+        featured: false,
+        tags: ["Next.js", "TypeScript", "Product Design"],
+        img: "/assets/imgs/pages/img-179.webp",
+    },
+];
 
 export type PublicPortfolioProjectDetail = PublicPortfolioListItem & {
     projectUrl: string;
+    clientName: string;
+    projectYear: string;
+    technology: string;
+    duration: string;
     introduction: string;
     challengeApproach: string;
     solution: string;

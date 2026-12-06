@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import type { PublicPortfolioProjectDetail } from "@/lib/projectsApi";
 
@@ -26,6 +25,12 @@ const FALLBACK_PROJECT_IMG =
 export default function PortfolioDetailSection({ project }: { project: PublicPortfolioProjectDetail }) {
     const demo = project.projectUrl?.trim();
     const demoHref = demo && /^https?:\/\//i.test(demo) ? demo : null;
+    const metaItems = [
+        { label: "Client", value: project.clientName },
+        { label: "Year", value: project.projectYear },
+        { label: "Technology", value: project.technology },
+        { label: "Duration", value: project.duration },
+    ].filter((item) => item.value?.trim());
 
     // Isolate target images from CMS schema slots
     const heroImage = project.imageUrl?.trim() || FALLBACK_PROJECT_IMG;
@@ -64,67 +69,49 @@ export default function PortfolioDetailSection({ project }: { project: PublicPor
                     </div>
                 </div>
 
-                {/* Introduction Section */}
-                <div className="row mt-50">
-                    <div className="col-lg-5">
-                        <div className="sec-2-home-5__card sec-2-home-5__card--list d-flex align-items-center">
-                            <ul className="sec-2-home-5__list list-unstyled mb-0">
-                                <li className="sec-2-home-5__list-item">
-                                    <h6 className="mb-0 fw-600">Introduction</h6>
-                                </li>
-                            </ul>
-                        </div>
+                {metaItems.length > 0 && (
+                    <div className="portfolio-detail-meta row g-3 mt-30">
+                        {metaItems.map((item) => (
+                            <div className="col-6 col-lg-3" key={item.label}>
+                                <div className="portfolio-detail-meta__item">
+                                    <span>{item.label}</span>
+                                    <strong>{item.value}</strong>
+                                </div>
+                            </div>
+                        ))}
                     </div>
-                    <div className="col-lg-7">
-                        <HtmlSection html={project.introduction} className="fz-font-2xl fw-400 neutral-900 mt-40 portfolio-cms-html" />
+                )}
+
+                {/* Introduction Section */}
+                <div className="row mt-50 justify-content-center">
+                    <div className="col-lg-10">
+                        <HtmlSection html={project.introduction} className="fz-font-2xl fw-400 neutral-900 portfolio-cms-html" />
                     </div>
                 </div>
 
                 {/* 1. HERO IMAGE - Placed under Introduction (15:8 Landscape Aspect Ratio) */}
                 <div className="row py-5">
                     <div className="col-12 text-center">
-                        <div style={{ position: 'relative', width: '100%', aspectRatio: '15 / 8', overflow: 'hidden' }}>
-                            <Image
+                        <div className="portfolio-detail-image-frame">
+                            <img
                                 src={heroImage}
-                                className="img-fluid rounded-4"
+                                className="portfolio-detail-image rounded-4"
                                 alt={`${project.title} - Main Preview`}
-                                fill
-                                sizes="100vw"
-                                priority
-                                style={{ objectFit: 'cover' }}
                             />
                         </div>
                     </div>
                 </div>
 
                 {/* Challenge & Approach Section */}
-                <div className="row">
-                    <div className="col-lg-5">
-                        <div className="sec-2-home-5__card sec-2-home-5__card--list d-flex align-items-center">
-                            <ul className="sec-2-home-5__list list-unstyled mb-0">
-                                <li className="sec-2-home-5__list-item">
-                                    <h6 className="mb-0 fw-600">Challenge & Approach</h6>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div className="col-lg-7">
+                <div className="row justify-content-center">
+                    <div className="col-lg-10">
                         <HtmlSection html={project.challengeApproach} />
                     </div>
                 </div>
 
                 {/* The Solution Section */}
-                <div className="row mt-60">
-                    <div className="col-lg-5">
-                        <div className="sec-2-home-5__card sec-2-home-5__card--list d-flex align-items-center">
-                            <ul className="sec-2-home-5__list list-unstyled mb-0">
-                                <li className="sec-2-home-5__list-item">
-                                    <h6 className="mb-0 fw-600">The Solution</h6>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div className="col-lg-7">
+                <div className="row mt-60 justify-content-center">
+                    <div className="col-lg-10">
                         <HtmlSection html={project.solution} />
                     </div>
                 </div>
@@ -134,28 +121,22 @@ export default function PortfolioDetailSection({ project }: { project: PublicPor
                     <div className="row mt-60 mb-60 g-4 justify-content-center">
                         {midImage1 && (
                             <div className="col-md-4">
-                                <div style={{ position: 'relative', width: '100%', aspectRatio: '4 / 4', overflow: 'hidden' }}>
-                                    <Image
+                                <div className="portfolio-detail-image-frame portfolio-detail-image-frame--small">
+                                    <img
                                         src={midImage1}
-                                        className="img-fluid rounded-3"
+                                        className="portfolio-detail-image rounded-3"
                                         alt={`${project.title} - Grid View 1`}
-                                        fill
-                                        sizes="(max-width: 768px) 70vw, 45vw"
-                                        style={{ objectFit: 'cover' }}
                                     />
                                 </div>
                             </div>
                         )}
                         {midImage2 && (
                             <div className={midImage1 ? "col-md-4" : "col-md-12"}>
-                                <div style={{ position: 'relative', width: '100%', aspectRatio: '4 / 4', overflow: 'hidden' }}>
-                                    <Image
+                                <div className="portfolio-detail-image-frame portfolio-detail-image-frame--small">
+                                    <img
                                         src={midImage2}
-                                        className="img-fluid rounded-3"
+                                        className="portfolio-detail-image rounded-3"
                                         alt={`${project.title} - Grid View 2`}
-                                        fill
-                                        sizes="(max-width: 768px) 70vw, 45vw"
-                                        style={{ objectFit: 'cover' }}
                                     />
                                 </div>
                             </div>
@@ -164,21 +145,62 @@ export default function PortfolioDetailSection({ project }: { project: PublicPor
                 )}
 
                 {/* Outcome Section */}
-                <div className="row">
-                    <div className="col-lg-5">
-                        <div className="sec-2-home-5__card sec-2-home-5__card--list d-flex align-items-center">
-                            <ul className="sec-2-home-5__list list-unstyled mb-0">
-                                <li className="sec-2-home-5__list-item">
-                                    <h6 className="mb-0 fw-600">Outcome</h6>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div className="col-lg-7">
+                <div className="row justify-content-center">
+                    <div className="col-lg-10">
                         <HtmlSection html={project.outcome} className="fz-font-xl fw-500 neutral-900 mt-40 portfolio-cms-html" />
                     </div>
                 </div>
             </div>
+            <style jsx>{`
+                :global(.portfolio-detail-meta__item) {
+                    height: 100%;
+                    border: 1px solid rgba(var(--at-common-black-rgb), 0.08);
+                    border-radius: 8px;
+                    background: var(--at-neutral-0);
+                    padding: 16px 18px;
+                }
+
+                :global(.portfolio-detail-meta__item span) {
+                    display: block;
+                    margin-bottom: 6px;
+                    color: var(--at-neutral-700);
+                    font-size: 0.72rem;
+                    font-weight: 700;
+                    letter-spacing: 0;
+                    text-transform: uppercase;
+                }
+
+                :global(.portfolio-detail-meta__item strong) {
+                    display: block;
+                    color: var(--at-neutral-950);
+                    font-size: clamp(0.95rem, 1vw, 1.08rem);
+                    line-height: 1.25;
+                    word-break: break-word;
+                }
+
+                :global([data-bs-theme="dark"] .portfolio-detail-meta__item) {
+                    border-color: rgba(255, 255, 255, 0.1);
+                    background: var(--at-neutral-100);
+                }
+
+                :global(.portfolio-detail-image-frame) {
+                    width: 100%;
+                    overflow: hidden;
+                    background: var(--at-neutral-100);
+                }
+
+                :global(.portfolio-detail-image) {
+                    display: block;
+                    width: 100%;
+                    height: auto;
+                    max-width: 100%;
+                    object-fit: contain;
+                }
+
+                :global(.portfolio-detail-image-frame--small) {
+                    background: transparent;
+                }
+            `}</style>
         </section>
     );
 }

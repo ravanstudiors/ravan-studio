@@ -26,48 +26,66 @@ export default function Section8() {
         <div className="row g-3 align-items-center">
           <div className="col-lg-5 me-auto">
             <h2 className="reveal-text mb-0 pe-lg-5 text-[clamp(1.65rem,3vw,2.7rem)] leading-tight !text-black dark:!text-white">
-              <RevealText>Ready to Build Something That Flows?</RevealText>
+              <RevealText>Start Your Project with Ravan Studio</RevealText>
             </h2>
 
             <p className="py-2 text-[15px] leading-7 !text-neutral-700 dark:!text-neutral-300 lg:text-base">
               Whether you need a web application, a WooCommerce store, a brand
-              identity, or a search strategy that compounds — start with a
-              conversation. No pitch decks. No commitment. Just clarity on
-              what's possible.
+              identity, or an SEO strategy that builds long-term search
+              visibility, we start with a free discovery call. No pitch decks.
+              No obligation. Just a clear picture of what is possible and how we
+              would approach it.
             </p>
 
-            <div className="at-btn-group at_fade_anim scale-90 origin-left" data-delay=".4">
-              <Link className="at-btn-circle !h-11 !w-11 !text-sm" href="/contact-1">
+            <div
+              className="at-btn-group at_fade_anim scale-90 origin-left"
+              data-delay=".4"
+            >
+              <Link
+                className="at-btn-circle !h-11 !w-11 !text-sm"
+                href="/contact"
+              >
                 {ARROW_SVG}
               </Link>
 
-              <Link className="at-btn z-index-1 !px-4 !py-3 !text-[14px]" href="/contact-1">
-                Start the Conversation
+              <Link
+                className="at-btn z-index-1 !px-4 !py-3 !text-[14px]"
+                href="/contact"
+              >
+                Book a Discovery Call
               </Link>
 
-              <Link className="at-btn-circle !h-11 !w-11 !text-sm" href="/contact-1">
+              <Link
+                className="at-btn-circle !h-11 !w-11 !text-sm"
+                href="/contact"
+              >
                 {ARROW_SVG}
               </Link>
             </div>
           </div>
 
-          <div className="col-lg-6 d-flex justify-content-center">
-            <div className="w-100 max-w-[280px] sm:max-w-[320px] lg:max-w-[340px]">
-              <Image
-                src="/assets/imgs/pages/homepage/mailLight-3.webp"
-                width={280}
-                height={360}
-                className="w-100 img-dark"
-                alt="mail"
-              />
-              {/* Dark mode image */}
-              <Image
-                src="/assets/imgs/pages/homepage/mailDark.webp"
-                width={280}
-                height={360}
-                className="w-100 img-light"
-                alt="mail"
-              />
+          <div className="col-lg-6 d-flex justify-content-center justify-content-lg-start home-3-section-8__col-image">
+            <div className="home-3-section-8__mail">
+              <div className="img-dark">
+                <Image
+                  src="/assets/imgs/pages/homepage/mailLight-3.webp"
+                  width={1748}
+                  height={1240}
+                  className="w-100"
+                  style={{ width: "100%", height: "auto" }}
+                  alt="mail"
+                />
+              </div>
+              <div className="img-light">
+                <Image
+                  src="/assets/imgs/pages/homepage/mailDark.webp"
+                  width={1748}
+                  height={1240}
+                  className="w-100"
+                  style={{ width: "100%", height: "auto" }}
+                  alt="mail"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -117,21 +135,21 @@ export default function Section8() {
 
 //             <p className="fz-xl py-4 !text-neutral-700 dark:!text-neutral-300">
 //               Whether you need a web application, a WooCommerce store, a brand
-//               identity, or a search strategy that compounds — start with a
+//               identity, or an SEO strategy that builds long-term search
 //               conversation. No pitch decks. No commitment. Just clarity on
 //               what's possible.
 //             </p>
 
 //             <div className="at-btn-group at_fade_anim" data-delay=".4">
-//               <Link className="at-btn-circle" href="/contact-1">
+//               <Link className="at-btn-circle" href="/contact">
 //                 {ARROW_SVG}
 //               </Link>
 
-//               <Link className="at-btn z-index-1" href="/contact-1">
+//               <Link className="at-btn z-index-1" href="/contact">
 //                 Start the Conversation
 //               </Link>
 
-//               <Link className="at-btn-circle" href="/contact-1">
+//               <Link className="at-btn-circle" href="/contact">
 //                 {ARROW_SVG}
 //               </Link>
 //             </div>
@@ -159,4 +177,3 @@ export default function Section8() {
 //     </section>
 //   );
 // }
-

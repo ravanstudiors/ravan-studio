@@ -1,0 +1,27 @@
+2:"$Sreact.fragment"
+3:"/zabih-bakhtiari/_next/static/chunks/35n5g25i40680.js"
+4:"/zabih-bakhtiari/_next/static/chunks/2-1zq7esf865c.js"
+5:"/zabih-bakhtiari/_next/static/chunks/088-713s6fxzk.js"
+6:I[39756,["$3","$4","$5"],"default"]
+7:I[37457,["$3","$4","$5"],"default"]
+c:I[97367,["$3","$4","$5"],"OutletBoundary"]
+d:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[97367,["$3","$4","$5"],"$10"]
+12:"MetadataBoundary"
+13:I[97367,["$3","$4","$5"],"$12"]
+14:I[27201,["$3","$4","$5"],"IconMark"]
+9:X
+9:C
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":"$@f","v":null,"s":"$a"}}]]
+1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#050505"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Zabih Bakhtiari, web design and SEO in Australia"}],["$","meta","1",{"name":"description","content":"Zabih Bakhtiari is a full-stack developer and SEO director. 300+ websites built for Australian businesses, most through Zweb, and through Launch Nest Studio and Ravan Studio, which he co-founded."}],["$","meta","2",{"name":"application-name","content":"Zabih Bakhtiari"}],["$","link","3",{"rel":"author","href":"https://www.linkedin.com/in/zabih-bakhtiari/"}],["$","meta","4",{"name":"author","content":"Zabih Bakhtiari"}],["$","meta","5",{"name":"creator","content":"Zabih Bakhtiari"}],["$","meta","6",{"name":"robots","content":"index, follow"}],["$","meta","7",{"name":"googlebot","content":"index, follow, max-image-preview:large, max-snippet:-1"}],["$","link","8",{"rel":"canonical","href":"https://ravan.studio/zabih-bakhtiari/"}],["$","meta","9",{"name":"format-detection","content":"telephone=no"}],["$","meta","10",{"property":"og:title","content":"Zabih Bakhtiari, web design and SEO"}],["$","meta","11",{"property":"og:description","content":"300+ websites built to be found in Google and AI answers."}],["$","meta","12",{"property":"og:url","content":"https://ravan.studio/zabih-bakhtiari/"}],["$","meta","13",{"property":"og:site_name","content":"Zabih Bakhtiari"}],["$","meta","14",{"property":"og:locale","content":"en_AU"}],["$","meta","15",{"property":"og:image","content":"https://ravan.studio/zabih-bakhtiari/opengraph-image.png?opengraph-image.1q7u7u-5_2k4b.png"}],["$","meta","16",{"property":"og:image:type","content":"image/png"}],["$","meta","17",{"property":"og:image:width","content":"1200"}],["$","meta","18",{"property":"og:image:height","content":"630"}],["$","meta","19",{"property":"og:type","content":"website"}],["$","meta","20",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","21",{"name":"twitter:title","content":"Zabih Bakhtiari, web design and SEO"}],["$","meta","22",{"name":"twitter:description","content":"300+ websites built to be found in Google and AI answers."}],["$","meta","23",{"name":"twitter:image","content":"https://ravan.studio/zabih-bakhtiari/opengraph-image.png?opengraph-image.1q7u7u-5_2k4b.png"}],["$","meta","24",{"name":"twitter:image:type","content":"image/png"}],["$","meta","25",{"name":"twitter:image:width","content":"1200"}],["$","meta","26",{"name":"twitter:image:height","content":"630"}],["$","link","27",{"rel":"icon","href":"/zabih-bakhtiari/icon.png?icon.3abv9zymxxy_x.png","sizes":"512x512","type":"image/png"}],["$","link","28",{"rel":"apple-touch-icon","href":"/zabih-bakhtiari/apple-icon.png?apple-icon.3qisx0eo73kvy.png","sizes":"180x180","type":"image/png"}],["$","$L14","29",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@15","v":null,"s":"$a"}},"a":"$@16","u":"$@17","b":"JgqB9FubO_x0VRlCOkyx0"}
+e:null
+17:true
+a:300
+a:C
+16:0
+8:"$undefined"
+15:"$undefined"
+f:"$undefined"

@@ -12,7 +12,7 @@ export default function Loading() {
         if (!loader) return;
 
         const bars = loader.querySelectorAll(".bar");
-        const logoImg = loader.querySelector(".page-loader-logo img") as HTMLImageElement | null;
+        const logoLockup = loader.querySelector(".page-loader-logo") as HTMLDivElement | null;
 
         const runAnimations = () => {
             gsap.to(bars, {
@@ -34,20 +34,15 @@ export default function Loading() {
             }, 900);
         };
 
-        if (logoImg) {
-            if (logoImg.complete) {
-                gsap.to(logoImg, { duration: 1, scale: 1.5 });
-                runAnimations();
-            } else {
-                logoImg.addEventListener("load", function onLogoLoad() {
-                    logoImg.removeEventListener("load", onLogoLoad);
-                    gsap.to(logoImg, { duration: 1, scale: 1.5 });
-                    runAnimations();
-                });
-            }
-        } else {
-            runAnimations();
+        if (logoLockup) {
+            gsap.fromTo(
+                logoLockup,
+                { opacity: 0 },
+                { opacity: 1, duration: 0.45, ease: "power2.out" }
+            );
         }
+
+        runAnimations();
     }, []);
 
     return (
@@ -56,10 +51,12 @@ export default function Loading() {
                 <div className="page-loader-logo hide-animation">
                     <Image
                         alt="Ravan Studio Logo"
-                        src="/assets/imgs/template/logo/favicon.webp"
-                        width={100}
-                        height={30}
+                        src="/assets/imgs/template/logo/favicon-dark.webp"
+                        width={42}
+                        height={42}
+                        priority
                     />
+                    <span>Ravan Studio</span>
                 </div>
                 <div className="bar" />
                 <div className="bar" />

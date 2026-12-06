@@ -1,0 +1,7 @@
+:HL["/freshta-nazari/_next/static/chunks/40jor2pg_uw7e.css","style"]
+:HL["/freshta-nazari/_next/static/media/Onest_Variable-s.p.0zctgtcp9xj58.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"slug","t":"d","k":"nota","s":[]},"h":65632,"c":"$Q4"}]]
+2:[["children",{"s":"projects","h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"(site)","h":131136,"c":"$Q2"}]]
+0:{"b":"L-Nc5oyIKyHCrNb78KKlG","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}

@@ -52,7 +52,9 @@ export default function Section5() {
           {Array.from({ length: GRID_COLS }, (_, i) => (
             <div
               key={i}
-              className={`position-relative h-100 overflow-hidden d-md-block border-dark/01 ${i === 3 ? "border-r md:border-none" : ""}`}
+              className={`position-relative h-100 overflow-hidden d-md-block border-dark/01 ${
+                i === 3 ? "border-r md:border-none" : ""
+              }`}
             >
               <div className="absolute bottom-0 left-0 right-0 border-white/10" />
               {i === 3 && (

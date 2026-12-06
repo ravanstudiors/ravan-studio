@@ -1,0 +1,13 @@
+node_modules
+.next
+
+# Unreferenced template images moved out by scripts/cleanup-unused-assets.js —
+# kept as a safety net, not meant to ship anywhere.
+_unused-assets-backup/
+.env
+.env.local
+.env*.local
+*.log
+.DS_Store
+.env.production
+.env*.local

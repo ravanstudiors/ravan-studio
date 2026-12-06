@@ -97,7 +97,7 @@ export default function Section1() {
                 data-fade-from="bottom"
                 data-ease="bounce"
               >
-                <Link href="/portfolio-1" className="at-btn-circle">
+                <Link href="/portfolio" className="at-btn-circle">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="16"
@@ -111,10 +111,10 @@ export default function Section1() {
                     />
                   </svg>
                 </Link>
-                <Link href="/contact-1" className="at-btn z-index-1">
+                <Link href="/contact" className="at-btn z-index-1">
                   Talk to Our Team
                 </Link>
-                <Link href="/contact-1" className="at-btn-circle">
+                <Link href="/contact" className="at-btn-circle">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="16"
@@ -130,7 +130,7 @@ export default function Section1() {
                 </Link>
               </div>
               <Link
-                href="/portfolio-1"
+                href="/portfolio"
                 className="at-btn common-black border-bottom-900 text-uppercase bg-transparent rounded-0 p-0 pb-2"
               >
                 <span className="text-uppercase">
@@ -163,19 +163,28 @@ export default function Section1() {
 
           {/* ---> CHANGED COLUMN WIDTH HERE (col-lg-7 col-xxl-6) <--- */}
           <div className="col-lg-7 col-xxl-6 col-md-12 order-3 order-lg-3">
-            {/* ---> FORCED HEIGHT AND WIDTH WITH RESPONSIVE CSS CLASS <--- */}
-            <div className="p-relative rounded-4 fix cilent-word-wide changeless hero-image-box">
-              {/* ---> REPLACED WIDTH/HEIGHT WITH NEXT.JS 'FILL' <--- */}
+            <div className="d-md-none rounded-4 overflow-hidden">
               <Image
-                // src="/assets/imgs/pages/img-55.webp"
-                src="/assets/imgs/pages/servicespage/img-55-2.webp"
-                alt="orisa"
+                src="/assets/imgs/pages/servicespage/services.webp"
+                width={1536}
+                height={1024}
+                className="w-100"
+                style={{ width: "100%", height: "auto", display: "block" }}
+                alt="Ravan Studio services"
+                priority
+              />
+            </div>
+
+            <div className="p-relative rounded-4 fix cilent-word-wide changeless hero-image-box d-none d-md-block">
+              <Image
+                src="/assets/imgs/pages/servicespage/services.webp"
+                alt="Ravan Studio services"
                 fill
                 style={{ objectFit: "cover", objectPosition: "center" }}
                 priority
               />
 
-              <div className="cilent-word-wide-content p-absolute bottom-0 end-0 m-lg-5 m-md-4 m-4 z-2">
+              {/* <div className="cilent-word-wide-content p-absolute bottom-0 end-0 m-lg-5 m-md-4 m-4 z-2">
                 <span className="fw-800 fz-font-3xl neutral-900">
                   <OdometerCounter
                     count={16}
@@ -185,7 +194,7 @@ export default function Section1() {
                 </span>
                 <h6 className="fz-font-md">Clients word-wide</h6>
                 <div className="position-relative d-flex align-items-center gap-2">
-                  {/* {AVATARS.map((src, i) => (
+                  {AVATARS.map((src, i) => (
                     <div key={src} className={`avatar ${AVATAR_CLASSES[i]}`}>
                       <Image
                         className="img-cover"
@@ -195,9 +204,9 @@ export default function Section1() {
                         height={56}
                       />
                     </div>
-                  ))} */}
+                  ))}
                 </div>
-              </div>
+              </div> */}
             </div>
           </div>
 

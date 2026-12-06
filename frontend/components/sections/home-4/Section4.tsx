@@ -1,5 +1,7 @@
 import Link from "next/link";
-import PortfolioCard3, { type PortfolioCard3Props } from "@/components/cards/PortfolioCard3";
+import PortfolioCard3, {
+  type PortfolioCard3Props,
+} from "@/components/cards/PortfolioCard3";
 import RevealText from "@/components/effects/RevealText";
 
 // Home 4 Section 4 - Case Studies + Upcoming Guides
@@ -122,10 +124,18 @@ type Section4Props = {
   resourceCards?: PortfolioCard3Props[];
   /** “View all” target (defaults to Resources index). */
   viewAllHref?: string;
+  /** Optional copy shown when backend returns no resource cards. */
+  emptyStateMessage?: string;
 };
 
-export default function Section4({ resourceCards, viewAllHref = "/resources" }: Section4Props) {
-  const cards = resourceCards?.length ? resourceCards : PORTFOLIO_CARDS;
+export default function Section4({
+  resourceCards,
+  viewAllHref = "/resources",
+  emptyStateMessage = "No resources are available right now.",
+}: Section4Props) {
+  const usingLiveData = Array.isArray(resourceCards);
+  const cards = usingLiveData ? resourceCards : PORTFOLIO_CARDS;
+  const isEmptyLiveState = usingLiveData && cards.length === 0;
 
   return (
     <div className="container-2200 pt-30">
@@ -167,13 +177,24 @@ export default function Section4({ resourceCards, viewAllHref = "/resources" }: 
         </div>
 
         <div className="container pt-70">
-          <div className="row g-4">
-            
-
-            {cards.map((card) => (
-              <PortfolioCard3 key={card.link} {...card} />
-            ))}
-          </div>
+          {isEmptyLiveState ? (
+            <div className="row justify-content-center">
+              <div className="col-lg-8 text-center">
+                <p
+                  className="neutral-500 mb-0"
+                  style={{ fontSize: "1.05rem", lineHeight: "1.7" }}
+                >
+                  {emptyStateMessage}
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="row g-4">
+              {cards.map((card) => (
+                <PortfolioCard3 key={card.link} {...card} />
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Centered Upcoming Guides Section */}

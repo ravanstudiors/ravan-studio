@@ -8,36 +8,42 @@ import Section8_H3 from "@/components/sections/home-3/Section8";
 import { fetchPublishedResources } from "@/lib/resourcesApi";
 
 export default async function ResourcesPage() {
+  let resourceCards: PortfolioCard3Props[] = [];
+
+  try {
     const resources = await fetchPublishedResources();
+    resourceCards = resources.map((r) => {
+      const chips = (r.tags?.length ? r.tags : ["Resource"]).slice(0, 8);
+      const categoryLine = r.category?.trim() || "General";
 
-    let resourceCards: PortfolioCard3Props[] | undefined;
-    if (resources.length > 0) {
-        resourceCards = resources.map((r) => {
-            const chips = (r.tags?.length ? r.tags : ["Resource"]).slice(0, 8);
-            const categoryLine = r.category?.trim() || "General";
+      return {
+        classList: "col-lg-6",
+        category: r.category ?? "",
+        link: `/resources/${r.slug}`,
+        img: r.coverImageUrl,
+        title: r.title,
+        metricHeadline: categoryLine,
+        metricPrefix: "",
+        metricValue: "0",
+        metricLabel: r.assetType?.replace(/_/g, " ") || "Guide",
+        footerLinkLabel: "View case",
+        tags: chips,
+      };
+    });
+  } catch {
+    resourceCards = [];
+  }
 
-            return {
-                classList: "col-lg-6",
-                category: r.category ?? "",
-                link: `/resources/${r.slug}`,
-                img: r.coverImageUrl,
-                title: r.title,
-                metricHeadline: categoryLine,
-                metricPrefix: "",
-                metricValue: "0",
-                metricLabel: r.assetType?.replace(/_/g, " ") || "Guide",
-                footerLinkLabel: "View case",
-                tags: chips,
-            };
-        });
-    }
-
-    return (
-        <Layout headerStyle={2} footerStyle={2}>
-            <Section1 />
-            <Section4_H4 resourceCards={resourceCards} viewAllHref="/resources" />
-            <Section12_H3 />
-            <Section8_H3 />
-        </Layout>
-    );
+  return (
+    <Layout headerStyle={2} footerStyle={2}>
+      <Section1 />
+      <Section4_H4
+        resourceCards={resourceCards}
+        viewAllHref="/resources"
+        emptyStateMessage="No resources are available right now."
+      />
+      <Section12_H3 />
+      <Section8_H3 />
+    </Layout>
+  );
 }

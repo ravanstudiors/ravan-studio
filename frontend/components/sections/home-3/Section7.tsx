@@ -52,8 +52,8 @@ export default function Section_WhyChooseRavan() {
             </h2>
 
             <p className="mb-4 intro-text">
-              There is no shortage of agencies. This is our honest answer to
-              'why us?'
+              There is no shortage of agencies. This is our honest answer to the
+              question of why us.
             </p>
 
             <div

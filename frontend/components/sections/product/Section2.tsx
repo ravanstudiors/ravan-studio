@@ -2,5 +2,5 @@
 import Section2Server from "./Section2Server";
 
 export default function Section2() {
-    return <Section2Server />;
+  return <Section2Server />;
 }

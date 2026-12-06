@@ -15,76 +15,77 @@ import ServerEffects from "@/components/layout/ServerEffects";
 
 // Header component mapping
 const HEADER_COMPONENTS = {
-    1: Header1,
-    2: Header2,
-    3: Header3,
-    4: Header4,
-    5: Header5,
+  1: Header1,
+  2: Header2,
+  3: Header3,
+  4: Header4,
+  5: Header5,
 } as const;
 
 // Footer component mapping
 const FOOTER_COMPONENTS = {
-    1: Footer1,
-    2: Footer2,
-    3: Footer3,
-    4: Footer4,
-    5: Footer5,
+  1: Footer1,
+  2: Footer2,
+  3: Footer3,
+  4: Footer4,
+  5: Footer5,
 } as const;
 
 // Header component with proper composition
 function Header({ style }: { style?: number }) {
-    if (!style) {
-        return <Header1 />;
-    }
+  if (!style) {
+    return <Header1 />;
+  }
 
-    const HeaderComponent = HEADER_COMPONENTS[style as keyof typeof HEADER_COMPONENTS];
-    return HeaderComponent ? <HeaderComponent /> : <Header1 />;
+  const HeaderComponent =
+    HEADER_COMPONENTS[style as keyof typeof HEADER_COMPONENTS];
+  return HeaderComponent ? <HeaderComponent /> : <Header1 />;
 }
 
 // Footer component with proper composition
 function Footer({ style }: { style?: number }) {
-    if (!style) {
-        return <Footer1 />;
-    }
+  if (!style) {
+    return <Footer1 />;
+  }
 
-    const FooterComponent = FOOTER_COMPONENTS[style as keyof typeof FOOTER_COMPONENTS];
-    return FooterComponent ? <FooterComponent /> : <Footer1 />;
+  const FooterComponent =
+    FOOTER_COMPONENTS[style as keyof typeof FOOTER_COMPONENTS];
+  return FooterComponent ? <FooterComponent /> : <Footer1 />;
 }
 
 // Main layout interface
 interface LayoutProps {
-    children?: React.ReactNode;
-    headerStyle?: number;
-    footerStyle?: number;
+  children?: React.ReactNode;
+  headerStyle?: number;
+  /** Skip the standard header (the page renders its own navigation, e.g. the dark hero). */
+  hideHeader?: boolean;
+  footerStyle?: number;
 }
 
 // Refactored Layout component using composition
-export default function Layout({ children, headerStyle, footerStyle }: LayoutProps) {
-    return (
-        <MobileMenuCloneProvider>
-            <ServerEffects />
-            <div id="top" />
-            <Header style={headerStyle} />
-            <div id="smooth-wrapper">
-                <div id="smooth-content" className="z-index-3">
-                    <main className="bg-neutral-0">{children}</main>
-                    {footerStyle === 2 && (
-                        <div className="footer-placeholder" aria-hidden="true" />
-                    )}
-                    {footerStyle !== 2 && (
-                        <Footer style={footerStyle} />
-                    )}
-                </div>
-                {
-                    footerStyle === 2 && (
-                        <>
-                            <Footer style={footerStyle} />
-                        </>
-                    )
-                }
-            </div>
-            <ParallaxSceneEffect />
-            <BackToTop />
-        </MobileMenuCloneProvider>
-    );
+export default function Layout({
+  children,
+  headerStyle,
+  hideHeader,
+  footerStyle,
+}: LayoutProps) {
+  return (
+    <MobileMenuCloneProvider>
+      <ServerEffects />
+      <div id="top" />
+      {!hideHeader && <Header style={headerStyle} />}
+      <div id="smooth-wrapper">
+        <div id="smooth-content" className="z-index-3">
+          <main className="bg-neutral-0">{children}</main>
+          {footerStyle === 2 && (
+            <div className="footer-placeholder" aria-hidden="true" />
+          )}
+          {footerStyle !== 2 && <Footer style={footerStyle} />}
+        </div>
+        {footerStyle === 2 && <Footer style={footerStyle} />}
+      </div>
+      <ParallaxSceneEffect />
+      <BackToTop />
+    </MobileMenuCloneProvider>
+  );
 }
