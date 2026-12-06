@@ -77,7 +77,8 @@ export default function ScrollSectionEffects() {
                 // The "What we offer" blocks are laid out with CSS position: sticky now
                 // (see .sec-3-services-details in main.css). The GSAP pin left them
                 // fixed far off-screen, so it is intentionally skipped here.
-                if (sectionFix) return;
+                const pinDisabled = true as boolean;
+                if (pinDisabled) return;
                 const sectionTitlePin = sectionFix.querySelector(".section-title-pin");
                 const scrollSectionEl = sectionFix.querySelector<HTMLElement>(
                     ".scroll-section.vertical-section"

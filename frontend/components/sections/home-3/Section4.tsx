@@ -410,7 +410,7 @@ const VisualBrand = () => (
   </div>
 );
 
-const CARD_KIND: Record<string, { area: string; tone: "dark" | "light" | "stone"; Visual: () => React.ReactElement }> = {
+const CARD_KIND: Record<string, { area: string; tone: "dark" | "light" | "stone"; Visual?: () => React.ReactElement }> = {
   "web-application-development": { area: "web", tone: "light", Visual: VisualWeb },
   "ecommerce-solutions": { area: "shop", tone: "dark", Visual: VisualShop },
   "seo-optimization": { area: "seo", tone: "light", Visual: VisualSeo },
