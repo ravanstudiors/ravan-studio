@@ -4,14 +4,14 @@ import Script from "next/script";
 
 // Metadata for homepage SEO
 export const metadata: Metadata = {
-  title: "Ravan Studio | Web Development, Design & SEO Agency",
+  title: "Ravan Studio | Web Development, Design & SEO Studio",
   description:
     "Ravan Studio builds web applications, e-commerce stores, WordPress sites, and brand identities - then grows them through SEO. One studio. Everything flows.",
   alternates: {
     canonical: "https://ravan.studio",
   },
   openGraph: {
-    title: "Ravan Studio | Web Development, Design & SEO Agency",
+    title: "Ravan Studio | Web Development, Design & SEO Studio",
     description:
       "From full-stack web apps to WooCommerce stores, brand identities, and SEO that compounds - Ravan Studio builds and grows your digital presence.",
     url: "https://ravan.studio",
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
         url: "https://ravan.studio/images/og-homepage.jpg",
         width: 1200,
         height: 630,
-        alt: "Ravan Studio - Web Development, Design and SEO Agency",
+        alt: "Ravan Studio - Web Development, Design and SEO Studio",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ravan Studio | Web Development, Design & SEO Agency",
+    title: "Ravan Studio | Web Development, Design & SEO Studio",
     description:
       "From full-stack web apps to WooCommerce stores, brand identities, and SEO that compounds - Ravan Studio builds and grows your digital presence.",
     images: ["https://ravan.studio/images/og-homepage.jpg"],
@@ -39,9 +39,12 @@ import Section1_H2 from "@/components/sections/home-2/Section1";
 import Section2_H2 from "@/components/sections/home-2/Section2";
 import Section1_H4 from "@/components/sections/home-4/Section1";
 import HeroDark from "@/components/sections/home-4/HeroDark";
+import HeroGrowup from "@/components/sections/home-4/HeroGrowup";
 
 // Trial redesign: set to false to go back to the previous hero + header.
 const USE_DARK_HERO = false;
+// Growup-style light gradient hero trial (set false to go back).
+const USE_GROWUP_HERO = true;
 
 // Sections 4 and 6 from Home-1 as requested
 import Section4_H1 from "@/components/sections/home-1/Section4";
@@ -63,9 +66,9 @@ export default function Home() {
   return (
     <>
       {/* The Layout component must be updated to reflect the new Navigation Menu */}
-      <Layout headerStyle={4} hideHeader={USE_DARK_HERO} footerStyle={2}>
+      <Layout headerStyle={4} hideHeader={USE_DARK_HERO || USE_GROWUP_HERO} footerStyle={2}>
         {/* Hero Section */}
-        {USE_DARK_HERO ? <HeroDark /> : <Section1_H4 />}
+        {USE_GROWUP_HERO ? <HeroGrowup /> : USE_DARK_HERO ? <HeroDark /> : <Section1_H4 />}
 
         {/* Services */}
         <Section2_H4 />
@@ -114,7 +117,7 @@ export default function Home() {
               height: 512,
             },
             description:
-              "Ravan Studio is a web development, design, and SEO agency offering full-stack web apps, backend systems, e-commerce, WordPress, brand identity, and search optimization.",
+              "Ravan Studio is a web development, design, and SEO studio offering full-stack web apps, backend systems, e-commerce, WordPress, brand identity, and search optimization.",
             slogan: "We Build. We Flow. We Grow.",
             foundingDate: "2024",
             areaServed: "Worldwide",
@@ -181,7 +184,7 @@ export default function Home() {
             "@id": "https://ravan.studio/#website",
             url: "https://ravan.studio",
             name: "Ravan Studio",
-            description: "Web Development, Graphic Design & SEO Agency",
+            description: "Web Development, Graphic Design & SEO Studio",
             publisher: { "@id": "https://ravan.studio/#organization" },
             potentialAction: {
               "@type": "SearchAction",
@@ -207,7 +210,7 @@ export default function Home() {
             "@type": "WebPage",
             "@id": "https://ravan.studio/#webpage",
             url: "https://ravan.studio",
-            name: "Ravan Studio | Web Development, Design & SEO Agency",
+            name: "Ravan Studio | Web Development, Design & SEO Studio",
             description:
               "Ravan Studio builds web applications, e-commerce stores, WordPress sites, and brand identities - then grows them through SEO. One studio. Everything flows.",
             isPartOf: { "@id": "https://ravan.studio/#website" },

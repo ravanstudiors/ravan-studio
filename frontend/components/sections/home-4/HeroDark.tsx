@@ -80,7 +80,7 @@ export default function HeroDark() {
               <span>Web development · Design · SEO</span>
             </span>
 
-            <h1 className="hd-title">Web Development, Design &amp; SEO Agency.</h1>
+            <h1 className="hd-title">Web Development, Design &amp; SEO Studio.</h1>
 
             <p className="hd-text">
               We build web applications, WordPress sites, WooCommerce stores, and brand

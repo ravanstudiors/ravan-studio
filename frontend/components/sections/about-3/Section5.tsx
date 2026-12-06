@@ -1,6 +1,7 @@
 import Image from "next/image";
+import GalleryParallax from "@/components/effects/GalleryParallax";
 
-// About 3 Section 5 - Gallery (3 columns, parallax-style data-speed)
+// About 3 Section 5 - Gallery (3 columns, parallax via data-speed, driven by GalleryParallax)
 
 const COLUMNS = [
   {
@@ -39,7 +40,8 @@ const COLUMNS = [
 
 export default function Section5({ classList = "" }: { classList?: string }) {
   return (
-    <section className={`sec-5-about pt-65 pb-65 ${classList || ""}`}>
+    <section id="gallery-parallax" className={`sec-5-about pt-65 pb-65 ${classList || ""}`}>
+      <GalleryParallax sectionId="gallery-parallax" />
       <div className="mg-gallery-area fix">
         <div className="container-fluid container-2200">
           <div className="at-gallery-wrapper">

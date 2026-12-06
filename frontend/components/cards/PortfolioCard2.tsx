@@ -113,17 +113,27 @@ export default function PortfolioCard2({
           );
         }
 
+        :global(.portfolio-card-v2 .alt-portfolio-thumb) {
+          aspect-ratio: 3 / 2;
+          background: #f2f2f2;
+        }
+
+        :global([data-bs-theme="dark"] .portfolio-card-v2 .alt-portfolio-thumb) {
+          background: #141414;
+        }
+
         :global(.portfolio-card-v2 .alt-portfolio-thumb img) {
           width: 100%;
-          height: auto;
+          height: 100%;
           object-fit: contain;
+          object-position: center;
           display: block;
         }
 
         :global(.portfolio-card-v2 .alt-portfolio-btn) {
-          left: clamp(18px, 3vw, 44px);
-          right: clamp(18px, 3vw, 44px);
-          bottom: clamp(18px, 3vw, 40px);
+          left: 18px;
+          right: 18px;
+          bottom: 18px;
           transform: translateY(18%);
         }
 
@@ -132,12 +142,12 @@ export default function PortfolioCard2({
         }
 
         :global(.portfolio-card-v2 .alt-portfolio-btn .content) {
-          max-width: min(640px, 94%);
+          max-width: min(26rem, 94%);
         }
 
         :global(.portfolio-card-v2__pill) {
           border-color: rgba(255, 255, 255, 0.55) !important;
-          font-size: 0.7rem;
+          font-size: 0.62rem;
           line-height: 1;
         }
 
@@ -145,31 +155,37 @@ export default function PortfolioCard2({
           display: -webkit-box;
           overflow: hidden;
           -webkit-box-orient: vertical;
-          -webkit-line-clamp: 3;
-          font-size: clamp(1.15rem, 2vw, 1.9rem);
+          -webkit-line-clamp: 2;
+          font-size: 0.85rem;
           line-height: 1.12;
           letter-spacing: 0;
           text-shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
         }
 
         :global(.portfolio-card-v2__description) {
-          max-width: 34rem;
+          max-width: 24rem;
           padding-right: 0 !important;
-          font-size: clamp(0.82rem, 1vw, 0.98rem);
-          line-height: 1.45;
+          font-size: 0.72rem !important;
+          display: -webkit-box;
+          overflow: hidden;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
+          max-height: calc(2 * 1.4em);
+          line-height: 1.4;
           color: rgba(255, 255, 255, 0.86) !important;
         }
 
         :global(.portfolio-card-v2 .alt-portfolio-content) {
           gap: 1rem;
           align-items: center;
+          min-height: 56px;
           border: 1px solid rgba(var(--at-common-black-rgb), 0.08);
           background: var(--at-neutral-0);
         }
 
         :global(.portfolio-card-v2__title) {
           min-width: 0;
-          font-size: clamp(1.1rem, 1.65vw, 1.55rem);
+          font-size: clamp(0.95rem, 1vw, 1.05rem);
           line-height: 1.22;
           letter-spacing: 0;
         }

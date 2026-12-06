@@ -24,7 +24,7 @@ export default function Section2() {
                 >
                   We use the Holistic SEO framework — which treats topical
                   authority, entity recognition, and technical infrastructure as
-                  one connected system. Most agencies optimise pages. We build
+                  one connected system. Most teams optimise pages. We build
                   the entity that makes every page stronger.
                 </p>
               </div>

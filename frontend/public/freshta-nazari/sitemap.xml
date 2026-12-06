@@ -5,10 +5,6 @@
 <changefreq>monthly</changefreq>
 </url>
 <url>
-<loc>https://example.com/about</loc>
-<changefreq>monthly</changefreq>
-</url>
-<url>
 <loc>https://example.com/projects</loc>
 <changefreq>monthly</changefreq>
 </url>

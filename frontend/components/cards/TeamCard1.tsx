@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { MdOutlineEmail, MdOutlineWorkOutline } from "react-icons/md";
+import { MdOutlineEmail } from "react-icons/md";
 
 const LINKEDIN_ICON = (
   <svg
@@ -30,8 +30,6 @@ export type TeamCard1Props = {
   position: string;
   linkedin?: string;
   email?: string;
-  /** Path to the member's personal portfolio (e.g. "/freshta-nazari"). */
-  portfolio?: string;
   classList?: string;
 };
 
@@ -42,7 +40,6 @@ export default function TeamCard1({
   position,
   linkedin = "",
   email = "",
-  portfolio = "",
   classList = "",
 }: TeamCard1Props) {
   const linkedinHref = /^https:\/\/(www\.)?linkedin\.com\/in\/[^/]+\/?$/i.test(
@@ -85,17 +82,6 @@ export default function TeamCard1({
                 title={`${name} on LinkedIn`}
               >
                 {LINKEDIN_ICON}
-              </a>
-            ) : null}
-            {portfolio ? (
-              /* plain <a>: the portfolio is a separate static site, not a Next route */
-              <a
-                href={portfolio}
-                className="team-card-social"
-                aria-label={`${name}'s portfolio`}
-                title={`${name}'s portfolio`}
-              >
-                <MdOutlineWorkOutline aria-hidden="true" />
               </a>
             ) : null}
             {emailHref ? (

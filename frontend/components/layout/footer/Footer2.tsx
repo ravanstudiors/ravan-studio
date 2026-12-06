@@ -83,7 +83,7 @@ function FooterContactLink({
 
 export default function Footer2() {
   return (
-    <footer className="footer-fixed-bottom bg-neutral-950 changeless">
+    <footer className="bg-neutral-950 changeless">
       <div className="at-footer-area mp-footer-style mp-footer-style-2 pt-120 pb-0">
         <style>{`
           .footer-2-brand {

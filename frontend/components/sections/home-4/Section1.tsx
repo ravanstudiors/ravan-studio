@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
-// Home 4 Section 1 - Hero (AI & Technology Agency)
+// Home 4 Section 1 - Hero (AI & Technology Studio)
 
 const ARROW_SVG = (
   <svg
@@ -105,7 +105,7 @@ export default function Section1() {
     <div className="bg-neutral-50">
       <div className="container-2200 sec-1-home-4-wrap p-relative z-0">
         <div
-          className="sec-1-home-4 bg-linear-opacity p-relative bg-cover mt-20 rounded-5 mx-lg-3 mx-2"
+          className="sec-1-home-4 bg-linear-opacity p-relative bg-cover rounded-5 mx-lg-3 mx-2"
         >
           <Image src="/assets/imgs/pages/homepage/hero.jpg" alt="Background"
             fill
@@ -184,7 +184,7 @@ export default function Section1() {
                 <span className="text-scale-anim">
                   Web Development,
                   <br />
-                  Design & SEO Agency.
+                  Design & SEO Studio.
                 </span>
                 <span className="sec-1-home-4__brand-suffix">
                   <sup></sup>

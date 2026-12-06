@@ -83,15 +83,17 @@ export default function PortfolioCard1({
             </h5>
 
             {/* Tags Section - Rendered inline below the Title */}
-            <div className="cs-portfolio-tag mb-2">
-              <ul className="d-flex flex-wrap text-nowrap gap-2 list-unstyled p-0 m-0">
-                {tags.map((tag, i) => (
-                  <li key={i}>
-                    <Link href={tag.href}>{tag.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {tags.length > 0 && (
+              <div className="cs-portfolio-tag mb-2">
+                <ul className="d-flex flex-wrap text-nowrap gap-2 list-unstyled p-0 m-0">
+                  {tags.map((tag, i) => (
+                    <li key={i}>
+                      <Link href={tag.href}>{tag.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* Introduction / Hover Text */}
             {hoverText && (

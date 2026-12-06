@@ -98,11 +98,35 @@ export default function Section7() {
             </div>
           </div>
 
-          <div className="row align-items-end g-4">
-            <div className="col-lg-6 col-md-9 col-12">
-              <div className="at-image-hover p-relative rounded-4 overflow-hidden">
+          <div className="row align-items-stretch g-4">
+            <div className="col-xxl-6 col-12">
+              <style>{`
+                .at-sec7-area .why-sticky {
+                  position: sticky;
+                  top: 100px;
+                  height: min(calc(100vh - 130px), 720px);
+                  min-height: 420px;
+                }
+                /* caption turns black while the photo is blurred on hover */
+                .at-sec7-area .why-sticky .content h6 {
+                  transition: color 0.3s ease;
+                }
+                .at-sec7-area .why-sticky:hover .content h6 {
+                  color: #000 !important;
+                }
+                @media (max-width: 1399.98px) {
+                  .at-sec7-area .why-sticky {
+                    position: relative;
+                    top: auto;
+                    height: clamp(320px, 52vw, 520px);
+                    min-height: 320px;
+                  }
+                }
+              `}</style>
+              <div className="why-sticky at-image-hover p-relative rounded-4 overflow-hidden">
                 <Image
-                  className="zoom-blur-image img-cover w-100"
+                  className="zoom-blur-image img-cover w-100 h-100"
+                  style={{ objectFit: "cover", objectPosition: "center top" }}
                   src="/assets/imgs/pages/homepage/team.webp"
                   alt="team"
                   width={600}
@@ -116,9 +140,9 @@ export default function Section7() {
                 </div>
               </div>
             </div>
-            <div className="col-xxl-6 col-lg-8 ms-auto">
+            <div className="col-xxl-6 col-12">
               <div className="row g-2">
-                <div className="col-lg-11 col-md-8 col-12">
+                <div className="col-xxl-11 col-12">
                   <h6
                     className="neutral-800 mb-40"
                     style={{ maxWidth: "100%" }}
@@ -137,7 +161,7 @@ export default function Section7() {
                         <h6 className="mb-3">One Studio. Full Spectrum.</h6>
                         <p className="fz-font-lg mb-0">
                           Web development, design, and SEO under one roof - no
-                          agency handoffs, no disconnected strategies.
+                          handoffs between teams, no disconnected strategies.
                           Everything we build is designed to rank, convert, and
                           scale.
                         </p>

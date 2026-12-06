@@ -74,6 +74,10 @@ export default function ScrollSectionEffects() {
             // —— 32. section-fix (pin section-title + stacking cards + active nav) ——
             const sectionFixList = document.querySelectorAll<HTMLElement>(".section-fix");
             sectionFixList.forEach((sectionFix) => {
+                // The "What we offer" blocks are laid out with CSS position: sticky now
+                // (see .sec-3-services-details in main.css). The GSAP pin left them
+                // fixed far off-screen, so it is intentionally skipped here.
+                if (sectionFix) return;
                 const sectionTitlePin = sectionFix.querySelector(".section-title-pin");
                 const scrollSectionEl = sectionFix.querySelector<HTMLElement>(
                     ".scroll-section.vertical-section"

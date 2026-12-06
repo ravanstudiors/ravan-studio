@@ -24,7 +24,7 @@ export const FALLBACK_PORTFOLIO_PROJECTS: PublicPortfolioListItem[] = [
             "A fast, mobile-first WordPress site planned around service pages, metadata, and conversion paths.",
         featured: true,
         tags: ["WordPress", "SEO", "Web Development"],
-        img: "/assets/imgs/pages/homepage/img-76.webp",
+        img: "/assets/imgs/pages/homepage/img-74.webp",
     },
     {
         slug: "woocommerce-growth-store",
@@ -34,7 +34,7 @@ export const FALLBACK_PORTFOLIO_PROJECTS: PublicPortfolioListItem[] = [
             "A WooCommerce storefront structured for speed, product discovery, and measurable sales growth.",
         featured: true,
         tags: ["WooCommerce", "E-Commerce", "CRO"],
-        img: "/assets/imgs/pages/homepage/img-77.webp",
+        img: "/assets/imgs/pages/servicespage/images/img-148.webp",
     },
     {
         slug: "brand-identity-system",
@@ -44,7 +44,7 @@ export const FALLBACK_PORTFOLIO_PROJECTS: PublicPortfolioListItem[] = [
             "A practical visual identity system covering logo, UI direction, web graphics, and campaign assets.",
         featured: false,
         tags: ["Brand Identity", "UI/UX", "Design"],
-        img: "/assets/imgs/pages/homepage/img-78-2.webp",
+        img: "/assets/imgs/pages/servicespage/images/img-138.webp",
     },
     {
         slug: "holistic-seo-campaign",
@@ -54,7 +54,7 @@ export const FALLBACK_PORTFOLIO_PROJECTS: PublicPortfolioListItem[] = [
             "A semantic SEO program built on technical foundations, topical content hubs, and entity authority.",
         featured: true,
         tags: ["SEO", "Content Strategy", "Analytics"],
-        img: "/assets/imgs/pages/img-177.webp",
+        img: "/assets/imgs/pages/servicespage/images/img-5.webp",
     },
     {
         slug: "saas-admin-dashboard",
@@ -64,7 +64,7 @@ export const FALLBACK_PORTFOLIO_PROJECTS: PublicPortfolioListItem[] = [
             "A full-stack admin dashboard with role-based access, reporting views, and a scalable API layer.",
         featured: false,
         tags: ["React", "Node.js", "Dashboard"],
-        img: "/assets/imgs/pages/img-178.webp",
+        img: "/assets/imgs/pages/aboutpage/img-11.webp",
     },
     {
         slug: "custom-web-application",
@@ -74,7 +74,7 @@ export const FALLBACK_PORTFOLIO_PROJECTS: PublicPortfolioListItem[] = [
             "A bespoke web application with authentication, CRUD workflows, and a design system aligned to the brand.",
         featured: false,
         tags: ["Next.js", "TypeScript", "Product Design"],
-        img: "/assets/imgs/pages/img-179.webp",
+        img: "/assets/imgs/pages/servicespage/images/img-142.webp",
     },
 ];
 

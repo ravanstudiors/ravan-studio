@@ -30,14 +30,20 @@ const FEATURE_TAG = (
   </span>
 );
 
+function clip(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max).replace(/\s+\S*$/, "");
+  return `${cut}…`;
+}
+
 function mapProjects(rows: PublicPortfolioListItem[]): PortfolioItem[] {
   return rows.map((p) => ({
-    classList: "col-lg-6",
+    classList: "col-md-6",
     category: inferPortfolioFilter(p.category),
     link: `/portfolio-details/${encodeURIComponent(p.slug)}`,
     linkCase: `/portfolio-details/${encodeURIComponent(p.slug)}`,
     img: p.img,
-    headline: p.description ? p.description.slice(0, 96) : p.title,
+    headline: p.description ? clip(p.description, 72) : p.title,
     description:
       p.description || `${p.category} — full case study in the admin.`,
     title: p.title,

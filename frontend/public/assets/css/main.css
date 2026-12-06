@@ -5404,11 +5404,12 @@ input[type=color] {
 /*  sec-1-home-4 (Orisa AI Solutions Hero)
 /*----------------------------------------*/
 .sec-1-home-4-wrap {
-  padding-top: 0;
+  /* The gap under the header lives inside this wrapper so it takes the header's background (no dark line). */
+  padding-top: 20px;
 }
 @media only screen and (min-width: 576px) and (max-width: 767px), (max-width: 574.98px) {
   .sec-1-home-4-wrap {
-    padding-top: 0;
+    padding-top: 20px;
   }
 }
 .sec-1-home-4-wrap .sec-1-home-4 {
@@ -6819,6 +6820,52 @@ input[type=color] {
 
 .sec-3-services-details .scroll-section {
   margin-top: 0;
+}
+
+/* "What we offer": title column stays put while the cards stack over each other.
+   Pure CSS sticky - replaces the GSAP pin that was mispositioned. */
+@media only screen and (min-width: 992px) {
+  .sec-3-services-details .col-lg-5 {
+    position: sticky;
+    top: 120px;
+    align-self: flex-start;
+    height: auto !important;
+  }
+  .sec-3-services-details .scroll-section,
+  .sec-3-services-details .scroll-section .wrapper,
+  .sec-3-services-details .scroll-section .list {
+    height: auto;
+  }
+  .sec-3-services-details .scroll-section .item,
+  .sec-3-services-details .scroll-section .item:first-child,
+  .sec-3-services-details .scroll-section .item:not(:first-child) {
+    position: sticky;
+    top: 120px;
+    min-height: 0;
+    height: auto;
+    margin-bottom: 28px;
+    transform: none !important;
+  }
+  .sec-3-services-details .scroll-section .item:nth-child(2) { top: 140px; }
+  .sec-3-services-details .scroll-section .item:nth-child(3) { top: 160px; }
+  .sec-3-services-details .scroll-section .item:nth-child(4) { top: 180px; }
+  .sec-3-services-details .scroll-section .item:nth-child(5) { top: 200px; }
+  .sec-3-services-details .scroll-section .item:nth-child(6) { top: 220px; }
+  .sec-3-services-details .scroll-section .item:nth-child(7) { top: 240px; }
+  .sec-3-services-details .scroll-section .item:nth-child(8) { top: 260px; }
+  .sec-3-services-details .scroll-section .item > .container {
+    min-height: 300px;
+  }
+}
+@media only screen and (max-width: 991px) {
+  .sec-3-services-details .scroll-section .item,
+  .sec-3-services-details .scroll-section .item:not(:first-child) {
+    position: relative;
+    min-height: 0;
+    height: auto;
+    margin-bottom: 20px;
+    transform: none !important;
+  }
 }
 
 @media only screen and (max-width: 991px) {
@@ -10169,3 +10216,16 @@ body.at-magic-cursor #magic-cursor {
     animation: none;
   }
 }
+
+/* Show the full project / blog image inside its box (no cropping) */
+.mg-portfolio-item--full a.mg-portfolio-thumb { background: #f2f2f2; }
+.mg-portfolio-item--full .mg-portfolio-thumb img.img-cover {
+  -o-object-fit: contain;
+     object-fit: contain;
+  -o-object-position: center;
+     object-position: center;
+}
+[data-bs-theme="dark"] .mg-portfolio-item--full a.mg-portfolio-thumb { background: #141414; }
+.blog-card__thumb { background: #f2f2f2; border-radius: 10px; overflow: hidden; }
+[data-bs-theme="dark"] .blog-card__thumb { background: #141414; }
+.mg-portfolio-item--full a.mg-portfolio-thumb { aspect-ratio: 3 / 2 !important; }

@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import OdometerCounter from "@/components/elements/OdometerCounter";
+import ServicesWheel from "./ServicesWheel";
 
 const ARROW_SVG = (
   <svg
@@ -72,8 +71,8 @@ export default function Section1() {
           <div className="col-xxl-5 col-lg-5 align-self-center order-1 order-lg-1">
             <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
               <span className="text-uppercase">
-                <span className="text-1">OUR AGENCY SERVICES</span>
-                <span className="text-2">OUR AGENCY SERVICES</span>
+                <span className="text-1">OUR STUDIO SERVICES</span>
+                <span className="text-2">OUR STUDIO SERVICES</span>
               </span>
               <i>
                 {ARROW_SVG}
@@ -88,7 +87,7 @@ export default function Section1() {
               Web development, backend systems, e-commerce, WordPress, website
               integrations, graphic design, and SEO — built and grown by one
               team that never loses context between disciplines. Seven service
-              categories. No agency handoffs.
+              categories. No handoffs between teams.
             </p>
             <div className="d-flex flex-wrap align-items-center gap-4">
               <div
@@ -163,51 +162,7 @@ export default function Section1() {
 
           {/* ---> CHANGED COLUMN WIDTH HERE (col-lg-7 col-xxl-6) <--- */}
           <div className="col-lg-7 col-xxl-6 col-md-12 order-3 order-lg-3">
-            <div className="d-md-none rounded-4 overflow-hidden">
-              <Image
-                src="/assets/imgs/pages/servicespage/services.webp"
-                width={1536}
-                height={1024}
-                className="w-100"
-                style={{ width: "100%", height: "auto", display: "block" }}
-                alt="Ravan Studio services"
-                priority
-              />
-            </div>
-
-            <div className="p-relative rounded-4 fix cilent-word-wide changeless hero-image-box d-none d-md-block">
-              <Image
-                src="/assets/imgs/pages/servicespage/services.webp"
-                alt="Ravan Studio services"
-                fill
-                style={{ objectFit: "cover", objectPosition: "center" }}
-                priority
-              />
-
-              {/* <div className="cilent-word-wide-content p-absolute bottom-0 end-0 m-lg-5 m-md-4 m-4 z-2">
-                <span className="fw-800 fz-font-3xl neutral-900">
-                  <OdometerCounter
-                    count={16}
-                    suffix="K+"
-                    className="text-nowrap"
-                  />
-                </span>
-                <h6 className="fz-font-md">Clients word-wide</h6>
-                <div className="position-relative d-flex align-items-center gap-2">
-                  {AVATARS.map((src, i) => (
-                    <div key={src} className={`avatar ${AVATAR_CLASSES[i]}`}>
-                      <Image
-                        className="img-cover"
-                        src={src}
-                        alt="orisa"
-                        width={56}
-                        height={56}
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div> */}
-            </div>
+            <ServicesWheel />
           </div>
 
           <div className="col-12 order-5">

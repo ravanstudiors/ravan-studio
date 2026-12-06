@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import RevealText from "@/components/effects/RevealText";
 import SwiperDynamic from "@/components/shared/SwiperDynamic";
@@ -316,72 +316,159 @@ const CAROUSEL_NEXT_SVG = (
   </svg>
 );
 
-function ServiceCard({ item }: { item: ServiceShowcaseItem }) {
-  const Graphic = item.graphic;
+/* Each service gets its own little "product shot" built from plain HTML/CSS. */
+const VisualWeb = () => (
+  <div className="v-browser">
+    <div className="v-browser__bar">
+      <i /><i /><i />
+      <span>yourcompany.com</span>
+    </div>
+    <div className="v-browser__page">
+      <div className="v-browser__hero">
+        <b />
+        <u>Get a quote</u>
+      </div>
+      <div className="v-browser__stats">
+        <div><strong>98</strong><span>Lighthouse score</span></div>
+        <div><strong>0.9s</strong><span>Load time</span></div>
+        <div><strong>100%</strong><span>Mobile-ready</span></div>
+      </div>
+    </div>
+  </div>
+);
+
+const VisualShop = () => (
+  <div className="v-shop">
+    <div className="v-shop__grid">
+      <div className="v-shop__item"><div className="v-shop__img" /><span>Linen shirt</span><strong>$48</strong></div>
+      <div className="v-shop__item"><div className="v-shop__img v-shop__img--b" /><span>Canvas tote</span><strong>$22</strong></div>
+    </div>
+    <div className="v-shop__toast"><span>Order confirmed</span><em>Paid</em></div>
+  </div>
+);
+
+const VisualSeo = () => (
+  <div className="v-seo">
+    <div className="v-seo__chart">
+      {[28, 40, 52, 74, 96].map((h, i) => (
+        <div key={i} className="v-seo__col">
+          <div className="v-seo__bar" style={{ height: `${h}%` }} />
+          <span>{["Jan", "Feb", "Mar", "Apr", "May"][i]}</span>
+        </div>
+      ))}
+    </div>
+    <div className="v-seo__serp">
+      <small>yourbrand.com › services</small>
+      <b>Page one, position #1</b>
+    </div>
+  </div>
+);
+
+const VisualApi = () => (
+  <div className="v-api">
+    <p><b>POST</b> /api/orders<span>201 · 42ms</span></p>
+    <p><b>GET</b> /api/products<span>200 · 18ms</span></p>
+    <p><b>GET</b> /api/reports<span>200 · 31ms</span></p>
+  </div>
+);
+
+const VisualWp = () => (
+  <div className="v-wp">
+    <ul>
+      <li>Header</li>
+      <li className="is-on">Hero section</li>
+      <li>Contact form</li>
+    </ul>
+    <div className="v-wp__ring">
+      <div><strong>98</strong></div>
+      <span>PageSpeed</span>
+    </div>
+  </div>
+);
+
+const VisualBrand = () => (
+  <div className="v-brand">
+    <div className="v-brand__mark">
+      <i /><i /><i />
+    </div>
+    <div className="v-brand__type">
+      <span className="serif">Aa</span>
+      <span className="sans">Aa</span>
+    </div>
+    <div className="v-brand__swatches">
+      {[
+        ["#F4AF00", "F4AF00"],
+        ["#F4F1EA", "F4F1EA"],
+        ["#2b2b2b", "2B2B2B"],
+      ].map(([c, name]) => (
+        <div key={name}>
+          <i style={{ background: c }} />
+          <span>{name}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+const CARD_KIND: Record<string, { area: string; tone: "dark" | "light" | "stone"; Visual: () => React.ReactElement }> = {
+  "web-application-development": { area: "web", tone: "light", Visual: VisualWeb },
+  "ecommerce-solutions": { area: "shop", tone: "dark", Visual: VisualShop },
+  "seo-optimization": { area: "seo", tone: "light", Visual: VisualSeo },
+  "backend-system-development": { area: "api", tone: "dark", Visual: VisualApi },
+  "wordpress-solutions": { area: "wp", tone: "stone", Visual: VisualWp },
+  "graphic-design": { area: "brand", tone: "dark", Visual: VisualBrand },
+};
+const FALLBACK_TONES = ["dark", "light", "stone"] as const;
+
+function ServiceCard({ item, index }: { item: ServiceShowcaseItem; index: number }) {
+  const kind = CARD_KIND[item.href.split("/").pop() ?? ""];
+  const tone = kind?.tone ?? FALLBACK_TONES[index % 3];
+  const Visual = kind?.Visual;
 
   return (
     <article
-      className="premium-service-card h-100"
-      style={
-        {
-          "--card-gradient-light": item.gradient,
-          "--card-gradient-dark": item.gradientDark,
-        } as React.CSSProperties
-      }
+      className={`bento-card bento-card--${tone}${Visual ? "" : " bento-card--plain"}`}
+      data-area={kind?.area}
     >
-      <div>
+      <div className="bento-card__head">
+        <span className="bento-card__no">{String(index + 1).padStart(2, "0")}</span>
         <h4>{item.title}</h4>
         <p>{item.description}</p>
-
-        <div className="d-flex flex-wrap gap-2 mb-4">
-          {item.tags.map((tag) => (
-            <span key={tag} className="pill-tag">
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <div className="mb-4">
-          <Link
-            href={item.href}
-            className="pill-cta d-inline-flex align-items-center gap-2"
-          >
-            Explore Service
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M1 6h10m0 0L6 1m5 5-5 5"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+        {Visual && (
+          <Link href={item.href} className="bento-card__cta">
+            Learn more
           </Link>
-        </div>
-
-        <Graphic accent={item.accent} />
+        )}
       </div>
+
+      {Visual ? (
+        <div className="bento-card__visual" aria-hidden="true">
+          <Visual />
+        </div>
+      ) : (
+        <>
+          <ul className="bento-card__list">
+            {item.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+          <Link href={item.href} className="bento-card__cta">
+            Learn more
+          </Link>
+        </>
+      )}
     </article>
   );
 }
 
 export default function Section4() {
-  const [activeTab, setActiveTab] = useState<"help" | "problems">("help");
-  const currentData = activeTab === "help" ? SERVICES_DATA : PROBLEMS_DATA;
+  const currentData = SERVICES_DATA;
 
   return (
     <section className="sec-4-home-3 service-showcase pt-120 pb-120">
       <style>{`
         .service-showcase {
-          background: #ffffff;
+          background: #ecebe6;
           color: #181a20;
         }
 
@@ -602,6 +689,186 @@ export default function Section4() {
           width: 32px;
           height: 32px;
           border-radius: 50%;
+        }
+
+        /* ---- Service cards: mosaic of uneven tiles, each with its own product shot ---- */
+        .bento-grid {
+          display: grid;
+          grid-template-columns: repeat(12, 1fr);
+          gap: clamp(16px, 1.4vw, 24px);
+          max-width: clamp(880px, 75vw, 1320px);
+          margin-inline: auto;
+        }
+        .bento-grid > .bento-card { grid-column: span 4; }
+        .bento-grid > [data-area="web"]   { grid-column: span 6; order: 1; }
+        .bento-grid > [data-area="shop"]  { grid-column: span 3; order: 2; }
+        .bento-grid > [data-area="seo"]   { grid-column: span 3; order: 3; }
+        .bento-grid > [data-area="api"]   { grid-column: span 3; order: 4; }
+        .bento-grid > [data-area="wp"]    { grid-column: span 3; order: 5; }
+        .bento-grid > [data-area="brand"] { grid-column: span 6; order: 6; }
+
+        .bento-card {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+          --bpad: clamp(24px, 1.9vw, 34px);
+          min-height: clamp(360px, 26vw, 470px);
+          padding: var(--bpad) var(--bpad) 0;
+          border-radius: 24px;
+          transition: transform 0.3s ease;
+        }
+        .bento-card--plain { padding-bottom: var(--bpad); }
+        .bento-card:hover { transform: translateY(-4px); }
+        .bento-card--dark { background: #161616; color: #f4f1ea; }
+        .bento-card--light { background: #fbfaf7; color: #161616; }
+        .bento-card--stone { background: #dedbd2; color: #161616; }
+
+        .bento-card__no {
+          display: block;
+          margin-bottom: 18px;
+          font-size: 0.7rem;
+          font-weight: 600;
+          letter-spacing: 0.16em;
+          opacity: 0.5;
+        }
+        .bento-card__head h4 {
+          margin: 0 0 10px;
+          font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+          font-size: clamp(1.2rem, 1.45vw, 1.45rem);
+          font-weight: 400;
+          line-height: 1.1;
+          letter-spacing: -0.01em;
+          color: inherit;
+        }
+        .bento-card__head p {
+          max-width: 32ch;
+          margin: 0 0 16px;
+          font-size: 0.82rem;
+          line-height: 1.5;
+          color: inherit !important;
+          opacity: 0.72;
+        }
+        .bento-card__cta {
+          display: inline-block;
+          align-self: flex-start;
+          padding: 9px 18px;
+          border-radius: 999px;
+          font-size: 0.8rem;
+          font-weight: 600;
+          line-height: 1;
+          text-decoration: none;
+          transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .bento-card--dark .bento-card__cta { background: #f4f1ea; color: #161616; }
+        .bento-card--light .bento-card__cta,
+        .bento-card--stone .bento-card__cta { background: #161616; color: #fbfaf7; }
+        .bento-card__cta:hover { background: ${BRAND_ACCENT} !important; color: #161616 !important; }
+
+        .bento-card__visual {
+          margin: auto calc(var(--bpad) * -1) 0;
+          padding-top: 22px;
+          position: relative;
+        }
+
+        .bento-card__list { margin: auto 0 20px; padding: 18px 0 0; list-style: none; font-size: 0.8rem; color: inherit; }
+        .bento-card__list li { padding: 9px 0; border-top: 1px solid rgba(128, 128, 128, 0.3); opacity: 0.85; }
+        .bento-card__list li:last-child { border-bottom: 1px solid rgba(128, 128, 128, 0.3); }
+
+        /* --- web: browser window --- */
+        .v-browser { margin-left: var(--bpad); border-radius: 14px 0 0 0; background: #fff; border: 1px solid rgba(0,0,0,.09); border-right: 0; border-bottom: 0; box-shadow: 0 -8px 30px rgba(0,0,0,.06); overflow: hidden; }
+        .v-browser__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #efede7; border-bottom: 1px solid rgba(0,0,0,.07); }
+        .v-browser__bar i { width: 8px; height: 8px; border-radius: 50%; background: #cfcbc1; }
+        .v-browser__bar span { margin-left: 10px; padding: 3px 14px; border-radius: 999px; background: #fff; color: #7b776e; font-size: .68rem; }
+        .v-browser__page { padding: 22px 24px 0; }
+        .v-browser__hero b { display: block; height: 11px; width: 68%; margin-bottom: 8px; border-radius: 4px; background: #161616; }
+        .v-browser__hero b.short { width: 42%; background: #d9d5ca; }
+        .v-browser__hero u { display: inline-block; margin: 6px 0 16px; padding: 7px 14px; border-radius: 999px; background: ${BRAND_ACCENT}; color: #161616; font-size: .7rem; font-weight: 700; text-decoration: none; }
+        .v-browser__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .v-browser__stats div { padding: 12px 12px 14px; border-radius: 10px 10px 0 0; background: #f4f2ec; }
+        .v-browser__stats strong { display: block; font-size: 1.25rem; line-height: 1; }
+        .v-browser__stats span { font-size: .66rem; opacity: .6; }
+
+        /* --- e-commerce: product tiles + order toast --- */
+        .v-shop { padding: 0 var(--bpad); }
+        .v-shop__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .v-shop__item { padding: 8px 8px 10px; border-radius: 12px; background: #232323; font-size: .72rem; }
+        .v-shop__img { height: 54px; margin-bottom: 8px; border-radius: 8px; background: linear-gradient(135deg, #d8cfbf, #a99f8c); }
+        .v-shop__img--b { background: linear-gradient(135deg, #3b3b3b, #6e6a60); }
+        .v-shop__item span { display: block; opacity: .8; }
+        .v-shop__item strong { font-size: .85rem; }
+        .v-shop__toast { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding: 11px 14px; border-radius: 12px 12px 0 0; background: ${BRAND_ACCENT}; color: #161616; font-size: .74rem; font-weight: 700; }
+        .v-shop__toast em { font-style: normal; padding: 3px 9px; border-radius: 999px; background: #161616; color: #f4f1ea; font-size: .66rem; }
+
+        /* --- SEO: rising bars + search result --- */
+        .v-seo { padding: 0 var(--bpad); }
+        .v-seo__chart { display: flex; align-items: flex-end; gap: 10px; height: 64px; margin-bottom: 14px; }
+        .v-seo__col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; }
+        .v-seo__bar { border-radius: 6px 6px 0 0; background: #cfcabd; }
+        .v-seo__col:last-child .v-seo__bar { background: ${BRAND_ACCENT}; }
+        .v-seo__col span { margin-top: 5px; font-size: .62rem; opacity: .55; }
+        .v-seo__serp { padding: 12px 14px 14px; border-radius: 12px 12px 0 0; background: #fff; border: 1px solid rgba(0,0,0,.08); border-bottom: 0; }
+        .v-seo__serp small { display: block; font-size: .64rem; opacity: .55; }
+        .v-seo__serp b { display: block; margin: 2px 0; font-size: .82rem; color: #1a4fb4; }
+        .v-seo__serp em { font-style: normal; font-size: .68rem; font-weight: 700; }
+
+        /* --- backend: request log --- */
+        .v-api { padding: 14px 18px 18px; margin: 0 var(--bpad); border-radius: 12px 12px 0 0; background: #0c0c0c; border: 1px solid rgba(255,255,255,.08); border-bottom: 0; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .7rem; }
+        .v-api p { display: flex; justify-content: space-between; gap: 8px; margin: 0 !important; padding: 6px 0; color: #d9d5ca !important; opacity: 1 !important; max-width: none !important; }
+        .v-api b { color: ${BRAND_ACCENT}; font-weight: 600; min-width: 44px; display: inline-block; }
+        .v-api p span { color: #8a8780; margin-left: auto; white-space: nowrap; }
+        .v-api__cursor { color: ${BRAND_ACCENT} !important; }
+
+        /* --- wordpress: block list + speed ring --- */
+        .v-wp { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; padding: 0 var(--bpad); }
+        .v-wp ul { flex: 1; margin: 0; padding: 0; list-style: none; font-size: .72rem; }
+        .v-wp li { margin-bottom: 10px; padding: 9px 12px; border-radius: 9px; background: rgba(255,255,255,.55); }
+        .v-wp li.is-on { background: #161616; color: #f4f1ea; }
+        .v-wp__ring { padding-bottom: 20px; text-align: center; font-size: .64rem; }
+        .v-wp__ring > div { display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto 6px; border-radius: 50%; background: conic-gradient(#161616 0 98%, rgba(0,0,0,.12) 0); }
+        .v-wp__ring strong { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #dedbd2; font-size: 1.15rem; }
+
+        /* --- brand: mark, type, palette --- */
+        .v-brand { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; gap: 22px 28px; align-items: end; padding: 0 var(--bpad) 34px; }
+        .v-brand__mark { position: relative; width: 80px; height: 80px; grid-row: 1 / 3; align-self: end; }
+        .v-brand__mark i { position: absolute; }
+        .v-brand__mark i:nth-child(1) { left: 0; top: 14px; width: 62px; height: 62px; border-radius: 50%; background: ${BRAND_ACCENT}; }
+        .v-brand__mark i:nth-child(2) { left: 30px; top: 30px; width: 58px; height: 58px; border-radius: 12px; background: #f4f1ea; mix-blend-mode: difference; }
+        .v-brand__mark i:nth-child(3) { right: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #f4f1ea; }
+        .v-brand__type { display: flex; align-items: baseline; gap: 18px; }
+        .v-brand__type .serif { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 2.6rem; line-height: 1; }
+        .v-brand__type .sans { font-size: 2.6rem; line-height: 1; font-weight: 700; letter-spacing: -0.04em; color: ${BRAND_ACCENT}; }
+        .v-brand__swatches { display: flex; gap: 10px; }
+        .v-brand__swatches div { flex: 1; font-size: .6rem; opacity: .85; }
+        .v-brand__swatches i { display: block; height: 38px; margin-bottom: 5px; border-radius: 8px; border: 1px solid rgba(255,255,255,.12); }
+
+        @media (max-width: 1199px) { .bento-grid, .problems-grid { max-width: none; } }
+        @media (max-width: 575px) { .bento-card { --bpad: 26px; min-height: 0; } }
+        @media (max-width: 991px) {
+          .bento-grid > .bento-card,
+          .bento-grid > [data-area] { grid-column: span 6; order: 0; }
+          .bento-grid > [data-area="web"], .bento-grid > [data-area="brand"] { grid-column: 1 / -1; }
+        }
+        .service-mobile-carousel .bento-card { min-height: 0; padding-bottom: 0; }
+        .service-mobile-carousel .bento-card--plain { padding-bottom: var(--bpad); }
+
+        .problems-head { margin: 110px auto 44px; }
+        .problems-title {
+          max-width: 760px;
+          margin: 0 auto;
+          color: #1b1d22;
+          font-size: clamp(2rem, 3.6vw, 3.1rem);
+          font-weight: 700;
+          line-height: 1.05;
+        }
+        .dark .problems-title,
+        [data-bs-theme="dark"] .problems-title { color: #ffffff; }
+        .problems-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 1.4vw, 24px); max-width: clamp(880px, 75vw, 1320px); margin-inline: auto; }
+        .problems-grid .bento-card { min-height: clamp(320px, 23vw, 420px); }
+        @media (max-width: 991px) {
+          .problems-grid { grid-template-columns: 1fr; }
+          .problems-grid .bento-card { min-height: 0; }
+          .problems-head { margin-top: 80px; }
         }
 
         .dark .service-showcase,
@@ -843,41 +1110,13 @@ export default function Section4() {
       `}</style>
 
       <div className="container">
-        <div className="d-flex justify-content-center mb-4">
-          <div className="service-switcher d-inline-flex rounded-pill">
-            <button
-              type="button"
-              onClick={() => setActiveTab("help")}
-              className={`service-tab-btn ${
-                activeTab === "help" ? "is-active" : ""
-              }`}
-            >
-              How We Help
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("problems")}
-              className={`service-tab-btn ${
-                activeTab === "problems" ? "is-active" : ""
-              }`}
-            >
-              Problems We Solve
-            </button>
-          </div>
-        </div>
-
         <div className="text-center mb-50">
           <h2 className="section-title lh-1 reveal-text">
-            <RevealText>
-              {activeTab === "help"
-                ? "How We Help You Accelerate"
-                : "Common Problems We Solve"}
-            </RevealText>
+            <RevealText>How We Help You Accelerate</RevealText>
           </h2>
           <p className="section-copy">
-            {activeTab === "help"
-              ? "From the first line of code to the first page-one ranking - every service below is built to work with the others."
-              : "We clean up legacy systems, speed up websites, automate admin processes, and scale organic brand authority."}
+            From the first line of code to the first page-one ranking - every
+            service below is built to work with the others.
           </p>
         </div>
 
@@ -886,7 +1125,6 @@ export default function Section4() {
           className="d-md-none service-mobile-carousel-wrap"
         >
           <SwiperDynamic
-            key={activeTab}
             className="swiper service-mobile-carousel"
             slidesPerView={1}
             spaceBetween={16}
@@ -900,9 +1138,9 @@ export default function Section4() {
               clickable: true,
             }}
           >
-            {currentData.map((item) => (
+            {currentData.map((item, i) => (
               <div key={item.title} className="h-100">
-                <ServiceCard item={item} />
+                <ServiceCard item={item} index={i} />
               </div>
             ))}
           </SwiperDynamic>
@@ -931,11 +1169,23 @@ export default function Section4() {
           <div className="service-carousel-pagination" />
         </div>
 
-        <div className="row g-4 justify-content-center d-none d-md-flex">
-          {currentData.map((item) => (
-            <div key={item.title} className="col-lg-4 col-md-6">
-              <ServiceCard item={item} />
-            </div>
+        <div className="bento-grid d-none d-md-grid">
+          {currentData.map((item, i) => (
+            <ServiceCard key={item.title} item={item} index={i} />
+          ))}
+        </div>
+
+        <div className="text-center problems-head">
+          <h3 className="problems-title">Common Problems We Solve</h3>
+          <p className="section-copy">
+            We clean up legacy systems, speed up websites, automate admin
+            processes, and scale organic brand authority.
+          </p>
+        </div>
+
+        <div className="problems-grid">
+          {PROBLEMS_DATA.map((item, i) => (
+            <ServiceCard key={item.title} item={item} index={i} />
           ))}
         </div>
       </div>

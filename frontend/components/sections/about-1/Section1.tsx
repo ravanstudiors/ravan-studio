@@ -71,7 +71,7 @@ export default function Section1() {
           </div>
           <div className="col-lg-5 ms-auto">
             <h6 className="mb-4 fw-600">
-              A web development, design, and SEO agency built on one belief:
+              A web development, design, and SEO studio built on one belief:
               that building a product and growing it are not two separate jobs —
               they are the same conversation, happening at different layers. We
               handle both.

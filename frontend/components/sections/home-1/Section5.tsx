@@ -45,6 +45,15 @@ export default function Section5({ classList = "" }: { classList?: string }) {
 
   return (
     <div className={`mg-portfolio-area pt-145 pb-65 ${classList}`.trim()}>
+      <style>{`
+        /* Left column stays put while the projects on the right scroll past (desktop only). */
+        @media (min-width: 1199px) {
+          .mg-portfolio-area .mg-portfolio-pin {
+            position: sticky;
+            top: 110px;
+          }
+        }
+      `}</style>
       <div className="container">
         <div className="row">
           <div className="col-xxl-4 col-lg-4">
@@ -89,11 +98,6 @@ export default function Section5({ classList = "" }: { classList?: string }) {
               ) : null}
               {homeItems.length
                 ? homeItems.map((p, idx) => {
-                    const tags = (
-                      p.tags.length ? p.tags : [p.category, "Portfolio"]
-                    )
-                      .slice(0, 6)
-                      .map((label) => ({ label, href: "#" }));
                     return (
                       <PortfolioCard1
                         key={p.slug}
@@ -105,7 +109,7 @@ export default function Section5({ classList = "" }: { classList?: string }) {
                         description={
                           p.description || `${p.category} portfolio entry.`
                         }
-                        tags={tags}
+                        tags={[]}
                         fullWidth
                         classList={idx === 0 ? "mb-55 pt-6 " : "mb-55 pt-6"}
                       />

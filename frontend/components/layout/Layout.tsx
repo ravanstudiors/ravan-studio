@@ -77,12 +77,8 @@ export default function Layout({
       <div id="smooth-wrapper">
         <div id="smooth-content" className="z-index-3">
           <main className="bg-neutral-0">{children}</main>
-          {footerStyle === 2 && (
-            <div className="footer-placeholder" aria-hidden="true" />
-          )}
-          {footerStyle !== 2 && <Footer style={footerStyle} />}
+          <Footer style={footerStyle} />
         </div>
-        {footerStyle === 2 && <Footer style={footerStyle} />}
       </div>
       <ParallaxSceneEffect />
       <BackToTop />

@@ -12,16 +12,16 @@ import Section14_H1 from "@/components/sections/home-1/Section14";
 
 // Metadata for About page SEO
 export const metadata: Metadata = {
-  title: "About Ravan Studio — Web Development, Design & SEO Agency",
+  title: "About Ravan Studio — Web Development, Design & SEO Studio",
   description:
-    "Ravan Studio is a web development, design, and SEO agency built on the belief that technology and strategy are the same conversation. Meet the team and see how we work.",
+    "Ravan Studio is a web development, design, and SEO studio built on the belief that technology and strategy are the same conversation. Meet the team and see how we work.",
   alternates: {
     canonical: "https://ravan.studio/about",
   },
   openGraph: {
     title: "About Ravan Studio — Where Code Meets Design",
     description:
-      "We're a web development, design, and SEO agency. Four people. Seven services. One studio that never loses context between disciplines.",
+      "We're a web development, design, and SEO studio. Four people. Seven services. One studio that never loses context between disciplines.",
     url: "https://ravan.studio/about",
     images: [
       {
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About Ravan Studio — Where Code Meets Design",
     description:
-      "We're a web development, design, and SEO agency. Four people. Seven services. One studio that never loses context between disciplines.",
+      "We're a web development, design, and SEO studio. Four people. Seven services. One studio that never loses context between disciplines.",
     images: ["https://ravan.studio/images/about-og.jpg"],
   },
 };
@@ -78,9 +78,9 @@ export default function About() {
             "@type": "AboutPage",
             "@id": "https://ravan.studio/about/#webpage",
             url: "https://ravan.studio/about",
-            name: "About Ravan Studio — Web Development, Design & SEO Agency",
+            name: "About Ravan Studio — Web Development, Design & SEO Studio",
             description:
-              "Learn about Ravan Studio — a web development, design, and SEO agency built on the belief that technology and strategy are the same conversation. Meet the team, understand our philosophy, and see how we work.",
+              "Learn about Ravan Studio — a web development, design, and SEO studio built on the belief that technology and strategy are the same conversation. Meet the team, understand our philosophy, and see how we work.",
             isPartOf: { "@id": "https://ravan.studio/#website" },
             about: { "@id": "https://ravan.studio/#organization" },
             primaryImageOfPage: {
@@ -127,7 +127,7 @@ export default function About() {
             slogan: "We Build. We Flow. We Grow.",
             foundingDate: "2024",
             description:
-              "Ravan Studio is a web development, graphic design, and SEO agency that builds and grows digital products under one roof.",
+              "Ravan Studio is a web development, graphic design, and SEO studio that builds and grows digital products under one roof.",
             logo: {
               "@type": "ImageObject",
               url: "https://ravan.studio/images/logo.png",
@@ -287,16 +287,11 @@ export default function About() {
             "@type": "Person",
             "@id": "https://ravan.studio/team/zabih-bakhtiari/#person",
             name: "Zabih Bakhtiari",
-            jobTitle: "Co-Founder",
+            jobTitle: "Lead Digital Marketing & SEO Director",
             url: "https://ravan.studio/team/zabih-bakhtiari",
             image: "https://ravan.studio/images/team/zabih-bakhtiari.jpg",
             worksFor: { "@id": "https://ravan.studio/#organization" },
-            knowsAbout: [
-              "Full-Stack Web Development",
-              "Front-End Development",
-              "WordPress Development",
-              "Technical SEO",
-            ],
+            knowsAbout: ["SEO Strategy", "Technical SEO", "Local SEO", "Digital Marketing", "Google Ads"],
             sameAs: ["https://www.linkedin.com/in/zabih-bakhtiari/"],
           }),
         }}
@@ -312,16 +307,11 @@ export default function About() {
             "@type": "Person",
             "@id": "https://ravan.studio/team/setara-bakhtiari/#person",
             name: "Setara Bakhtiari",
-            jobTitle: "Co-Founder",
+            jobTitle: "Studio Lead",
             url: "https://ravan.studio/team/setara-bakhtiari",
             image: "https://ravan.studio/images/team/setara-bakhtiari.jpg",
             worksFor: { "@id": "https://ravan.studio/#organization" },
-            knowsAbout: [
-              "UI/UX Design",
-              "Brand Identity",
-              "Visual Systems",
-              "Product Design",
-            ],
+            knowsAbout: ["Studio Leadership", "Creative Direction", "Brand Identity", "UI/UX Design"],
             sameAs: ["https://www.linkedin.com/in/setara-bakhtiari-bba459336/"],
           }),
         }}
@@ -337,16 +327,11 @@ export default function About() {
             "@type": "Person",
             "@id": "https://ravan.studio/team/freshta-nazari/#person",
             name: "Freshta Nazari",
-            jobTitle: "Co-Founder",
+            jobTitle: "Frontend Developer",
             url: "https://ravan.studio/team/freshta-nazari",
             image: "https://ravan.studio/images/team/freshta-nazari.jpg",
             worksFor: { "@id": "https://ravan.studio/#organization" },
-            knowsAbout: [
-              "Semantic SEO",
-              "Content Architecture",
-              "Entity Optimization",
-              "Technical SEO",
-            ],
+            knowsAbout: ["Front-End Development", "React", "Next.js", "Web Performance"],
             sameAs: ["https://www.linkedin.com/in/freshta-nazari-7575a135b/"],
           }),
         }}
@@ -362,17 +347,11 @@ export default function About() {
             "@type": "Person",
             "@id": "https://ravan.studio/team/tamana-samim/#person",
             name: "Tamana Samim",
-            jobTitle: "Co-Founder",
+            jobTitle: "Backend Developer",
             url: "https://ravan.studio/team/tamana-samim",
             image: "https://ravan.studio/images/team/tamana-samim.jpg",
             worksFor: { "@id": "https://ravan.studio/#organization" },
-            knowsAbout: [
-              "Paid Search",
-              "Paid Social",
-              "CRO",
-              "Attribution Modelling",
-              "Funnel Strategy",
-            ],
+            knowsAbout: ["Backend Development", "APIs", "Databases", "Node.js"],
             sameAs: ["https://www.linkedin.com/in/tamana-samim-7772372b1/"],
           }),
         }}

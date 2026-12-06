@@ -21,8 +21,8 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ravan.studio"),
-  title: "Ravan Studio | Web Development & Digital Marketing Agency",
-  description: "A web development and digital marketing agency. We provide various services such as custom web development, e-commerce solutions, graphic design, SEO, integration, and more",
+  title: "Ravan Studio | Web Development & Digital Marketing Studio",
+  description: "A web development and digital marketing studio. We provide various services such as custom web development, e-commerce solutions, graphic design, SEO, integration, and more",
 };
 
 export default function RootLayout({

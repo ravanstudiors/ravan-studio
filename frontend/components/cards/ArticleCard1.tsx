@@ -33,7 +33,7 @@ export default function ArticleCard1({
             width={450}
             height={275}
             style={{
-              objectFit: "cover",
+              objectFit: "contain",
               width: "100%",
               height: "275px",
             }}

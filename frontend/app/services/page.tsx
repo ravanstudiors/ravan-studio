@@ -10,7 +10,7 @@ import Section8_H3 from "@/components/sections/home-3/Section8";
 
 // Metadata for Services page SEO
 export const metadata: Metadata = {
-  title: "Agency Services — Web Development, Design & SEO | Ravan Studio",
+  title: "Studio Services — Web Development, Design & SEO | Ravan Studio",
   description:
     "Ravan Studio offers 7 digital services: web application development, backend systems, e-commerce, WordPress, website integrations, graphic design, and SEO. One studio. Full spectrum.",
   alternates: {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
         url: "https://ravan.studio/images/services-og.jpg",
         width: 1200,
         height: 630,
-        alt: "Ravan Studio — Full Service Web Development, Design and SEO Agency",
+        alt: "Ravan Studio — Full Service Web Development, Design and SEO Studio",
       },
     ],
     type: "website",
@@ -71,7 +71,7 @@ export default function Services() {
             "@type": "CollectionPage",
             "@id": "https://ravan.studio/services/#webpage",
             url: "https://ravan.studio/services",
-            name: "Agency Services — Ravan Studio | Web Development, Design & SEO",
+            name: "Studio Services — Ravan Studio | Web Development, Design & SEO",
             description:
               "Ravan Studio offers 7 service categories: web application development, backend systems, e-commerce, website integrations, WordPress, graphic design, and SEO.",
             isPartOf: { "@id": "https://ravan.studio/#website" },

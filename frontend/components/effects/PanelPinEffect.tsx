@@ -12,7 +12,7 @@ const PIN_CONFIGS: {
     end?: string;
 }[] = [
     { panelSelector: ".at-panel-pin", endTrigger: ".at-panel-pin-area" },
-    { panelSelector: ".mg-portfolio-pin", endTrigger: ".mg-portfolio-area" },
+    // .mg-portfolio-pin (home projects) uses CSS position: sticky now; see home-1/Section5.tsx
     {
         panelSelector: ".at-header-pin",
         endTrigger: ".home-2-section-13",

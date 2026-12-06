@@ -44,7 +44,7 @@ const FAQ_SECTIONS: FaqSection[] = [
       {
         id: "collapseFaq1-1",
         num: "1",
-        question: "What does your agency do?",
+        question: "What does your studio do?",
         answer:
           "We help brands grow through strategy, design, and digital experiences that connect with people.",
         open: true,
@@ -60,7 +60,7 @@ const FAQ_SECTIONS: FaqSection[] = [
       {
         id: "collapseFaq1-3",
         num: "3",
-        question: "Are you a full-service creative agency?",
+        question: "Are you a full-service creative studio?",
         answer:
           "Yes, we provide end-to-end services from strategy to execution.",
         open: false,

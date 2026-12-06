@@ -128,7 +128,6 @@ export default function Section9() {
                 position={member.position}
                 linkedin={member.linkedin}
                 email={member.email}
-                portfolio={member.portfolio}
               />
             ))}
           </div>
